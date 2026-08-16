@@ -174,6 +174,77 @@ window.DS = (function () {
   }
 
   /* ============================================================
+     PROVERE KOJE SE PRIKAZUJU TRENERU
+     Isto kao "Provera" u dizajneru treninga: podsetnik sta fali,
+     ne blokada. Plan i dalje moze da se odstampa.
+     ============================================================ */
+
+  function upozorenja(plan) {
+    var u = [];
+
+    plan.obroci.forEach(function (o) {
+      var ime = o.naziv || 'Obrok';
+
+      if (!o.varijante.length) {
+        u.push(ime + ': nema nijednu varijantu.');
+        return;
+      }
+
+      o.varijante.forEach(function (v) {
+        var vime = ime + ' / ' + (v.naziv || 'varijanta');
+
+        if (!v.sastojci.length) {
+          u.push(vime + ': nema nijedan sastojak.');
+          return;
+        }
+
+        /* sastojak koji nije povezan sa bazom ne ulazi u makroe */
+        var nepoznati = v.sastojci.filter(function (s) {
+          return !s.foodId && !s.per100 && n(s.gramaza) > 0;
+        });
+        nepoznati.forEach(function (s) {
+          u.push(vime + ': "' + (s.naziv || 'bez naziva') +
+                 '" nije povezan sa bazom, pa se ne racuna u makroe.');
+        });
+
+        if (!v.priprema.filter(function (x) { return (x || '').trim(); }).length) {
+          u.push(vime + ': nema opis pripreme.');
+        }
+
+        /* Odstupanje od cilja obroka.
+           Tolerancija je namerno labavija (10%, tj. javi se tek preko
+           ~25% razlike) — kod hrane je +-10 g normalno i sa strogim
+           pragom bi provera vikala na skoro svaku varijantu, pa bi se
+           prestala citati. */
+        var m = makroiVarijante(v);
+        var c = ciljObroka(o);
+        [['p', 'proteina'], ['m', 'masti'], ['uh', 'ugljenih hidrata']].forEach(function (par) {
+          var k = par[0];
+          if (!c[k]) return;
+          if (ocena(m[k], c[k], 0.10) === 'bad') {
+            u.push(vime + ': ' + par[1] + ' ' + r1(m[k]) + ' g, a cilj je ' +
+                   r1(c[k]) + ' g. Probaj "Uskladi gramaze".');
+          }
+        });
+      });
+    });
+
+    /* zbir ciljeva po obrocima vs dnevni cilj */
+    var zbir = zbirObroka(plan);
+    var dan = dnevniCilj(plan);
+    [['p', 'Proteini'], ['m', 'Masti'], ['uh', 'Ugljeni hidrati']].forEach(function (par) {
+      var k = par[0];
+      if (!dan[k]) return;
+      if (ocena(zbir[k], dan[k]) !== 'ok') {
+        u.push(par[1] + ': zbir po obrocima je ' + r1(zbir[k]) +
+               ' g, a dnevni cilj ' + r1(dan[k]) + ' g.');
+      }
+    });
+
+    return { poruke: u, zbir: zbir, dan: dan };
+  }
+
+  /* ============================================================
      AUTO-USAGLASAVANJE GRAMAZA
      Skalira gramaze sastojaka tako da varijanta pogodi ciljne makroe.
 
@@ -350,7 +421,8 @@ window.DS = (function () {
     uskladiGramaze: uskladiGramaze,
     skalirajDnevno: skalirajDnevno,
     dietBreak: dietBreak,
-    refeed: refeed
+    refeed: refeed,
+    upozorenja: upozorenja
   };
 
 })();

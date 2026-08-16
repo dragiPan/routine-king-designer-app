@@ -258,6 +258,16 @@
 
   /* ---------- UVOZ ---------- */
 
+  /* Spisak onoga sto fali u planu. Podsetnik, ne blokada —
+     plan i dalje moze da se odstampa takav kakav je. */
+  function otvoriUpozorenja(poruke) {
+    var h = '<p class="hint">Ovo fali ili ne štima. Možeš da dopuniš direktno ' +
+            'u dokumentu — ništa nije blokirano.</p><ul class="bul">';
+    poruke.forEach(function (x) { h += '<li>' + UI.esc(x) + '</li>'; });
+    h += '</ul>';
+    modal('Provera plana (' + poruke.length + ')', h);
+  }
+
   function otvoriUvoz() {
     modal('Uvoz plana', '' +
       '<div class="tabs">' +
@@ -556,6 +566,11 @@
       case 'sabloni':    otvoriSablone(); break;
       case 'biblioteka': otvoriBiblioteku(); break;
       case 'klijenti':   otvoriKlijente(); break;
+      case 'provera':
+        var up = DS.upozorenja(plan);
+        if (!up.poruke.length) toast('Sve štima — nema šta da se dopuni');
+        else otvoriUpozorenja(up.poruke);
+        break;
       case 'undo':       undo(); break;
       case 'stampa':     window.print(); break;
     }

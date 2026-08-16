@@ -632,3 +632,7 @@ textarea.paste:focus { outline: 2px solid var(--accent); border-color: var(--acc
 .fp.big { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
 .fp.num { text-align: right; font-variant-numeric: tabular-nums; }
 .fp.mid { text-align: center; }
+
+/* lista upozorenja u modalu (Provera) */
+.bul { margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; line-height: 1.6; }
+.bul li { margin-bottom: 4px; color: var(--ink-2); }
