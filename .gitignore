@@ -8,3 +8,10 @@ tmp/
 
 # PDF izlazi iz provere (prave se iznova)
 _REFERENCA/pdf/
+
+# Slike strana iz provere (prave se iznova)
+_REFERENCA/slike/
+
+# Privremeni fajlovi koje prave skripte za proveru ispisa
+_proba-print.css
+_proba-slika.html
