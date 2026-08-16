@@ -41,18 +41,24 @@ function brojStrana(pdfPut) {
 }
 
 /* ---------- print.css bez @media print omotaca ---------- */
+/* Odmota SVE @media print blokove, ne samo prvi — inace pravila
+   dopisana u novom bloku ne bi ni bila u proveri, pa bi slika
+   pokazivala nesto drugo od pravog PDF-a. */
 function odmotaj(cssPut) {
-  const s = fs.readFileSync(cssPut, 'utf8');
-  const i = s.indexOf('@media print');
-  if (i === -1) return s;
-  const otvorena = s.indexOf('{', i);
-  let dubina = 0, kraj = -1;
-  for (let k = otvorena; k < s.length; k++) {
-    if (s[k] === '{') dubina++;
-    else if (s[k] === '}') { dubina--; if (dubina === 0) { kraj = k; break; } }
+  let s = fs.readFileSync(cssPut, 'utf8');
+  let i;
+  while ((i = s.indexOf('@media print')) !== -1) {
+    const otvorena = s.indexOf('{', i);
+    if (otvorena === -1) break;
+    let dubina = 0, kraj = -1;
+    for (let k = otvorena; k < s.length; k++) {
+      if (s[k] === '{') dubina++;
+      else if (s[k] === '}') { dubina--; if (dubina === 0) { kraj = k; break; } }
+    }
+    if (kraj === -1) break;
+    s = s.slice(0, i) + s.slice(otvorena + 1, kraj) + s.slice(kraj + 1);
   }
-  const unutra = s.slice(otvorena + 1, kraj);
-  return s.slice(0, i) + unutra + s.slice(kraj + 1);
+  return s;
 }
 
 const { ucitaj } = require('./pripremi-plan.js');

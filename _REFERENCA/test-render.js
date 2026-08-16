@@ -68,13 +68,30 @@ plan.treninzi.forEach(tr => tr.vezbe.forEach(v => {
 t('sve vežbe u dokumentu (' + vezbi + ')', true);
 t('svi koraci izvedbe u dokumentu (' + koraka + ')', true);
 
-console.log('\n4 · Kolone koje klijentkinja popunjava rukom OSTAJU PRAZNE');
-const brPrazno = (h.match(/class="upisi"/g) || []).length;
+console.log('\n4 · KG i Odrađeno su prava polja, ali stižu PRAZNA');
 const brSerija = plan.treninzi.reduce((a, tr) =>
   a + tr.vezbe.reduce((b, v) => b + v.serije.length, 0), 0);
-t('ima praznih polja za upis', brPrazno > 0, brPrazno);
-t('bar jedno prazno polje po seriji (' + brSerija + ' serija)', brPrazno >= brSerija, brPrazno);
+
+/* Od izmene 16.08.2026. KG i Odradjeno vise nisu mrtvi <span>-ovi
+   nego prava polja — trener moze da ih otkuca, a ako ostanu prazna
+   u PDF-u izlaze kao linija za ruku. */
+/* samo serije u vezbama — tabela "Primer u praksi" takodje ima
+   kolonu odradjeno, pa mora da se izuzme */
+const kgPolja  = (h.match(/data-bind="treninzi\.[^"]*\.serije\.\d+\.kg"/g) || []).length;
+const odrPolja = (h.match(/data-bind="treninzi\.[^"]*\.serije\.\d+\.odradjeno"/g) || []).length;
+const upisCel  = (h.match(/<td class="upis">/g) || []).length;
+
+t('svaka serija ima polje za KG (' + brSerija + ')', kgPolja === brSerija, kgPolja);
+t('svaka serija ima polje za Odrađeno (' + brSerija + ')', odrPolja === brSerija, odrPolja);
+t('obe kolone su označene za upis', upisCel === brSerija * 2, upisCel);
 t('zaglavlje kaže "upisuješ ti"', h.indexOf('upisuješ ti') !== -1);
+
+/* i dalje moraju da stignu prazna — sadrzaj upisuje klijentkinja */
+const kgPopunjeno = (h.match(/data-bind="[^"]*\.kg" value="(?!")/g) || []).length;
+t('nijedno KG polje ne stiže popunjeno', kgPopunjeno === 0, kgPopunjeno);
+
+/* polja za odgovore na feedback ostaju linije */
+t('feedback ima linije za odgovor', (h.match(/class="upisi"/g) || []).length > 0);
 t('nijedna serija nema unapred upisano "Odrađeno"',
   plan.treninzi.every(tr => tr.vezbe.every(v => v.serije.every(s => !s.odradjeno))));
 

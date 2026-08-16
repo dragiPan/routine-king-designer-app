@@ -340,8 +340,11 @@ window.UI = (function () {
         '<td class="b">Serija ' + (k + 1) + '</td>' +
         '<td>' + inp(sb + '.ponavljanja', s.ponavljanja, { ph: '8-12' }) + '</td>' +
         '<td>' + inp(sb + '.rpe', s.rpe, { ph: '8' }) + '</td>' +
-        '<td>' + (s.kg ? '<span class="b">' + esc(s.kg) + '</span>' : prazno(50)) + '</td>' +
-        '<td>' + prazno(70) + '</td>' +
+        /* KG i Odrađeno su PRAVA polja — mogu da se otkucaju i u
+           dizajneru. Ako ostanu prazna, u PDF-u izađu kao linija
+           za ruku; ako se popune, odštampa se vrednost. */
+        '<td class="upis">' + inp(sb + '.kg', s.kg, { cls: 'num b' }) + '</td>' +
+        '<td class="upis">' + inp(sb + '.odradjeno', s.odradjeno) + '</td>' +
         '<td>' + ta(sb + '.napomena', s.napomena) + '</td>' +
         '<td class="rowtools">' +
           btn('obrisi-seriju', '×', { cls: 'danger', data: d(i, j, k) }) +

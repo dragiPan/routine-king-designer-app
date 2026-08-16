@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    POVEZIVANJE SVEGA  (ishrana)
    ============================================================ */
 
@@ -38,15 +38,15 @@
   }
 
   function undo() {
-    if (!undoStack.length) return toast('Nema sta da se vrati');
+    if (!undoStack.length) return toast('Nema šta da se vrati');
     redoStack.push(JSON.stringify(plan));
     plan = JSON.parse(undoStack.pop());
     UI.setPlan(plan); UI.render(); cuvaj();
-    toast('Vraceno');
+    toast('Vraćeno');
   }
 
   function redo() {
-    if (!redoStack.length) return toast('Nema sta da se ponovi');
+    if (!redoStack.length) return toast('Nema šta da se ponovi');
     undoStack.push(JSON.stringify(plan));
     plan = JSON.parse(redoStack.pop());
     UI.setPlan(plan); UI.render(); cuvaj();
@@ -177,14 +177,14 @@
       case 'uskladi':
         snapshot();
         var rez = DS.uskladiGramaze(v, DS.ciljObroka(o));
-        var poruka = 'Uskladjeno: ' + UI.fmt(rez.p) + ' P / ' + UI.fmt(rez.m) +
+        var poruka = 'Usklađeno: ' + UI.fmt(rez.p) + ' P / ' + UI.fmt(rez.m) +
                      ' M / ' + UI.fmt(rez.uh) + ' UH / ' + rez.kcal + ' kcal';
         if (rez.nedostizni && rez.nedostizni.length) {
           var opis = rez.nedostizni.map(function (x) {
             return x.naziv + ' ' + UI.fmt(x.postignuto) + '/' + UI.fmt(x.cilj) + ' g' +
                    (x.nemaIzvora ? ' (nema izvora u receptu!)' : '');
           }).join(', ');
-          toast('Nije moguce pogoditi: ' + opis, true);
+          toast('Nije moguće pogoditi: ' + opis, true);
         } else {
           toast(poruka);
         }
@@ -192,7 +192,7 @@
 
       case 'u-biblioteku':
         IO.sacuvajUBiblioteku(v, o.naziv);
-        toast('Sacuvano u biblioteku: ' + (v.naziv || 'bez naziva'));
+        toast('Sačuvano u biblioteku: ' + (v.naziv || 'bez naziva'));
         return;
 
       case 'iz-biblioteke':
@@ -306,7 +306,7 @@
     try {
       novi = jeJson ? IO.izJson(txt) : IO.izTeksta(txt);
     } catch (err) {
-      return toast('Greska pri citanju: ' + err.message, true);
+      return toast('Greška pri čitanju: ' + err.message, true);
     }
 
     snapshot();
@@ -373,7 +373,7 @@
     kl.forEach(function (x) {
       h += '<div class="row">' +
         '<div class="grow"><b>' + UI.esc(x.ime) + '</b>' +
-          '<div class="meta">plan od ' + UI.esc(x.datum) + ' · sacuvano ' + UI.esc(x.izmenjeno) + '</div></div>' +
+          '<div class="meta">plan od ' + UI.esc(x.datum) + ' · sačuvano ' + UI.esc(x.izmenjeno) + '</div></div>' +
         '<button class="mini add" data-ucitaj-klijenta="' + x.id + '">otvori</button>' +
         '<button class="mini danger" data-obrisi-klijenta="' + x.id + '">×</button>' +
       '</div>';
@@ -388,7 +388,7 @@
 
   function otvoriAlate() {
     var d = DS.dnevniCilj(plan);
-    modal('Alati — preracunavanje plana', '' +
+    modal('Alati — preračunavanje plana', '' +
       '<p class="hint">Trenutno: <b>' + d.kcal + ' kcal</b> · ' +
         UI.fmt(d.p) + ' P / ' + UI.fmt(d.m) + ' M / ' + UI.fmt(d.uh) + ' UH</p>' +
 
@@ -444,17 +444,17 @@
 
     /* sabloni */
     if (t.hasAttribute('data-nov-sablon')) {
-      var ime = prompt('Naziv sablona:', plan.klijent.ime || 'Novi sablon');
+      var ime = prompt('Naziv šablona:', plan.klijent.ime || 'Novi šablon');
       if (!ime) return;
       IO.sacuvajSablon(ime, plan);
-      toast('Sablon sacuvan'); otvoriSablone(); return;
+      toast('Šablon sačuvan'); otvoriSablone(); return;
     }
     var us = t.getAttribute('data-ucitaj-sablon');
     if (us) {
       var s = IO.sabloni().filter(function (x) { return x.id === us; })[0];
       if (s) {
         snapshot(); plan = JSON.parse(JSON.stringify(s.plan));
-        UI.setPlan(plan); UI.render(); cuvaj(); zatvori(); toast('Sablon ucitan');
+        UI.setPlan(plan); UI.render(); cuvaj(); zatvori(); toast('Šablon učitan');
       }
       return;
     }
@@ -482,14 +482,14 @@
     /* klijenti */
     if (t.hasAttribute('data-sacuvaj-klijenta')) {
       if (!plan.klijent.ime) return toast('Prvo unesi ime klijenta', true);
-      IO.sacuvajKlijenta(plan); toast('Klijent sacuvan'); otvoriKlijente(); return;
+      IO.sacuvajKlijenta(plan); toast('Klijent sačuvan'); otvoriKlijente(); return;
     }
     var uk = t.getAttribute('data-ucitaj-klijenta');
     if (uk) {
       var kx = IO.klijenti().filter(function (x) { return x.id === uk; })[0];
       if (kx) {
         snapshot(); plan = JSON.parse(JSON.stringify(kx.plan));
-        UI.setPlan(plan); UI.render(); cuvaj(); zatvori(); toast('Ucitan plan: ' + kx.ime);
+        UI.setPlan(plan); UI.render(); cuvaj(); zatvori(); toast('Učitan plan: ' + kx.ime);
       }
       return;
     }
@@ -538,7 +538,7 @@
         });
       });
       UI.render(); cuvaj(); zatvori();
-      toast('Uskladjeno varijanti: ' + br);
+      toast('Usklađeno varijanti: ' + br);
       return;
     }
   }
@@ -553,7 +553,7 @@
     switch (b.getAttribute('data-tb')) {
 
       case 'novi':
-        if (!confirm('Napraviti nov, prazan plan? Trenutni plan ce biti zamenjen.')) return;
+        if (!confirm('Napraviti nov, prazan plan? Trenutni plan će biti zamenjen.')) return;
         snapshot();
         plan = DS.prazanPlan();
         plan.klijent.datum = IO.danas();

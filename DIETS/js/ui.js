@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    PRIKAZ / UREDJIVANJE  (ishrana)
    Dokument JESTE uredjivac — ono sto vidis je tacno ono sto se stampa.
    ============================================================ */
@@ -70,7 +70,7 @@ window.UI = (function () {
       (grupe[f.grupa] = grupe[f.grupa] || []).push(f);
     });
     var h = '<select class="f" data-bind="' + path + '" data-type="food">';
-    h += '<option value="">— rucno —</option>';
+    h += '<option value="">— ručno —</option>';
     Object.keys(grupe).forEach(function (g) {
       h += '<optgroup label="' + esc(g) + '">';
       grupe[g].forEach(function (f) {
@@ -104,7 +104,7 @@ window.UI = (function () {
         '<dt>Datum plana</dt><dd>' + inp('klijent.datum', k.datum, { ph: 'dd.mm.gggg' }) + '</dd>' +
         '<dt>Napomene (alergije, ne voli, voli)</dt><dd>' +
           ta('klijent.napomene', k.napomene, { ph: 'ALERGIJA: … NE VOLI: … VOLI: …' }) + '</dd>' +
-        '<dt>Cilj</dt><dd>' + ta('klijent.cilj', k.cilj, { ph: 'Mrsavljenje / odrzavanje / masa…' }) + '</dd>' +
+        '<dt>Cilj</dt><dd>' + ta('klijent.cilj', k.cilj, { ph: 'Mršavljenje / održavanje / masa…' }) + '</dd>' +
       '</dl>';
   }
 
@@ -145,7 +145,7 @@ window.UI = (function () {
       var c = DS.ciljObroka(o);
       h += '<tr>' +
         '<td>' + inp('obroci.' + i + '.naziv', o.naziv, { cls: 'b' }) + '</td>' +
-        '<td>' + inp('obroci.' + i + '.vreme', o.vreme, { ph: 'npr. dorucak' }) + '</td>' +
+        '<td>' + inp('obroci.' + i + '.vreme', o.vreme, { ph: 'npr. doručak' }) + '</td>' +
         '<td class="num">' + inp('obroci.' + i + '.ciljP', fmt(o.ciljP), { num: true, cls: 'num' }) + '</td>' +
         '<td class="num">' + inp('obroci.' + i + '.ciljM', fmt(o.ciljM), { num: true, cls: 'num' }) + '</td>' +
         '<td class="num">' + inp('obroci.' + i + '.ciljUH', fmt(o.ciljUH), { num: true, cls: 'num' }) + '</td>' +
@@ -228,11 +228,11 @@ window.UI = (function () {
       '<span class="v-num">Varijanta ' + (j + 1) + '</span>' +
       '<div class="grow">' + inp(base + '.naziv', v.naziv, { cls: 'b', ph: 'Naziv jela' }) + '</div>' +
       '<div class="tools">' +
-        btn('uskladi', '⟳ uskladi gramaze', {
-          cls: 'add', title: 'Automatski preracunaj gramaze da pogode cilj obroka',
+        btn('uskladi', '⟳ uskladi gramaže', {
+          cls: 'add', title: 'Automatski preračunaj gramaže da pogode cilj obroka',
           data: ' data-i="' + i + '" data-j="' + j + '"'
         }) +
-        btn('u-biblioteku', '↓ sacuvaj', { data: ' data-i="' + i + '" data-j="' + j + '"' }) +
+        btn('u-biblioteku', '↓ sačuvaj', { data: ' data-i="' + i + '" data-j="' + j + '"' }) +
         btn('kopiraj-varijantu', '⧉', { title: 'Dupliraj', data: ' data-i="' + i + '" data-j="' + j + '"' }) +
         btn('gore-varijantu', '↑', { data: ' data-i="' + i + '" data-j="' + j + '"' }) +
         btn('dole-varijantu', '↓', { data: ' data-i="' + i + '" data-j="' + j + '"' }) +
@@ -246,7 +246,7 @@ window.UI = (function () {
     h += '<table class="t"><thead><tr>' +
       '<th>Sastojak</th>' +
       '<th class="no-print">Namirnica iz baze</th>' +
-      '<th class="num">Gramaza</th><th>Jed.</th>' +
+      '<th class="num">Gramaža</th><th>Jed.</th>' +
       '<th class="num no-print">P</th><th class="num no-print">M</th><th class="num no-print">UH</th>' +
       '<th>Napomena</th><th class="rowtools"></th>' +
     '</tr></thead><tbody>';
@@ -291,7 +291,7 @@ window.UI = (function () {
       h += '<div class="note no-print" style="background:var(--warn-soft);border-color:var(--warn)">' +
         '<span class="lbl" style="color:var(--warn)">Pazi</span>' +
         m.nepoznatih + ' sastojak/sastojka nema podatke o makroima. ' +
-        'Izaberi namirnicu iz baze u koloni "Namirnica iz baze", ili unesi makroe rucno.' +
+        'Izaberi namirnicu iz baze u koloni "Namirnica iz baze", ili unesi makroe ručno.' +
       '</div>';
     }
 

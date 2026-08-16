@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    MODEL PODATAKA + RACUNSKI MOTOR (ishrana)
    ============================================================ */
 
@@ -204,7 +204,7 @@ window.DS = (function () {
         });
         nepoznati.forEach(function (s) {
           u.push(vime + ': "' + (s.naziv || 'bez naziva') +
-                 '" nije povezan sa bazom, pa se ne racuna u makroe.');
+                 '" nije povezan sa bazom, pa se ne računa u makroe.');
         });
 
         if (!v.priprema.filter(function (x) { return (x || '').trim(); }).length) {
@@ -223,7 +223,7 @@ window.DS = (function () {
           if (!c[k]) return;
           if (ocena(m[k], c[k], 0.10) === 'bad') {
             u.push(vime + ': ' + par[1] + ' ' + r1(m[k]) + ' g, a cilj je ' +
-                   r1(c[k]) + ' g. Probaj "Uskladi gramaze".');
+                   r1(c[k]) + ' g. Probaj "Uskladi gramaže".');
           }
         });
       });

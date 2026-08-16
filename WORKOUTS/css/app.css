@@ -699,3 +699,17 @@ table.t.vol td:first-child { font-weight: 600; }
 .fp.big { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
 .fp.num { text-align: right; font-variant-numeric: tabular-nums; }
 .fp.mid { text-align: center; }
+
+/* ============================================================
+   POLJA KOJA SE POPUNJAVAJU (KG, Odradjeno)
+   Prava polja za unos — mogu da se otkucaju u dizajneru.
+   Ako ostanu prazna, u PDF-u izlaze kao linija za pisanje rukom.
+   ============================================================ */
+
+td.upis .f {
+  border-bottom: 1px dashed var(--ink-4);
+  border-radius: 0;
+  min-height: 18px;
+}
+td.upis .f:hover  { background: var(--soft); border-bottom-color: var(--ink-3); }
+td.upis .f:focus  { border-bottom-color: var(--accent); }

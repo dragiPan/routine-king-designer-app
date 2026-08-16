@@ -118,3 +118,13 @@
 
 /* na ekranu podnozje ne postoji */
 .print-footer { display: none; }
+
+/* KG i Odradjeno: na papiru uvek linija, popunjena ili prazna,
+   da klijentkinja ima gde da upise ako plan stampa. */
+@media print {
+  td.upis .fp {
+    display: block !important;
+    border-bottom: 1px solid #8a92a0 !important;
+    min-height: 1.35em;
+  }
+}
