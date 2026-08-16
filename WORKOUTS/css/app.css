@@ -1,13 +1,13 @@
-/* ============================================================
+﻿/* ============================================================
    DPX PLAN DESIGNER — DIZAJN SISTEM
    Isti fajl se koristi i u WORKOUTS folderu.
    Da promenis brend boju, promeni samo --accent ispod.
    ============================================================ */
 
 :root {
-  --accent:        #E2571F;
-  --accent-soft:   #FDF0E9;
-  --accent-line:   #F5C6AC;
+  --accent:        #E11D48;
+  --accent-soft:   #FDEFF2;
+  --accent-line:   #F5B1C0;
 
   --ink:           #14161a;
   --ink-2:         #3d434d;
