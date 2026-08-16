@@ -1,0 +1,99 @@
+/* ============================================================
+   PRINT / PDF  —  A4
+   U Chrome-u:  Ctrl+P  ->  Odrediste: "Sacuvaj kao PDF"
+                         ->  Margine: Podrazumevano
+                         ->  Zaglavlja i podnozja: ISKLJUCENO
+                         ->  Pozadinska grafika: UKLJUCENO
+   ============================================================ */
+
+@page {
+  size: A4;
+  margin: 13mm 13mm 16mm;
+}
+
+@media print {
+
+  html, body {
+    background: #fff !important;
+    font-size: 10.2pt;
+  }
+
+  /* --- sakrij sve sto je alat, ne dokument --- */
+  .toolbar,
+  .modal-bg,
+  .toast,
+  .mini,
+  .rowtools,
+  .h-actions,
+  .tools,
+  .no-print { display: none !important; }
+
+  .desk { padding: 0 !important; display: block !important; }
+
+  .paper {
+    width: auto !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  /* --- polja postaju obican tekst --- */
+  .f {
+    border: none !important;
+    background: transparent !important;
+    outline: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    color: var(--ink) !important;
+    overflow: visible !important;
+  }
+  .f::placeholder { color: transparent !important; }
+
+  /* prazna polja koja klijent popunjava rukom -> tanka linija */
+  .f.blank-line {
+    border-bottom: 1px solid var(--ink-4) !important;
+    min-height: 1.4em;
+  }
+
+  /* --- boje moraju da se stampaju --- */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* --- prelomi --- */
+  .pb { break-before: page !important; }
+
+  .card,
+  .variant,
+  .note,
+  .step { break-inside: avoid; }
+
+  h2.sec { break-after: avoid; }
+  h3.blk { break-after: avoid; }
+  table.t { break-inside: auto; }
+  table.t tr { break-inside: avoid; }
+  thead { display: table-header-group; }
+
+  .doc-title { font-size: 24pt; }
+
+  /* --- podnozje koje se ponavlja na svakoj strani --- */
+  .print-footer {
+    display: block !important;
+    position: fixed;
+    bottom: -10mm;
+    left: 0;
+    right: 0;
+    font-size: 7.5pt;
+    letter-spacing: .04em;
+    color: var(--ink-3);
+    border-top: 1px solid var(--line);
+    padding-top: 2.5mm;
+    display: flex !important;
+    justify-content: space-between;
+  }
+}
+
+/* na ekranu podnozje ne postoji */
+.print-footer { display: none; }

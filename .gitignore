@@ -1,0 +1,10 @@
+# privremeni fajlovi
+tmp/
+*.tmp
+*.log
+
+# Excel privremeni fajlovi
+~$*.xlsx
+
+# PDF izlazi iz provere (prave se iznova)
+_REFERENCA/pdf/

@@ -1,0 +1,917 @@
+{
+  "klijent": {
+    "ime": "Klijentkinja",
+    "datum": "",
+    "polGodine": "Ženski",
+    "visinaTezina": "175 cm / 115 kg",
+    "napomene": "Artritis kukova, karlice i donjih leđa. Stara operacija leve potkolenice (tibia i fibula), zabranjeni su skokovi, doskoci i eksplozivni pokreti. Prve 4 nedelje oprezno testiramo reakciju zglobova na opterećenje.",
+    "cilj": "Redukcija telesne mase uz očuvanje i izgradnju mišićne mase, povećanje snage i izdržljivosti. Estetski cilj je hourglass figura, zato prioritet dajemo širini leđa, bočnoj glavi ramena i gluteusu.",
+    "staz": "5 godina treninga do 2020, zatim oko 5 godina pauze. Povratnica, očekuje se muscle memory efekat."
+  },
+  "parametri": {
+    "split": "Full Body",
+    "frekvencija": "3x nedeljno",
+    "model": "Dupla progresija",
+    "trajanjeBloka": "8-12 nedelja",
+    "trajanjeTreninga": "60-75 min",
+    "kardio": "Ciljani broj koraka dnevno, bez trčanja i skakanja",
+    "napomena": "Ciljano nam je da treniramo ponedeljkom, sredom i petkom. Naravno, ukoliko iz nekog razloga ne stigneš neki od tih dana, slobodno ga pomeri. Samo nemoj da radiš dva dana zaredom, neka između uvek bude bar jedan dan odmora."
+  },
+  "raspored": [
+    {
+      "dan": "Ponedeljak",
+      "trening": "TRENING 1",
+      "fokus": "Full Body A, leg press i hip thrust kao glavni pokreti",
+      "napomena": "Prvi trening u nedelji, najsvežija si"
+    },
+    {
+      "dan": "Utorak",
+      "trening": "Odmor",
+      "fokus": "Šetnja i koraci",
+      "napomena": "Aktivan oporavak"
+    },
+    {
+      "dan": "Sreda",
+      "trening": "TRENING 2",
+      "fokus": "Full Body B, goblet squat i rumunsko mrtvo dizanje",
+      "napomena": ""
+    },
+    {
+      "dan": "Četvrtak",
+      "trening": "Odmor",
+      "fokus": "Šetnja i koraci",
+      "napomena": "Aktivan oporavak"
+    },
+    {
+      "dan": "Petak",
+      "trening": "TRENING 3",
+      "fokus": "Full Body C, jednonožni rad i hip thrust",
+      "napomena": ""
+    },
+    {
+      "dan": "Subota",
+      "trening": "Odmor",
+      "fokus": "Šetnja i koraci",
+      "napomena": ""
+    },
+    {
+      "dan": "Nedelja",
+      "trening": "Odmor",
+      "fokus": "Šetnja i koraci",
+      "napomena": ""
+    }
+  ],
+  "zagrevanje": [
+    "10 minuta traka ili kardio sprava po izboru, veoma lagano, tako da ti ne uzme snagu za glavni trening. Ako si već zagrejana, na primer ako je napolju vrućina, preskoči ovaj korak i idi odmah na pripremne serije.",
+    "Samo na PRVOJ složenoj vežbi treninga uradi 2 pripremne serije. Prva: 12 ponavljanja sa praznom šipkom ili oko 30% radne kilaže. Druga: 5 ponavljanja sa 60% radne kilaže. Ove serije ne idu do otkaza i ne upisuju se u tabelu, cilj im je da te pripreme a ne da ti oduzmu snagu.",
+    "Na ostalim vežbama pripremne serije nisu potrebne. Kreni odmah u prvu radnu seriju, ali strogo vodi računa o formi i nigde ne žuri."
+  ],
+  "treninzi": [
+    {
+      "naziv": "TRENING 1",
+      "fokus": "Full Body A, leg press i hip thrust kao glavni pokreti",
+      "dan": "Ponedeljak",
+      "vezbe": [
+        {
+          "naziv": "Leg press 45 stepeni",
+          "serije": [
+            {
+              "ponavljanja": "8-12",
+              "rpe": "7",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            },
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            }
+          ],
+          "izvedba": [
+            "Stopala u sredini platforme, u širini kukova, prsti blago prema van.",
+            "Spuštaj teret do dubine na kojoj nema nelagode u kuku. Dubinu tražimo postupno, ne forsiramo je.",
+            "Kolena prate liniju stopala, donja leđa su celo vreme priljubljena uz naslon.",
+            "Guraj celim stopalom. Slobodno možeš da zaključaš kolena na vrhu pokreta, da uzmeš dah za sledeće ponavljanje. Samo nigde ne žuri."
+          ],
+          "zamena": "Hack squat ili squat mašina. Ako ne znaš izvedbu zamenske vežbe, slobodno me pitaj pre nego što je uradiš.",
+          "tempo": "2 sekunde spuštanje, kontrolisano guranje",
+          "pauza": "3 min",
+          "komentar": "",
+          "grupe": [
+            {
+              "g": "Kvadriceps",
+              "udeo": 1
+            }
+          ],
+          "slozena": true
+        },
+        {
+          "naziv": "Chest press mašina",
+          "serije": [
+            {
+              "ponavljanja": "8-12",
+              "rpe": "7",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            },
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            }
+          ],
+          "izvedba": [
+            "Namesti sedište tako da su ti ručke u visini sredine grudi.",
+            "Ravna leđa nasloni uz naslon i spusti ramena.",
+            "Guraj do skoro pune ekstenzije, bez zaključavanja laktova.",
+            "Spuštaj kontrolisano dok ne osetiš istezanje u grudima, ali nikada u toku radne serije nemoj da spustiš teg do kraja i skineš napetost."
+          ],
+          "zamena": "Bench press sa bučicama, samo ako je izvedba komforna. Ako ne znaš izvedbu zamenske vežbe, slobodno me pitaj pre nego što je uradiš.",
+          "tempo": "2 sekunde spuštanje, kontrolisano guranje",
+          "pauza": "3 min",
+          "komentar": "",
+          "grupe": [
+            {
+              "g": "Prsa (push)",
+              "udeo": 1
+            }
+          ],
+          "slozena": true
+        },
+        {
+          "naziv": "Hip thrust (mašina ili šipka)",
+          "serije": [
+            {
+              "ponavljanja": "8-12",
+              "rpe": "7",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            },
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            }
+          ],
+          "izvedba": [
+            "Donja ivica lopatica naslonjena na klupu. Ako radiš na mašini, naslon je najčešće već pod uglom, pa se samo normalno nasloni na njega.",
+            "Stopala postavi tako da su ti potkolenice pod pravim uglom u odnosu na pod u gornjoj poziciji.",
+            "Guraj petama i stegni gluteus na vrhu 1 sekundu, bez preteranog izvijanja donjih leđa.",
+            "Spuštaj kontrolisano, ne odbijaj teret od poda."
+          ],
+          "zamena": "Nema zamene, hip thrust uvek može da se radi.",
+          "tempo": "2 sekunde spuštanje, 1 sekunda stisak na vrhu",
+          "pauza": "3 min",
+          "komentar": "",
+          "grupe": [
+            {
+              "g": "Gluteus maximus",
+              "udeo": 1
+            }
+          ],
+          "slozena": true
+        },
+        {
+          "naziv": "Lat pulldown (nadhvat)",
+          "serije": [
+            {
+              "ponavljanja": "8-12",
+              "rpe": "7",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            },
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            }
+          ],
+          "izvedba": [
+            "OBAVEZNO koristi gurtne. Ne želimo da te stisak šake izda pre nego što leđa odrade svoj posao.",
+            "Hvat nešto širi od ramena, butine fiksirane pod jastukom.",
+            "Kreni pokret spuštanjem lopatica, pa tek onda povuci laktovima nadole.",
+            "Šipku povuci do gornjeg dela grudi, grudi gurni prema šipci, pa vrati kontrolisano do pune ekstenzije ruku."
+          ],
+          "zamena": "Assisted pull up mašina. Ako ne znaš izvedbu zamenske vežbe, slobodno me pitaj pre nego što je uradiš.",
+          "tempo": "1-2 sekunde povlačenje, 2-3 sekunde povratak",
+          "pauza": "3 min",
+          "komentar": "Gurtne obavezne!",
+          "grupe": [
+            {
+              "g": "Leda (pull)",
+              "udeo": 1
+            }
+          ],
+          "slozena": true
+        },
+        {
+          "naziv": "Nožna ekstenzija",
+          "serije": [
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            }
+          ],
+          "izvedba": [
+            "Namesti naslon tako da ti koleno bude poravnato sa osom rotacije mašine.",
+            "Ispruži noge do pune ekstenzije i zadrži 1 sekundu.",
+            "Spuštaj polako, bez naglog puštanja tereta.",
+            "Ako se javi bol u prednjem delu kolena, smanji obim pokreta i javi mi odmah."
+          ],
+          "zamena": "Sissy squat. Ako ne znaš izvedbu zamenske vežbe, slobodno me pitaj pre nego što je uradiš.",
+          "tempo": "1 sekunda gore, 2-3 sekunde dole",
+          "pauza": "2 min",
+          "komentar": "",
+          "grupe": [
+            {
+              "g": "Kvadriceps",
+              "udeo": 1
+            }
+          ],
+          "slozena": false
+        },
+        {
+          "naziv": "Machine lateral raise (bočna glava ramena)",
+          "serije": [
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            },
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            }
+          ],
+          "izvedba": [
+            "Ruke blago savijene u laktovima i fiksirane u tom uglu celu seriju.",
+            "Podiži ruke u stranu do visine ramena, laktovi vode pokret a ne šake.",
+            "Ne diži ramena prema ušima i ne zamahuj telom da bi podigla teret.",
+            "Spuštaj kontrolisano 2 sekunde, bez puštanja tereta."
+          ],
+          "zamena": "Prvi izbor je uvek mašina. Ako je nema ili je zauzeta, radi sa bučicama ili na kablu jednoručno. Ako ne znaš izvedbu zamenske vežbe, slobodno me pitaj pre nego što je uradiš.",
+          "tempo": "1 sekunda gore, 2 sekunde dole",
+          "pauza": "2 min",
+          "komentar": "",
+          "grupe": [
+            {
+              "g": "Ramena, bocna glava",
+              "udeo": 1
+            }
+          ],
+          "slozena": false
+        },
+        {
+          "naziv": "Abdukcija kuka na mašini (naslonjena unazad)",
+          "serije": [
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            },
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            }
+          ],
+          "izvedba": [
+            "Sedi na mašinu, ali NE uspravno. Nasloni gornja leđa na naslon i nagni se unazad.",
+            "Zadnjicu pomeri napred, na samu ivicu sedišta. Taj položaj repliciraš kao da stojiš, i tako pogađamo gornji deo gluteusa.",
+            "Razmakni kolena kontrolisano do kraja obima pokreta, bez zamaha i bez pomeranja trupa.",
+            "Zadrži 1 sekundu u krajnjoj poziciji, pa vraćaj polako. Nikada nemoj da spustiš teg do kraja u toku radne serije."
+          ],
+          "zamena": "Cable abdukcija stojeći ili bočni koraci sa gumom. Ako ne znaš izvedbu zamenske vežbe, slobodno me pitaj pre nego što je uradiš.",
+          "tempo": "1 sekunda stisak, 2 sekunde povratak",
+          "pauza": "2 min",
+          "komentar": "",
+          "grupe": [
+            {
+              "g": "Gluteus medius i minimus",
+              "udeo": 1
+            }
+          ],
+          "slozena": false
+        }
+      ],
+      "feedback": [
+        "Kako se trening osećao (1-10)",
+        "Bol u kuku ili donjim leđima (DA/NE i opis)",
+        "Bol u levoj nozi ili kolenu (DA/NE i opis)",
+        "Vežba na kojoj si imala poteškoća sa izvedbom",
+        "Odrađen ceo trening (DA/NE)",
+        "Dodatna napomena treneru"
+      ]
+    },
+    {
+      "naziv": "TRENING 2",
+      "fokus": "Full Body B, goblet squat i rumunsko mrtvo dizanje",
+      "dan": "Sreda",
+      "vezbe": [
+        {
+          "naziv": "Goblet squat",
+          "serije": [
+            {
+              "ponavljanja": "8-12",
+              "rpe": "7.0",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            },
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8.0",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            }
+          ],
+          "izvedba": [
+            "Pod pete stavi male tegove od 1.25 ili 2.5 kg. To ti omogućava da ostaneš uspravna i rasterećuje kuk.",
+            "Bučicu ili teg drži uz grudi, laktovi nadole, trup uspravan. Stopala u širini ramena, prsti blago prema van.",
+            "KRENI SA VRLO MALOM KILAŽOM. Prve nedelje su tu da se kolena naviknu na pokret, ne da se diže teško.",
+            "Spuštaj se do dubine bez nelagode u kuku i kolenu. Dubinu gradimo postupno, guraj celim stopalom."
+          ],
+          "zamena": "Smith squat mašina. Šipku stavi napred na ramena, tegove pod pete isto kao kod gobleta, i pusti da ti šipka diktira putanju spuštanja. Ako ne znaš izvedbu zamenske vežbe, slobodno me pitaj pre nego što je uradiš.",
+          "tempo": "2-3 sekunde spuštanje, kontrolisano dizanje",
+          "pauza": "3 min",
+          "komentar": "",
+          "grupe": [
+            {
+              "g": "Kvadriceps",
+              "udeo": 1
+            }
+          ],
+          "slozena": true
+        },
+        {
+          "naziv": "Shoulder press mašina",
+          "serije": [
+            {
+              "ponavljanja": "8-12",
+              "rpe": "7",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            },
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            }
+          ],
+          "izvedba": [
+            "Namesti sedište tako da su ti ručke u visini ramena.",
+            "Leđa naslonjena, stomak lagano stegnut, bez izvijanja donjih leđa.",
+            "Guraj nagore do skoro pune ekstenzije, bez zaključavanja laktova.",
+            "Spuštaj kontrolisano do visine ramena."
+          ],
+          "zamena": "Bučice shoulder press sedeći sa naslonom. Ako ne znaš izvedbu zamenske vežbe, slobodno me pitaj pre nego što je uradiš.",
+          "tempo": "2 sekunde spuštanje, kontrolisano guranje",
+          "pauza": "3 min",
+          "komentar": "",
+          "grupe": [
+            {
+              "g": "Ramena, prednja glava",
+              "udeo": 1
+            }
+          ],
+          "slozena": true
+        },
+        {
+          "naziv": "Rumunsko mrtvo dizanje (bučice)",
+          "serije": [
+            {
+              "ponavljanja": "8-12",
+              "rpe": "7",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            },
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            }
+          ],
+          "izvedba": [
+            "OBAVEZNO koristi gurtne. Ne želimo da te stisak šake izda pre zadnje lože.",
+            "Kolena blago savijena i fiksirana u tom uglu ceo pokret. Guraj kukove unazad, bučice klize tik uz noge.",
+            "Spuštaj dok osećaš istezanje u zadnjoj loži. Dovoljno je da staneš negde u visini kolena, a ako možeš malo niže, ne škodi. Leđa ostaju ravna, ne zaobljuj ih.",
+            "Vrati se stiskom gluteusa, bez izvijanja leđa na vrhu."
+          ],
+          "zamena": "Back extension sa tegom. Ako ne znaš izvedbu zamenske vežbe, slobodno me pitaj pre nego što je uradiš.",
+          "tempo": "3 sekunde spuštanje, 1 sekunda dizanje",
+          "pauza": "3 min",
+          "komentar": "Gurtne obavezne!",
+          "grupe": [
+            {
+              "g": "Gluteus maximus",
+              "udeo": 1
+            },
+            {
+              "g": "Zadnja loza",
+              "udeo": 0.5
+            }
+          ],
+          "slozena": true
+        },
+        {
+          "naziv": "Seated row sa naslonom za grudi",
+          "serije": [
+            {
+              "ponavljanja": "8-12",
+              "rpe": "7",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            },
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            }
+          ],
+          "izvedba": [
+            "OBAVEZNO varijanta sa naslonom za grudi, nikako bez naslona. Danas već imaš rumunsko mrtvo dizanje, pa ne želimo dodatno da opterećujemo donja leđa.",
+            "OBAVEZNO koristi gurtne.",
+            "Kreni povlačenjem lopatica, laktovi uz telo. Povuci do stomaka i stegni lopatice 1 sekundu.",
+            "Vrati kontrolisano do pune ekstenzije ruku, trup ostaje priljubljen uz naslon."
+          ],
+          "zamena": "Chest supported row sa bučicama na kosoj klupi. Ako ne znaš izvedbu zamenske vežbe, slobodno me pitaj pre nego što je uradiš.",
+          "tempo": "1-2 sekunde povlačenje, 2-3 sekunde povratak",
+          "pauza": "3 min",
+          "komentar": "Gurtne obavezne!",
+          "grupe": [
+            {
+              "g": "Leda (pull)",
+              "udeo": 1
+            }
+          ],
+          "slozena": true
+        },
+        {
+          "naziv": "Sedeća nožna fleksija",
+          "serije": [
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            }
+          ],
+          "izvedba": [
+            "Fiksator za kolena treba da bude tik iznad kolena. Leđa normalno nasloni uz naslon, a valjak sa sunđerom treba da stoji u visini Ahilove tetive u gornjem položaju.",
+            "Savij noge do pune kontrakcije i zadrži 1 sekundu.",
+            "Vrati polako i kontrolisano."
+          ],
+          "zamena": "Ležeći ili stojeći leg curl, koja god je mašina slobodna. Ako sedeći leg curl nema fiksator za kolena, radije uradi jednu od ove dve alternative. Ako ne znaš izvedbu zamenske vežbe, slobodno me pitaj pre nego što je uradiš.",
+          "tempo": "1 sekunda kontrakcija, 2-3 sekunde povratak",
+          "pauza": "2 min",
+          "komentar": "",
+          "grupe": [
+            {
+              "g": "Zadnja loza",
+              "udeo": 1
+            }
+          ],
+          "slozena": false
+        },
+        {
+          "naziv": "Listovi na mašini",
+          "serije": [
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            },
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            }
+          ],
+          "izvedba": [
+            "Stopala u širini kukova, prsti pravo napred.",
+            "Spuštaj petu ispod nivoa platforme do punog istezanja lista.",
+            "Podigni se na prste, malo više od poravnatih stopala, i zadrži 1 sekundu.",
+            "Bez odskakanja i bez brzih ponavljanja. Ako osetiš nelagodu u levoj potkolenici, prekini i javi mi."
+          ],
+          "zamena": "Stojeća calf raise mašina ili jednonožno sa bučicom. Ako ne znaš izvedbu zamenske vežbe, slobodno me pitaj pre nego što je uradiš.",
+          "tempo": "1 sekunda stisak gore, 2-3 sekunde spuštanje",
+          "pauza": "2 min",
+          "komentar": "",
+          "grupe": [
+            {
+              "g": "Listovi",
+              "udeo": 1
+            }
+          ],
+          "slozena": false
+        }
+      ],
+      "feedback": [
+        "Kako se trening osećao (1-10)",
+        "Bol u kuku ili donjim leđima (DA/NE i opis)",
+        "Bol u levoj nozi ili kolenu (DA/NE i opis)",
+        "Vežba na kojoj si imala poteškoća sa izvedbom",
+        "Odrađen ceo trening (DA/NE)",
+        "Dodatna napomena treneru"
+      ]
+    },
+    {
+      "naziv": "TRENING 3",
+      "fokus": "Full Body C, jednonožni rad i hip thrust",
+      "dan": "Petak",
+      "vezbe": [
+        {
+          "naziv": "Jednonožni leg press",
+          "serije": [
+            {
+              "ponavljanja": "8-12",
+              "rpe": "7",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            },
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            }
+          ],
+          "izvedba": [
+            "Radi jednu nogu na platformi, a drugu nogu ispruži ispod platforme, slično kao kod step upa sa kablom.",
+            "Idi duboko, jer nam je cilj da se gluteus dobro istegne u donjoj poziciji.",
+            "Koleno prati liniju stopala, bez uvrtanja unutra. Guraj petom.",
+            "Ako osetiš nelagodu u kuku ili kolenu, smanji dubinu i javi mi odmah."
+          ],
+          "zamena": "Bugarski čučanj, sa zadnjom nogom na klupi. Isto pravilo, ide se duboko radi istezanja gluteusa. Ako ne znaš izvedbu zamenske vežbe, slobodno me pitaj pre nego što je uradiš.",
+          "tempo": "2-3 sekunde spuštanje, kontrolisano guranje",
+          "pauza": "3 min",
+          "komentar": "",
+          "grupe": [
+            {
+              "g": "Kvadriceps",
+              "udeo": 1
+            }
+          ],
+          "slozena": true
+        },
+        {
+          "naziv": "Chest press mašina",
+          "serije": [
+            {
+              "ponavljanja": "8-12",
+              "rpe": "7",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            },
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            }
+          ],
+          "izvedba": [
+            "Namesti sedište tako da su ti ručke u visini sredine grudi.",
+            "Ravna leđa nasloni uz naslon i spusti ramena.",
+            "Guraj do skoro pune ekstenzije, bez zaključavanja laktova.",
+            "Spuštaj kontrolisano dok ne osetiš istezanje u grudima, ali nikada u toku radne serije nemoj da spustiš teg do kraja i skineš napetost."
+          ],
+          "zamena": "Bench press sa bučicama, samo ako je izvedba komforna. Ako ne znaš izvedbu zamenske vežbe, slobodno me pitaj pre nego što je uradiš.",
+          "tempo": "2 sekunde spuštanje, kontrolisano guranje",
+          "pauza": "3 min",
+          "komentar": "",
+          "grupe": [
+            {
+              "g": "Prsa (push)",
+              "udeo": 1
+            }
+          ],
+          "slozena": true
+        },
+        {
+          "naziv": "Hip thrust (mašina ili šipka)",
+          "serije": [
+            {
+              "ponavljanja": "8-12",
+              "rpe": "7",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            },
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            }
+          ],
+          "izvedba": [
+            "Donja ivica lopatica naslonjena na klupu. Ako radiš na mašini, naslon je najčešće već pod uglom, pa se samo normalno nasloni na njega.",
+            "Stopala postavi tako da su ti potkolenice pod pravim uglom u odnosu na pod u gornjoj poziciji.",
+            "Guraj petama i stegni gluteus na vrhu 1 sekundu, bez preteranog izvijanja donjih leđa.",
+            "Spuštaj kontrolisano, ne odbijaj teret od poda."
+          ],
+          "zamena": "Nema zamene, hip thrust uvek može da se radi.",
+          "tempo": "2 sekunde spuštanje, 1 sekunda stisak na vrhu",
+          "pauza": "3 min",
+          "komentar": "",
+          "grupe": [
+            {
+              "g": "Gluteus maximus",
+              "udeo": 1
+            }
+          ],
+          "slozena": true
+        },
+        {
+          "naziv": "Lat pulldown (nadhvat)",
+          "serije": [
+            {
+              "ponavljanja": "8-12",
+              "rpe": "7",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            },
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            }
+          ],
+          "izvedba": [
+            "OBAVEZNO koristi gurtne. Ne želimo da te stisak šake izda pre nego što leđa odrade svoj posao.",
+            "Hvat nešto širi od ramena, butine fiksirane pod jastukom.",
+            "Kreni pokret spuštanjem lopatica, pa tek onda povuci laktovima nadole.",
+            "Šipku povuci do gornjeg dela grudi, grudi gurni prema šipci, pa vrati kontrolisano do pune ekstenzije ruku."
+          ],
+          "zamena": "Assisted pull up mašina. Ako ne znaš izvedbu zamenske vežbe, slobodno me pitaj pre nego što je uradiš.",
+          "tempo": "1-2 sekunde povlačenje, 2-3 sekunde povratak",
+          "pauza": "3 min",
+          "komentar": "Gurtne obavezne!",
+          "grupe": [
+            {
+              "g": "Leda (pull)",
+              "udeo": 1
+            }
+          ],
+          "slozena": true
+        },
+        {
+          "naziv": "Nožna ekstenzija",
+          "serije": [
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            }
+          ],
+          "izvedba": [
+            "Namesti naslon tako da ti koleno bude poravnato sa osom rotacije mašine.",
+            "Ispruži noge do pune ekstenzije i zadrži 1 sekundu.",
+            "Spuštaj polako, bez naglog puštanja tereta.",
+            "Ako se javi bol u prednjem delu kolena, smanji obim pokreta i javi mi odmah."
+          ],
+          "zamena": "Sissy squat. Ako ne znaš izvedbu zamenske vežbe, slobodno me pitaj pre nego što je uradiš.",
+          "tempo": "1 sekunda gore, 2-3 sekunde dole",
+          "pauza": "2 min",
+          "komentar": "",
+          "grupe": [
+            {
+              "g": "Kvadriceps",
+              "udeo": 1
+            }
+          ],
+          "slozena": false
+        },
+        {
+          "naziv": "Machine lateral raise (bočna glava ramena)",
+          "serije": [
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            },
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            }
+          ],
+          "izvedba": [
+            "Ruke blago savijene u laktovima i fiksirane u tom uglu celu seriju.",
+            "Podiži ruke u stranu do visine ramena, laktovi vode pokret a ne šake.",
+            "Ne diži ramena prema ušima i ne zamahuj telom da bi podigla teret.",
+            "Spuštaj kontrolisano 2 sekunde, bez puštanja tereta."
+          ],
+          "zamena": "Prvi izbor je uvek mašina. Ako je nema ili je zauzeta, radi sa bučicama ili na kablu jednoručno. Ako ne znaš izvedbu zamenske vežbe, slobodno me pitaj pre nego što je uradiš.",
+          "tempo": "1 sekunda gore, 2 sekunde dole",
+          "pauza": "2 min",
+          "komentar": "",
+          "grupe": [
+            {
+              "g": "Ramena, bocna glava",
+              "udeo": 1
+            }
+          ],
+          "slozena": false
+        },
+        {
+          "naziv": "Abdukcija kuka na mašini (naslonjena unazad)",
+          "serije": [
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            },
+            {
+              "ponavljanja": "8-12",
+              "rpe": "8",
+              "kg": "",
+              "odradjeno": "",
+              "napomena": ""
+            }
+          ],
+          "izvedba": [
+            "Sedi na mašinu, ali NE uspravno. Nasloni gornja leđa na naslon i nagni se unazad.",
+            "Zadnjicu pomeri napred, na samu ivicu sedišta. Taj položaj repliciraš kao da stojiš, i tako pogađamo gornji deo gluteusa.",
+            "Razmakni kolena kontrolisano do kraja obima pokreta, bez zamaha i bez pomeranja trupa.",
+            "Zadrži 1 sekundu u krajnjoj poziciji, pa vraćaj polako. Nikada nemoj da spustiš teg do kraja u toku radne serije."
+          ],
+          "zamena": "Cable abdukcija stojeći ili bočni koraci sa gumom. Ako ne znaš izvedbu zamenske vežbe, slobodno me pitaj pre nego što je uradiš.",
+          "tempo": "1 sekunda stisak, 2 sekunde povratak",
+          "pauza": "2 min",
+          "komentar": "",
+          "grupe": [
+            {
+              "g": "Gluteus medius i minimus",
+              "udeo": 1
+            }
+          ],
+          "slozena": false
+        }
+      ],
+      "feedback": [
+        "Kako se trening osećao (1-10)",
+        "Bol u kuku ili donjim leđima (DA/NE i opis)",
+        "Bol u levoj nozi ili kolenu (DA/NE i opis)",
+        "Vežba na kojoj si imala poteškoća sa izvedbom",
+        "Odrađen ceo trening (DA/NE)",
+        "Dodatna napomena treneru"
+      ]
+    }
+  ],
+  "pravilaProgresije": [
+    "Kreni sa kilažom koju možeš da odradiš za 8 ponavljanja, gde ti je prva serija na RPE 7, a druga na RPE 8.",
+    "Iz treninga u trening dodaješ po jedno ponavljanje, sa istom kilažom: 2x8, pa 2x9, pa 2x10, pa 2x11, pa 2x12.",
+    "Kada odradiš obe serije na 12 ponavljanja, a da nisi prešla RPE 8, na sledećem treningu dižeš kilažu.",
+    "Kilažu dižeš za 2.5 kg na složenim vežbama, odnosno za najmanji mogući skok na mašini ili bučici kod izolacija.",
+    "Sa novom, težom kilažom ponavljanja će ti pasti nazad na 8. To je normalno i to je suština ove metode.",
+    "Zatim ponavljaš isti ciklus: penješ ponavljanja do 12, pa opet dižeš kilažu. Tako se progresija nikada ne zaustavi naglo.",
+    "U ovom bloku nikada ne idemo preko RPE 8. Ako serija pređe RPE 8, ostaješ na istoj kilaži još jedan trening.",
+    "Tehnika, tempo i pauze između serija moraju da ostanu identični, inače poređenje iz nedelje u nedelju više ništa ne znači."
+  ],
+  "primerProgresije": [
+    {
+      "nedelja": "Nedelja 1",
+      "kilaza": "40 kg",
+      "odradjeno": "2 x 8",
+      "rpe": "8",
+      "sledece": "Dodaj ponavljanje, sledeći put 2 x 9"
+    },
+    {
+      "nedelja": "Nedelja 2",
+      "kilaza": "40 kg",
+      "odradjeno": "2 x 9",
+      "rpe": "8",
+      "sledece": "Dodaj ponavljanje, sledeći put 2 x 10"
+    },
+    {
+      "nedelja": "Nedelja 3",
+      "kilaza": "40 kg",
+      "odradjeno": "2 x 10",
+      "rpe": "8",
+      "sledece": "Dodaj ponavljanje, sledeći put 2 x 11"
+    },
+    {
+      "nedelja": "Nedelja 4",
+      "kilaza": "40 kg",
+      "odradjeno": "2 x 11",
+      "rpe": "8",
+      "sledece": "Dodaj ponavljanje, sledeći put 2 x 12"
+    },
+    {
+      "nedelja": "Nedelja 5",
+      "kilaza": "40 kg",
+      "odradjeno": "2 x 12",
+      "rpe": "8",
+      "sledece": "Gornja granica dostignuta, dižeš na 42.5 kg"
+    },
+    {
+      "nedelja": "Nedelja 6",
+      "kilaza": "42.5 kg",
+      "odradjeno": "2 x 8",
+      "rpe": "8",
+      "sledece": "Ponavljanja su pala, to je očekivano. Ciklus kreće ispočetka"
+    }
+  ],
+  "napomene": [
+    "SNIMANJE: prve 2 nedelje snimaj izvedbu svih vežbi. Stavi flašicu vode sa strane, nasloni telefon na nju, uključi kameru i snimi radnu seriju. Tako vidim tvoju formu i mogu na vreme da te ispravim.",
+    "Ako imaš bilo kakvu poteškoću sa nekom vežbom, ne muči se do kraja bloka. Javi mi što pre i napravićemo adaptaciju.",
+    "GURTNE: obavezne su na svakoj vežbi gde vučeš ili držiš teret u ruci, dakle na lat pulldownu, seated rowu i rumunskom mrtvom dizanju. Ne želimo da ti stisak šake izda pre nego što ciljani mišić odradi svoj posao.",
+    "Prve 2 nedelje svesno kreni potcenjeno sa kilažama. Bolje je da bude prelagano nego da nas kuk ili koleno zaustave u trećoj nedelji.",
+    "Zbog stare operacije leve potkolenice nema skokova, doskoka ni eksplozivnih pokreta, ni u zagrevanju.",
+    "Bilo kakav bol u kuku, donjim leđima, levoj nozi ili kolenu javi mi odmah, ne čekaj nedeljni update.",
+    "Ako se pojavi razlika u snazi između leve i desne noge, javi mi. To rešavamo jednonožnim radom.",
+    "Pripremne serije se ne broje i ne upisuju u tabelu. Upisuješ samo radne serije.",
+    "Ako je mašina zauzeta, koristi vežbu iz reda Zamena vežbe i to zabeleži u napomenu. Ako ne znaš izvedbu zamene, pitaj me pre nego što je uradiš."
+  ],
+  "legenda": [
+    {
+      "pojam": "ŽUTA POLJA",
+      "opis": "Polja koja ti popunjavaš: kilaže, odrađena ponavljanja i komentari. Sve ostalo ne diraj."
+    },
+    {
+      "pojam": "SIVA POLJA",
+      "opis": "Automatski izračun, sama se popunjavaju. U njih ne upisuj ništa."
+    },
+    {
+      "pojam": "Serije",
+      "opis": "Broj radnih serija. Pripremne serije se ne broje i ne upisuju."
+    },
+    {
+      "pojam": "Ponavljanja",
+      "opis": "Ciljni raspon ponavljanja je 8 do 12 na svim vežbama."
+    },
+    {
+      "pojam": "RPE",
+      "opis": "Koliko je serija bila teška. RPE 7 znači da sigurno možeš još 3 ponavljanja, RPE 8 znači da sigurno možeš još 2. U ovom bloku nikada ne idemo preko RPE 8."
+    },
+    {
+      "pojam": "Pauza",
+      "opis": "Odmor između serija. Složene vežbe minimum 3 minuta, izolacije minimum 2 minuta. Nikad kraće."
+    },
+    {
+      "pojam": "KG",
+      "opis": "Radna kilaža koju si koristila u toj seriji."
+    },
+    {
+      "pojam": "Odrađeno",
+      "opis": "Koliko si ponavljanja stvarno odradila u toj seriji."
+    }
+  ]
+}

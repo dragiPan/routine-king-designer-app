@@ -1,0 +1,503 @@
+/* ============================================================
+   PRIKAZ / UREDJIVANJE  (trening)
+   Dokument JESTE uredjivac — ono sto vidis je tacno ono sto se stampa.
+
+   Kolone "KG" i "Odradjeno" ostaju PRAZNE u PDF-u: to klijentkinja
+   popunjava rukom u teretani. Trenerski kalkulator progresije je
+   odvojen (dugme "progresija") i ne stampa se.
+   ============================================================ */
+
+window.UI = (function () {
+
+  var root, plan;
+
+  /* ---------- pomocne ---------- */
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function fmt(x) {
+    var v = WS.n(x);
+    return (Math.round(v * 10) / 10).toString().replace(/\.0$/, '');
+  }
+
+  function inp(path, val, opts) {
+    opts = opts || {};
+    return '<input class="f' + (opts.cls ? ' ' + opts.cls : '') + '" type="text"' +
+      ' data-bind="' + path + '"' +
+      (opts.num ? ' data-type="num"' : '') +
+      ' value="' + esc(val) + '"' +
+      ' placeholder="' + esc(opts.ph || '') + '">';
+  }
+
+  function ta(path, val, opts) {
+    opts = opts || {};
+    return '<textarea class="f' + (opts.cls ? ' ' + opts.cls : '') + '" rows="1"' +
+      ' data-bind="' + path + '"' +
+      ' placeholder="' + esc(opts.ph || '') + '">' + esc(val) + '</textarea>';
+  }
+
+  function btn(act, label, opts) {
+    opts = opts || {};
+    return '<button class="mini' + (opts.cls ? ' ' + opts.cls : '') + '"' +
+      ' data-act="' + act + '"' + (opts.data || '') +
+      ' title="' + esc(opts.title || label) + '">' + esc(label) + '</button>';
+  }
+
+  function d(i, j, k) {
+    var s = ' data-i="' + i + '"';
+    if (j !== undefined) s += ' data-j="' + j + '"';
+    if (k !== undefined) s += ' data-k="' + k + '"';
+    return s;
+  }
+
+  /* prazno polje koje klijentkinja popunjava rukom */
+  function prazno(sirina) {
+    return '<span class="upisi" style="min-width:' + (sirina || 42) + 'px">&nbsp;</span>';
+  }
+
+  /* ============================================================
+     ZAGLAVLJE + KLIJENT
+     ============================================================ */
+
+  function zaglavlje() {
+    var k = plan.klijent;
+    return '' +
+      '<h1 class="doc-title">PLAN TRENINGA</h1>' +
+      '<p class="doc-sub"><b>' + (esc(k.ime) || 'Klijent') + '</b> &nbsp;·&nbsp; ' +
+      (esc(k.datum) || '—') + '</p>';
+  }
+
+  function sekcijaKlijent() {
+    var k = plan.klijent;
+    return '' +
+      '<h2 class="sec">Podaci o klijentu</h2>' +
+      '<dl class="kv">' +
+        '<dt>Ime i prezime</dt><dd>' + inp('klijent.ime', k.ime, { ph: 'Ime i prezime' }) + '</dd>' +
+        '<dt>Datum plana</dt><dd>' + inp('klijent.datum', k.datum, { ph: 'dd.mm.gggg' }) + '</dd>' +
+        '<dt>Pol / godine</dt><dd>' + inp('klijent.polGodine', k.polGodine, { ph: 'Ž / 28' }) + '</dd>' +
+        '<dt>Visina / težina</dt><dd>' + inp('klijent.visinaTezina', k.visinaTezina, { ph: '168 cm / 64 kg' }) + '</dd>' +
+        '<dt>Cilj</dt><dd>' + ta('klijent.cilj', k.cilj, { ph: 'Rekompozicija / snaga / hipertrofija…' }) + '</dd>' +
+        '<dt>Trenažni staž</dt><dd>' + ta('klijent.staz', k.staz, { ph: 'npr. 6 meseci sa pauzama' }) + '</dd>' +
+        '<dt>Napomene (povrede, ograničenja)</dt><dd>' +
+          ta('klijent.napomene', k.napomene, { ph: 'POVREDE: … OGRANIČENJA: …' }) + '</dd>' +
+      '</dl>';
+  }
+
+  function sekcijaParametri() {
+    var p = plan.parametri;
+    return '' +
+      '<h2 class="sec">Parametri programa</h2>' +
+      '<table class="t"><thead><tr>' +
+        '<th>Split</th><th>Frekvencija</th><th>Model progresije</th>' +
+        '<th>Trajanje bloka</th><th>Trajanje treninga</th><th>Kardio</th>' +
+      '</tr></thead><tbody><tr>' +
+        '<td>' + inp('parametri.split', p.split) + '</td>' +
+        '<td>' + inp('parametri.frekvencija', p.frekvencija) + '</td>' +
+        '<td>' + inp('parametri.model', p.model) + '</td>' +
+        '<td>' + inp('parametri.trajanjeBloka', p.trajanjeBloka) + '</td>' +
+        '<td>' + inp('parametri.trajanjeTreninga', p.trajanjeTreninga) + '</td>' +
+        '<td>' + inp('parametri.kardio', p.kardio, { ph: 'npr. 2x 30 min hodanje' }) + '</td>' +
+      '</tr></tbody></table>' +
+      (p.napomena || true
+        ? '<div class="note"><span class="lbl">Napomena uz program</span>' +
+          ta('parametri.napomena', p.napomena, { ph: 'Dodatna napomena uz ceo program…' }) + '</div>'
+        : '');
+  }
+
+  /* ============================================================
+     RASPORED NEDELJE
+     ============================================================ */
+
+  function sekcijaRaspored() {
+    var h = '' +
+      '<h2 class="sec">Raspored nedelje' +
+        '<span class="h-actions">' + btn('dodaj-dan', '+ dan', { cls: 'add' }) + '</span>' +
+      '</h2>' +
+      '<table class="t"><thead><tr>' +
+        '<th style="width:16%">Dan</th><th style="width:20%">Trening</th>' +
+        '<th style="width:34%">Fokus</th><th>Napomena</th><th class="rowtools"></th>' +
+      '</tr></thead><tbody>';
+
+    plan.raspored.forEach(function (r, i) {
+      var odmor = /odmor/i.test(r.trening || '');
+      h += '<tr' + (odmor ? ' class="dim"' : '') + '>' +
+        '<td>' + inp('raspored.' + i + '.dan', r.dan, { cls: 'b' }) + '</td>' +
+        '<td>' + inp('raspored.' + i + '.trening', r.trening, { ph: 'TRENING 1 / Odmor' }) + '</td>' +
+        '<td>' + inp('raspored.' + i + '.fokus', r.fokus) + '</td>' +
+        '<td>' + inp('raspored.' + i + '.napomena', r.napomena) + '</td>' +
+        '<td class="rowtools">' +
+          btn('gore-dan', '↑', { data: d(i) }) +
+          btn('dole-dan', '↓', { data: d(i) }) +
+          btn('obrisi-dan', '×', { cls: 'danger', data: d(i) }) +
+        '</td>' +
+      '</tr>';
+    });
+
+    h += '</tbody></table>';
+    return h;
+  }
+
+  /* ============================================================
+     NEDELJNI VOLUMEN  —  racuna se iz vezbi, ne kuca se rukom
+     ============================================================ */
+
+  function tabelaVolumena() {
+    var v = WS.volumen(plan);
+    var h = '<thead><tr><th>Mišićna grupa</th>';
+    plan.treninzi.forEach(function (t) {
+      h += '<th class="num">' + esc(t.naziv) + '</th>';
+    });
+    h += '<th class="num">Nedeljno</th></tr></thead><tbody>';
+
+    v.redovi.forEach(function (r) {
+      h += '<tr><td>' + esc(r.grupa) + '</td>';
+      r.poTreningu.forEach(function (x) {
+        h += '<td class="num' + (x ? '' : ' dim') + '">' + (x ? fmt(x) : '–') + '</td>';
+      });
+      h += '<td class="num b">' + fmt(r.ukupno) + '</td></tr>';
+    });
+
+    h += '<tr class="total"><td>Ukupno radnih serija</td>';
+    v.radnePoTreningu.forEach(function (x) { h += '<td class="num">' + x + '</td>'; });
+    h += '<td class="num">' + v.radneUkupno + '</td></tr>';
+    h += '</tbody>';
+    return h;
+  }
+
+  function sekcijaVolumen() {
+    return '' +
+      '<h2 class="sec">Nedeljni volumen po mišićnoj grupi</h2>' +
+      '<table class="t vol" data-calc="volumen">' + tabelaVolumena() + '</table>' +
+      '<p class="fine">Tabela se računa automatski iz vežbi i serija u planu — ' +
+      'ne popunjava se ručno, pa ne može da se raziđe sa stvarnim treninzima. ' +
+      'Vežba može da puni dve grupe (npr. rumunsko mrtvo dizanje: gluteus pun udeo, ' +
+      'zadnja loža pola).</p>';
+  }
+
+  /* ============================================================
+     ZAGREVANJE
+     ============================================================ */
+
+  function sekcijaZagrevanje() {
+    var h = '<h2 class="sec">Zagrevanje (pre svakog treninga)' +
+      '<span class="h-actions">' + btn('dodaj-zagrevanje', '+ korak', { cls: 'add' }) + '</span></h2>';
+    h += '<div class="steps">';
+    plan.zagrevanje.forEach(function (t, i) {
+      h += '<div class="step">' +
+        '<div class="n">' + (i + 1) + '</div>' +
+        '<div class="txt">' + ta('zagrevanje.' + i, t, { ph: 'Opis koraka zagrevanja…' }) + '</div>' +
+        '<div class="tools">' +
+          btn('gore-zagrevanje', '↑', { data: d(i) }) +
+          btn('dole-zagrevanje', '↓', { data: d(i) }) +
+          btn('obrisi-zagrevanje', '×', { cls: 'danger', data: d(i) }) +
+        '</div></div>';
+    });
+    h += '</div>';
+    return h;
+  }
+
+  /* ============================================================
+     TRENING
+     ============================================================ */
+
+  function sekcijaTrening(t, i) {
+    var h = '<section class="card meal pb" data-trening="' + i + '">';
+
+    h += '<div class="card-head">' +
+      '<div class="grow"><h3 class="blk">' +
+        inp('treninzi.' + i + '.naziv', t.naziv, { cls: 'big' }) +
+      '</h3></div>' +
+      '<div class="tools">' +
+        btn('dodaj-vezbu', '+ vežba', { cls: 'add', data: d(i) }) +
+        btn('iz-biblioteke', 'iz biblioteke', { data: d(i) }) +
+        btn('alati-trening', 'deload / devolume', { title: 'Deload i devolume za ovaj trening', data: d(i) }) +
+        btn('gore-trening', '↑', { data: d(i) }) +
+        btn('dole-trening', '↓', { data: d(i) }) +
+        btn('obrisi-trening', '×', { cls: 'danger', data: d(i) }) +
+      '</div></div>';
+
+    h += '<dl class="kv tight">' +
+      '<dt>Fokus</dt><dd>' + inp('treninzi.' + i + '.fokus', t.fokus, { ph: 'npr. Full Body A' }) + '</dd>' +
+      '<dt>Dan</dt><dd>' + inp('treninzi.' + i + '.dan', t.dan, { ph: 'Ponedeljak' }) + '</dd>' +
+    '</dl>';
+
+    if (t.deload) {
+      h += '<div class="note" style="background:var(--warn-soft);border-color:var(--warn)">' +
+        '<span class="lbl" style="color:var(--warn)">Deload nedelja</span>' +
+        'Manje serija i lakša kilaža. Cilj je oporavak, ne rekord — ' +
+        'ne teraj do otkaza ni na jednoj seriji.</div>';
+    }
+
+    /* --- pregled vezbi --- */
+    h += '<h2 class="sec">Pregled treninga</h2>';
+    h += '<table class="t"><thead><tr>' +
+      '<th style="width:34%">Vežba</th><th class="num">Serije</th>' +
+      '<th>Ponavljanja</th><th>RPE</th><th>Pauza</th><th>Napomena</th>' +
+    '</tr></thead><tbody>';
+    t.vezbe.forEach(function (v) {
+      var s0 = v.serije[0] || {};
+      var rpe = v.serije.map(function (s) { return s.rpe; })
+                        .filter(function (x, k, a) { return a.indexOf(x) === k; }).join('/');
+      h += '<tr>' +
+        '<td>' + esc(v.naziv) + '</td>' +
+        '<td class="num">' + v.serije.length + '</td>' +
+        '<td>' + esc(s0.ponavljanja || '') + '</td>' +
+        '<td>' + esc(rpe) + '</td>' +
+        '<td>' + esc(v.pauza) + '</td>' +
+        '<td>' + esc(v.komentar) + '</td>' +
+      '</tr>';
+    });
+    h += '<tr class="total"><td>Ukupno radnih serija</td>' +
+      '<td class="num" data-calc="serije:' + i + '">' + WS.serijaUTreningu(t) + '</td>' +
+      '<td colspan="4"></td></tr>';
+    h += '</tbody></table>';
+
+    t.vezbe.forEach(function (v, j) { h += vezbaBlok(v, i, j); });
+
+    /* --- feedback --- */
+    h += '<h2 class="sec" style="margin-top:16px">Feedback posle treninga' +
+      '<span class="h-actions">' + btn('dodaj-feedback', '+ pitanje', { cls: 'add', data: d(i) }) +
+      '</span></h2>';
+    h += '<table class="t"><tbody>';
+    t.feedback.forEach(function (f, j) {
+      h += '<tr>' +
+        '<td style="width:60%">' + inp('treninzi.' + i + '.feedback.' + j, f) + '</td>' +
+        '<td>' + prazno(200) + '</td>' +
+        '<td class="rowtools">' + btn('obrisi-feedback', '×', { cls: 'danger', data: d(i, j) }) + '</td>' +
+      '</tr>';
+    });
+    h += '</tbody></table>';
+
+    h += '</section>';
+    return h;
+  }
+
+  /* ---------- jedna vezba ---------- */
+
+  function vezbaBlok(v, i, j) {
+    var base = 'treninzi.' + i + '.vezbe.' + j;
+    var h = '<div class="variant">';
+
+    h += '<div class="v-head">' +
+      '<span class="v-num">' + (j + 1) + '</span>' +
+      '<div class="grow">' + inp(base + '.naziv', v.naziv, { cls: 'b', ph: 'Naziv vežbe' }) + '</div>' +
+      '<div class="tools">' +
+        btn('progresija', '⟳ progresija', {
+          cls: 'add', title: 'Trenerski kalkulator: unesi šta je odrađeno, dobiješ sledeći cilj',
+          data: d(i, j)
+        }) +
+        btn('grupe', 'grupe', { title: 'Koje mišićne grupe puni ova vežba', data: d(i, j) }) +
+        btn('u-biblioteku', '↓ sačuvaj', { title: 'Sačuvaj vežbu u biblioteku', data: d(i, j) }) +
+        btn('kopiraj-vezbu', '⧉', { title: 'Dupliraj', data: d(i, j) }) +
+        btn('gore-vezbu', '↑', { data: d(i, j) }) +
+        btn('dole-vezbu', '↓', { data: d(i, j) }) +
+        btn('obrisi-vezbu', '×', { cls: 'danger', data: d(i, j) }) +
+      '</div></div>';
+
+    h += '<div class="v-body">';
+
+    /* --- serije --- */
+    h += '<table class="t"><thead><tr>' +
+      '<th style="width:14%">Serija</th><th style="width:16%">Ponavljanja</th>' +
+      '<th style="width:10%">RPE</th>' +
+      '<th style="width:14%">KG <span class="fine">(upisuješ ti)</span></th>' +
+      '<th style="width:16%">Odrađeno <span class="fine">(upisuješ ti)</span></th>' +
+      '<th>Napomena</th><th class="rowtools"></th>' +
+    '</tr></thead><tbody>';
+
+    v.serije.forEach(function (s, k) {
+      var sb = base + '.serije.' + k;
+      h += '<tr>' +
+        '<td class="b">Serija ' + (k + 1) + '</td>' +
+        '<td>' + inp(sb + '.ponavljanja', s.ponavljanja, { ph: '8-12' }) + '</td>' +
+        '<td>' + inp(sb + '.rpe', s.rpe, { ph: '8' }) + '</td>' +
+        '<td>' + (s.kg ? '<span class="b">' + esc(s.kg) + '</span>' : prazno(50)) + '</td>' +
+        '<td>' + prazno(70) + '</td>' +
+        '<td>' + inp(sb + '.napomena', s.napomena) + '</td>' +
+        '<td class="rowtools">' +
+          btn('obrisi-seriju', '×', { cls: 'danger', data: d(i, j, k) }) +
+        '</td>' +
+      '</tr>';
+    });
+
+    h += '</tbody></table>' +
+      '<div class="no-print" style="margin:4px 0 2px">' +
+        btn('dodaj-seriju', '+ serija', { cls: 'add', data: d(i, j) }) +
+      '</div>';
+
+    /* --- pauza / tempo / zamena --- */
+    h += '<dl class="kv tight">' +
+      '<dt>Pauza između serija</dt><dd>' + inp(base + '.pauza', v.pauza, { ph: '2 min' }) + '</dd>' +
+      '<dt>Tempo izvedbe</dt><dd>' + inp(base + '.tempo', v.tempo, { ph: 'npr. 2-0-1-0' }) + '</dd>' +
+      '<dt>Zamena vežbe</dt><dd>' + inp(base + '.zamena', v.zamena, { ph: 'ako je mašina zauzeta…' }) + '</dd>' +
+      '<dt>Napomena trenera</dt><dd>' + ta(base + '.komentar', v.komentar, { ph: 'na šta da pazi…' }) + '</dd>' +
+    '</dl>';
+
+    /* --- izvedba --- */
+    h += '<h2 class="sec" style="margin-top:12px">Izvedba i tehnika' +
+      '<span class="h-actions">' + btn('dodaj-korak', '+ korak', { cls: 'add', data: d(i, j) }) +
+      '</span></h2>';
+    h += '<div class="steps">';
+    v.izvedba.forEach(function (x, k) {
+      h += '<div class="step">' +
+        '<div class="n">' + (k + 1) + '</div>' +
+        '<div class="txt">' + ta(base + '.izvedba.' + k, x, { ph: 'Opis koraka izvedbe…' }) + '</div>' +
+        '<div class="tools">' +
+          btn('gore-korak', '↑', { data: d(i, j, k) }) +
+          btn('dole-korak', '↓', { data: d(i, j, k) }) +
+          btn('obrisi-korak', '×', { cls: 'danger', data: d(i, j, k) }) +
+        '</div></div>';
+    });
+    h += '</div>';
+
+    h += '</div></div>';
+    return h;
+  }
+
+  /* ============================================================
+     PROGRESIJA / LEGENDA / NAPOMENE
+     ============================================================ */
+
+  function sekcijaProgresija() {
+    if (!plan.pravilaProgresije.length && !plan.primerProgresije.length) return '';
+    var h = '<section class="card pb">';
+    h += '<div class="card-head"><div class="grow"><h3 class="blk">' +
+         esc(plan.parametri.model || 'Model progresije') + '</h3></div>' +
+         '<div class="tools">' + btn('dodaj-pravilo', '+ pravilo', { cls: 'add' }) + '</div></div>';
+
+    h += '<div class="steps">';
+    plan.pravilaProgresije.forEach(function (x, i) {
+      h += '<div class="step">' +
+        '<div class="n">' + (i + 1) + '</div>' +
+        '<div class="txt">' + ta('pravilaProgresije.' + i, x, { ph: 'Pravilo…' }) + '</div>' +
+        '<div class="tools">' +
+          btn('gore-pravilo', '↑', { data: d(i) }) +
+          btn('dole-pravilo', '↓', { data: d(i) }) +
+          btn('obrisi-pravilo', '×', { cls: 'danger', data: d(i) }) +
+        '</div></div>';
+    });
+    h += '</div>';
+
+    if (plan.primerProgresije.length) {
+      h += '<h2 class="sec" style="margin-top:14px">Primer u praksi</h2>';
+      h += '<table class="t"><thead><tr>' +
+        '<th>Nedelja</th><th>Kilaža</th><th>Odrađeno</th><th>RPE</th><th>Sledeći trening</th>' +
+      '</tr></thead><tbody>';
+      plan.primerProgresije.forEach(function (r, i) {
+        h += '<tr>' +
+          '<td>' + inp('primerProgresije.' + i + '.nedelja', r.nedelja) + '</td>' +
+          '<td>' + inp('primerProgresije.' + i + '.kilaza', r.kilaza) + '</td>' +
+          '<td>' + inp('primerProgresije.' + i + '.odradjeno', r.odradjeno) + '</td>' +
+          '<td>' + inp('primerProgresije.' + i + '.rpe', r.rpe) + '</td>' +
+          '<td>' + inp('primerProgresije.' + i + '.sledece', r.sledece) + '</td>' +
+        '</tr>';
+      });
+      h += '</tbody></table>';
+    }
+
+    if (plan.napomene.length) {
+      h += '<h2 class="sec" style="margin-top:14px">Važno' +
+        '<span class="h-actions">' + btn('dodaj-napomenu', '+ napomena', { cls: 'add' }) + '</span></h2>';
+      h += '<ul class="bul">';
+      plan.napomene.forEach(function (x, i) {
+        h += '<li>' + ta('napomene.' + i, x) +
+             '<span class="tools">' + btn('obrisi-napomenu', '×', { cls: 'danger', data: d(i) }) + '</span></li>';
+      });
+      h += '</ul>';
+    }
+
+    h += '</section>';
+    return h;
+  }
+
+  function sekcijaLegenda() {
+    if (!plan.legenda.length) return '';
+    var h = '<h2 class="sec">Legenda' +
+      '<span class="h-actions">' + btn('dodaj-legendu', '+ pojam', { cls: 'add' }) + '</span></h2>';
+    h += '<table class="t"><thead><tr><th style="width:26%">Pojam</th><th>Objašnjenje</th>' +
+         '<th class="rowtools"></th></tr></thead><tbody>';
+    plan.legenda.forEach(function (l, i) {
+      h += '<tr>' +
+        '<td>' + inp('legenda.' + i + '.pojam', l.pojam, { cls: 'b' }) + '</td>' +
+        '<td>' + ta('legenda.' + i + '.opis', l.opis) + '</td>' +
+        '<td class="rowtools">' + btn('obrisi-legendu', '×', { cls: 'danger', data: d(i) }) + '</td>' +
+      '</tr>';
+    });
+    h += '</tbody></table>';
+    return h;
+  }
+
+  function podnozje() {
+    return '<div class="print-footer">' +
+      '<span>' + esc(plan.klijent.ime || '') + ' &nbsp;·&nbsp; Plan treninga</span>' +
+      '<span>' + esc(plan.klijent.datum || '') + '</span>' +
+    '</div>';
+  }
+
+  /* ============================================================
+     GLAVNI RENDER
+     ============================================================ */
+
+  function render() {
+    var h = '<div class="paper">';
+    h += zaglavlje();
+    h += sekcijaKlijent();
+    h += sekcijaParametri();
+    h += sekcijaRaspored();
+    h += sekcijaVolumen();
+    h += sekcijaZagrevanje();
+    plan.treninzi.forEach(function (t, i) { h += sekcijaTrening(t, i); });
+    h += sekcijaProgresija();
+    h += sekcijaLegenda();
+    h += podnozje();
+    h += '</div>';
+    root.innerHTML = h;
+    autoGrow();
+  }
+
+  function autoGrow() {
+    var tas = root.querySelectorAll('textarea');
+    for (var i = 0; i < tas.length; i++) grow(tas[i]);
+  }
+
+  function grow(t) {
+    t.style.height = 'auto';
+    t.style.height = (t.scrollHeight + 2) + 'px';
+  }
+
+  /* ---------- osvezi samo racunska polja (bez gubitka fokusa) ---------- */
+
+  function osveziRacun() {
+    var nodes = root.querySelectorAll('[data-calc]');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var p = el.getAttribute('data-calc').split(':');
+      if (p[0] === 'volumen') el.innerHTML = tabelaVolumena();
+      else if (p[0] === 'serije') {
+        var t = plan.treninzi[+p[1]];
+        if (t) el.textContent = WS.serijaUTreningu(t);
+      }
+    }
+    var s = root.querySelector('.doc-sub');
+    if (s) {
+      s.innerHTML = '<b>' + (esc(plan.klijent.ime) || 'Klijent') + '</b> &nbsp;·&nbsp; ' +
+                    (esc(plan.klijent.datum) || '—');
+    }
+  }
+
+  return {
+    init: function (el) { root = el; },
+    setPlan: function (p) { plan = p; },
+    getPlan: function () { return plan; },
+    render: render,
+    osveziRacun: osveziRacun,
+    grow: grow,
+    esc: esc,
+    fmt: fmt
+  };
+
+})();

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPX · Dizajner plana treninga</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/print.css">
+</head>
+<body>
+<div class="toolbar">
+  <div class="brand">DPX<span>·</span>TRENING</div>
+  <button class="btn"         data-tb="uvoz">Uvoz</button>
+  <button class="btn ghost"   data-tb="izvoz">Izvoz JSON</button>
+  <button class="btn ghost"   data-tb="sabloni">Šabloni</button>
+  <button class="btn ghost"   data-tb="biblioteka">Biblioteka vežbi</button>
+  <button class="btn ghost"   data-tb="klijenti">Klijenti</button>
+  <button class="btn ghost"   data-tb="provera">Provera</button>
+  <div class="spacer"></div>
+  <button class="btn ghost"   data-tb="dodaj-trening">+ Trening</button>
+  <button class="btn ghost"   data-tb="undo" title="Ctrl+Z">← Vrati</button>
+  <button class="btn ghost"   data-tb="novi">Nov plan</button>
+  <button class="btn primary" data-tb="stampa" title="Ctrl+P">Sačuvaj kao PDF</button>
+</div>
+<div class="desk"><div id="doc"></div></div>
+<div class="modal-bg" id="modalBg" hidden><div class="modal" id="modalBox"></div></div>
+<div class="toast" id="toast" hidden></div>
+<script src="js/exercises.js"></script>
+<script src="js/state.js"></script>
+<script src="js/io.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
