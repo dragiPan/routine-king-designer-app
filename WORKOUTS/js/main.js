@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
    POVEZIVANJE SVEGA  (trening)
    ============================================================ */
 
@@ -463,6 +463,68 @@
       '<button class="btn primary" data-snimi-grupe="' + i + '.' + j + '">Sačuvaj</button>');
   }
 
+  /* ---------- TABELA ZA KLIJENTA (Google Sheets) ---------- */
+
+  function otvoriSheets() {
+    var url = IO.adresaSkripta();
+    var ime = (plan.klijent.ime || '').trim();
+    var brV = plan.treninzi.reduce(function (a, t) { return a + t.vezbe.length; }, 0);
+    var brS = plan.treninzi.reduce(function (a, t) { return a + WS.serijaUTreningu(t); }, 0);
+
+    var h = '<p class="hint">Pravi Google tabelu u <b>tvom</b> Drive-u koju ' +
+      'klijentkinja popunjava sa telefona — bez naloga i bez prijave. ' +
+      'Ti vidiš svaku izmenu čim je upiše.</p>';
+
+    if (!ime) {
+      h += '<div class="note bad"><span class="lbl">Fali ime klijenta</span>' +
+        'Tabela se imenuje po klijentu, pa prvo popuni <b>Ime i prezime</b> ' +
+        'u dokumentu.</div>';
+    } else {
+      h += '<div class="note"><span class="lbl">Napraviće se</span>' +
+        '<b>DPX — ' + UI.esc(ime) + ' — Trening — ' + oznakaBloka() + '</b><br>' +
+        plan.treninzi.length + ' treninga &nbsp;·&nbsp; ' + brV + ' vežbi &nbsp;·&nbsp; ' +
+        brS + ' serija &nbsp;·&nbsp; ' + (plan.nedelja || 8) + ' nedelja<br>' +
+        '<span class="fine">Ide u: Moj disk / DPX Klijenti / ' + UI.esc(ime) + ' /</span>' +
+        '</div>';
+    }
+
+    h += '<h4 style="margin:18px 0 6px;font-size:13px">Adresa skripta</h4>';
+    h += '<p class="hint">Unosi se samo prvi put. Uputstvo kako se dobija je u ' +
+      '<code>_REFERENCA/google/UPUTSTVO.md</code>.</p>';
+    h += '<input class="f" id="shUrl" style="border:1px solid var(--line);' +
+      'border-radius:6px;padding:9px 11px" placeholder="https://script.google.com/macros/s/…/exec" ' +
+      'value="' + UI.esc(url) + '">';
+    h += '<div style="margin-top:8px">' +
+      '<button class="mini add" data-sh-sacuvaj>Sačuvaj adresu</button>' +
+      (url ? ' <button class="mini" data-sh-proveri>Proveri vezu</button>' : '') +
+      '</div>';
+
+    if (!url) {
+      h += '<div class="note warn" style="margin-top:14px">' +
+        '<span class="lbl">Prvo podešavanje</span>' +
+        'Dok ne uneseš adresu, dugme za pravljenje tabele ne radi. ' +
+        'Postavljanje traje 10–15 minuta i radi se jednom. ' +
+        'Ne treba nikakav ključ ni plaćanje.</div>';
+    }
+
+    modal('Tabela za klijenta', h,
+      '<button class="btn" data-close>Zatvori</button>' +
+      (url && ime ? '<button class="btn primary" data-sh-napravi>Napravi tabelu</button>' : ''));
+  }
+
+  /* oznaka bloka: 2026-08 iz datuma plana, inace tekuci mesec */
+  function oznakaBloka() {
+    if (plan.oznakaBloka) return plan.oznakaBloka;
+    var d = new Date();
+    var m = String(plan.klijent.datum || '').match(/(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})/);
+    if (m) d = new Date(+m[3], +m[2] - 1, +m[1]);
+    var mm = String(d.getMonth() + 1);
+    if (mm.length < 2) mm = '0' + mm;
+    return d.getFullYear() + '-' + mm;
+  }
+
+  /* ---------- KALKULATOR PROGRESIJE (trenerski alat) ---------- */
+
   /* ---------- KALKULATOR PROGRESIJE (trenerski alat) ---------- */
 
   function otvoriProgresiju(i, j) {
@@ -709,6 +771,32 @@
       return;
     }
 
+    /* --- tabela za klijenta --- */
+    if (t.hasAttribute('data-sh-sacuvaj')) {
+      var nova = modalBox.querySelector('#shUrl').value.trim();
+      if (nova && !/^https:\/\/script\.google\.com\//.test(nova)) {
+        return toast('Adresa mora da počinje sa https://script.google.com/', true);
+      }
+      IO.sacuvajAdresuSkripta(nova);
+      toast(nova ? 'Adresa sačuvana' : 'Adresa obrisana');
+      otvoriSheets();
+      return;
+    }
+
+    if (t.hasAttribute('data-sh-proveri')) {
+      window.open(IO.adresaSkripta(), '_blank');
+      toast('Ako u novom tabu piše „DPX veza radi", sve je u redu');
+      return;
+    }
+
+    if (t.hasAttribute('data-sh-napravi')) {
+      var r = IO.posaljiUSheets(plan);
+      if (!r.ok) return toast(r.greska, true);
+      zatvori();
+      toast('Tabela se pravi — link je u novom tabu');
+      return;
+    }
+
     /* --- deload / devolume --- */
     var dl = t.getAttribute('data-deload');
     if (dl) {
@@ -777,6 +865,7 @@
         plan.treninzi.push(WS.prazanTrening(plan.treninzi.length + 1));
         UI.render(); cuvaj(); toast('Dodat trening');
         break;
+      case 'sheets':     otvoriSheets(); break;
       case 'undo':       undo(); break;
       case 'stampa':     window.print(); break;
     }

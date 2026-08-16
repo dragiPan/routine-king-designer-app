@@ -535,6 +535,74 @@ window.IO = (function () {
     return p;
   }
 
+  /* ============================================================
+     GOOGLE SHEETS — tabela koju klijentkinja popunjava
+
+     Zasto forma a ne fetch(): stranica otvorena duplim klikom radi
+     na file:// protokolu, gde pregledac blokira fetch ka spoljnoj
+     adresi (CORS). Slanje preko <form target="_blank"> nije pod tim
+     ogranicenjem — otvori se novi tab, skript odradi svoje i prikaze
+     link. Zato ovo radi bez ijednog servera i bez instalacije.
+     ============================================================ */
+
+  var K_SKRIPT = 'dpx_trening_apps_script';
+
+  function adresaSkripta() { return get(K_SKRIPT, ''); }
+
+  function sacuvajAdresuSkripta(url) {
+    url = String(url || '').trim();
+    return set(K_SKRIPT, url);
+  }
+
+  /* Salje samo ono sto tabeli treba — ne ceo plan.
+     Bez izvedbe, napomena i legende: to je u PDF-u. */
+  function saziPlan(plan) {
+    return {
+      klijent: { ime: (plan.klijent && plan.klijent.ime) || '',
+                 datum: (plan.klijent && plan.klijent.datum) || '' },
+      nedelja: plan.nedelja || 8,
+      oznakaBloka: plan.oznakaBloka || '',
+      treninzi: (plan.treninzi || []).map(function (t) {
+        return {
+          naziv: t.naziv || '',
+          vezbe: (t.vezbe || []).map(function (v) {
+            return {
+              naziv: v.naziv || '',
+              serije: (v.serije || []).map(function (s) {
+                return { ponavljanja: s.ponavljanja || '', rpe: s.rpe || '' };
+              })
+            };
+          })
+        };
+      })
+    };
+  }
+
+  function posaljiUSheets(plan) {
+    var url = adresaSkripta();
+    if (!url) return { ok: false, greska: 'Nije uneta adresa skripta.' };
+    if (!/^https:\/\/script\.google\.com\//.test(url)) {
+      return { ok: false, greska: 'Adresa mora da počinje sa https://script.google.com/' };
+    }
+
+    var f = document.createElement('form');
+    f.method = 'POST';
+    f.action = url;
+    f.target = '_blank';
+    f.style.display = 'none';
+
+    var polje = document.createElement('input');
+    polje.type = 'hidden';
+    polje.name = 'data';
+    polje.value = JSON.stringify(saziPlan(plan));
+    f.appendChild(polje);
+
+    document.body.appendChild(f);
+    f.submit();
+    setTimeout(function () { document.body.removeChild(f); }, 1000);
+    return { ok: true };
+  }
+
   /* ---------- javno ---------- */
   return {
     sacuvajPlan: sacuvajPlan, ucitajPlan: ucitajPlan,
@@ -544,6 +612,8 @@ window.IO = (function () {
     klijenti: klijenti, sacuvajKlijenta: sacuvajKlijenta, obrisiKlijenta: obrisiKlijenta,
     dnevnik: dnevnik, upisiUDnevnik: upisiUDnevnik, istorija: istorija, obrisiDnevnik: obrisiDnevnik,
     izvoziPlan: izvoziPlan, preuzmi: preuzmi,
+    adresaSkripta: adresaSkripta, sacuvajAdresuSkripta: sacuvajAdresuSkripta,
+    posaljiUSheets: posaljiUSheets,
     izJson: izJson, izTeksta: izTeksta,
     danas: danas
   };

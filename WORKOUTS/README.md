@@ -41,6 +41,7 @@ sivih polja, a na vrhu svake strane piše adresa fajla.
 | **Biblioteka vežbi** | Ugrađene vežbe + one koje si ti sačuvao |
 | **Klijenti** | Sačuvani planovi po imenu klijenta |
 | **Provera** | Spisak onoga što fali u planu |
+| **Tabela za klijenta** | Pravi Google tabelu koju klijentkinja popunjava (vidi niže) |
 | **+ Trening** | Dodaje nov trening na kraj |
 | **← Vrati** | `Ctrl+Z`. Ima 60 koraka unazad |
 | **Nov plan** | Prazan plan od nule |
@@ -117,6 +118,34 @@ autoregulacija. U PDF-u stoje kao prazne linije sa oznakom *(upisuješ ti)*.
 
 Kalkulator je odvojen baš zato da bi PDF ostao prazan. Ako se ikad pojavi
 upisana kilaža u PDF-u koju nisi ti stavio — to je greška, javi.
+
+---
+
+## Tabela za klijenta (Google Sheets)
+
+PDF je za čitanje. Za upisivanje klijentkinja dobija **Google tabelu** —
+otvara je na telefonu, kuca odmah, bez naloga i bez prijave. Ti vidiš svaku
+izmenu čim je upiše, jer je tabela u tvom Drive-u i ti si vlasnik.
+
+Postavlja se **jednom**, uputstvo je u `_REFERENCA/google/UPUTSTVO.md`.
+Ne traži nikakav ključ, nalog kod trećih strana ni plaćanje.
+
+Posle toga: unesi ime klijenta → **Tabela za klijenta** → **Napravi tabelu**
+→ dobiješ link koji pošalješ.
+
+```
+Moj disk / DPX Klijenti / <Ime klijenta> / DPX — <Ime> — Trening — 2026-08
+```
+
+| Kartica | Šta je |
+|---|---|
+| **Uputstvo** | objašnjenje za klijentkinju, na srpskom |
+| **Nedelja 1…N** | jedna po nedelji bloka; popunjava KG, Odrađeno, RPE, napomenu |
+| **Merenja** | težina, obimi, koraci, san — jednom nedeljno |
+
+Kolona **Status** se popunjava sama i radi po istim pravilima kao dugme
+`progresija` u dizajneru — otvoriš tabelu i odmah vidiš gde ide teža kilaža.
+Da se to dvoje nikad ne raziđe, čuva ih `_REFERENCA/test-sheets.js`.
 
 ---
 
