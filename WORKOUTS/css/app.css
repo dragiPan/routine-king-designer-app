@@ -677,3 +677,25 @@ table.t.vol td:first-child { font-weight: 600; }
   text-transform: none;
   color: var(--ink-4);
 }
+
+/* ============================================================
+   POLJE + OGLEDALO ZA STAMPU
+   Svako polje za unos ima uz sebe obican tekst ("ogledalo").
+   Na ekranu se vidi polje, na papiru ogledalo — jer <input>
+   ne prelama tekst, a <textarea> ima visinu racunatu na sirini
+   ekrana, pa bi na uzem papiru duzi tekst bio odsecen.
+   ============================================================ */
+
+.fw { display: block; }
+.fp {
+  display: none;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  padding: 2px 4px;
+  margin: -2px 0 -2px -4px;
+}
+.fp:empty::after { content: "\00a0"; }
+.fp.b   { font-weight: 700; }
+.fp.big { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+.fp.num { text-align: right; font-variant-numeric: tabular-nums; }
+.fp.mid { text-align: center; }

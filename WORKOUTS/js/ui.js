@@ -85,12 +85,15 @@ window.UI = (function () {
      ZAGLAVLJE + KLIJENT
      ============================================================ */
 
+  /* Datum se dopisuje samo ako postoji — bez ovoga u zaglavlju
+     PDF-a stoji "Klijentkinja · —", sto izgleda kao greska. */
   function zaglavlje() {
     var k = plan.klijent;
+    var d = esc(k.datum).trim();
     return '' +
       '<h1 class="doc-title">PLAN TRENINGA</h1>' +
-      '<p class="doc-sub"><b>' + (esc(k.ime) || 'Klijent') + '</b> &nbsp;·&nbsp; ' +
-      (esc(k.datum) || '—') + '</p>';
+      '<p class="doc-sub"><b>' + (esc(k.ime) || 'Klijent') + '</b>' +
+      (d ? ' &nbsp;·&nbsp; ' + d : '') + '</p>';
   }
 
   function sekcijaKlijent() {
@@ -511,8 +514,9 @@ window.UI = (function () {
     }
     var s = root.querySelector('.doc-sub');
     if (s) {
-      s.innerHTML = '<b>' + (esc(plan.klijent.ime) || 'Klijent') + '</b> &nbsp;·&nbsp; ' +
-                    (esc(plan.klijent.datum) || '—');
+      var dd = esc(plan.klijent.datum).trim();
+      s.innerHTML = '<b>' + (esc(plan.klijent.ime) || 'Klijent') + '</b>' +
+                    (dd ? ' &nbsp;·&nbsp; ' + dd : '');
     }
   }
 

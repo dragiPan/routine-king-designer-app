@@ -64,6 +64,14 @@
     height: 1.35em;
   }
 
+  /* Na papiru se ne stampa samo polje za unos nego njegovo
+     "ogledalo" — obican tekst koji se uredno prelama.
+     <input> nikad ne prelama, a <textarea> ima visinu racunatu
+     na sirini ekrana, pa bi na uzem papiru tekst bio odsecen. */
+  .fw > input.f,
+  .fw > textarea.f { display: none !important; }
+  .fp { display: block !important; }
+
   /* Neobavezna polja koja su ostala prazna ne idu na papir.
      Bez ovoga klijent dobija "Tempo izvedbe / Zamena vezbe /
      Napomena trenera" kao prazne redove ispod svake vezbe. */
