@@ -31,6 +31,7 @@ Sve se čuva automatski u browseru. Zatvoriš prozor, otvoriš sutra — plan je
 | **Šabloni** | Sačuvaj ceo plan kao šablon i pozovi ga za sledećeg klijenta |
 | **Biblioteka jela** | Pojedinačna jela koja se ponavljaju — sačuvaj jednom, ubaci svuda |
 | **Klijenti** | Spisak klijenata sa njihovim planovima |
+| **Provera** | Spisak onoga što fali ili jako odstupa od cilja |
 | **← Vrati** | Undo (Ctrl+Z) |
 | **Nov plan** | Prazan plan od nule |
 | **Sačuvaj kao PDF** | Štampa (Ctrl+P) |
