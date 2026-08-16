@@ -21,22 +21,37 @@ window.UI = (function () {
   }
 
   /* input koji izgleda kao tekst */
+  /* Svako polje nosi uz sebe i "ogledalo" — običan tekst koji se vidi
+     samo pri štampi. Razlog: <input> ne prelama tekst, a <textarea>
+     ima visinu izračunatu na širini ekrana, pa bi na papiru (koji je
+     uži) duži tekst bio odsečen. Ogledalo je čist tekst i uvek se
+     prelomi kako treba. Održava se u main.js pri svakom kucanju. */
+  function ogledalo(val, cls) {
+    return '<span class="fp' + (cls ? ' ' + cls : '') + '">' + esc(val) + '</span>';
+  }
+
   function inp(path, val, opts) {
     opts = opts || {};
     var cls = 'f' + (opts.cls ? ' ' + opts.cls : '');
-    return '<input class="' + cls + '" type="text"' +
-      ' data-bind="' + path + '"' +
-      (opts.num ? ' data-type="num"' : '') +
-      ' value="' + esc(val) + '"' +
-      ' placeholder="' + esc(opts.ph || '') + '">';
+    return '<span class="fw">' +
+      '<input class="' + cls + '" type="text"' +
+        ' data-bind="' + path + '"' +
+        (opts.num ? ' data-type="num"' : '') +
+        ' value="' + esc(val) + '"' +
+        ' placeholder="' + esc(opts.ph || '') + '">' +
+      ogledalo(val, opts.cls) +
+    '</span>';
   }
 
   function ta(path, val, opts) {
     opts = opts || {};
     var cls = 'f' + (opts.cls ? ' ' + opts.cls : '');
-    return '<textarea class="' + cls + '" rows="1"' +
-      ' data-bind="' + path + '"' +
-      ' placeholder="' + esc(opts.ph || '') + '">' + esc(val) + '</textarea>';
+    return '<span class="fw">' +
+      '<textarea class="' + cls + '" rows="1"' +
+        ' data-bind="' + path + '"' +
+        ' placeholder="' + esc(opts.ph || '') + '">' + esc(val) + '</textarea>' +
+      ogledalo(val, opts.cls) +
+    '</span>';
   }
 
   function btn(act, label, opts) {

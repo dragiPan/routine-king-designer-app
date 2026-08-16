@@ -56,6 +56,14 @@
     min-height: 1.4em;
   }
 
+  /* Na papiru se ne stampa samo polje za unos nego njegovo
+     "ogledalo" — obican tekst koji se uredno prelama.
+     <input> nikad ne prelama, a <textarea> ima visinu racunatu
+     na sirini ekrana, pa bi na uzem papiru tekst bio odsecen. */
+  .fw > input.f,
+  .fw > textarea.f { display: none !important; }
+  .fp { display: block !important; }
+
   /* --- boje moraju da se stampaju --- */
   * {
     -webkit-print-color-adjust: exact !important;

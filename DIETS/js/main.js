@@ -96,6 +96,11 @@
 
     setByPath(plan, path, val);
 
+    /* drzi "ogledalo" za stampu u koraku sa poljem, inace bi PDF
+       pokazao staru vrednost onoga sto je upravo otkucano */
+    var og = el.nextElementSibling;
+    if (og && og.className.indexOf('fp') === 0) og.textContent = el.value;
+
     if (el.tagName === 'TEXTAREA') UI.grow(el);
     UI.osveziRacun();
     cuvaj();

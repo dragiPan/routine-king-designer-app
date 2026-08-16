@@ -30,10 +30,15 @@ if (!fs.existsSync(IZLAZ)) fs.mkdirSync(IZLAZ, { recursive: true });
    Napravi privremeni .html koji je isti kao index.html,
    samo sto pre main.js ubaci pravi plan u localStorage.
    ------------------------------------------------------------ */
+const { ucitaj } = require('./pripremi-plan.js');
+
 function pripremi(folder, kljuc, planFajl, ime) {
   const dir = path.join(KOREN, folder);
   const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
-  const plan = fs.readFileSync(path.join(dir, planFajl), 'utf8');
+
+  /* plan mora da prodje kroz IO.izJson, isto kao dugme "Uvoz" —
+     inace nema foodId/grupa i makroi u PDF-u ispadnu 0 */
+  const plan = ucitaj(folder).plan;
 
   const seed =
     '<script>try{localStorage.setItem(' + JSON.stringify(kljuc) + ',' +

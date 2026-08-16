@@ -55,9 +55,13 @@ function odmotaj(cssPut) {
   return s.slice(0, i) + unutra + s.slice(kraj + 1);
 }
 
+const { ucitaj } = require('./pripremi-plan.js');
+
 function pripremi(folder, kljuc, planFajl, ime) {
   const dir = path.join(KOREN, folder);
-  const plan = fs.readFileSync(path.join(dir, planFajl), 'utf8');
+
+  /* isto kao u napravi-pdf.js: plan ide kroz IO.izJson */
+  const plan = ucitaj(folder).plan;
   const printCss = odmotaj(path.join(dir, 'css', 'print.css'));
   fs.writeFileSync(path.join(dir, '_proba-print.css'), printCss, 'utf8');
 
