@@ -1,6 +1,7 @@
 # DPX · Dizajner plana ishrane
 
-Dupli klik na **`index.html`**. Otvara se u Chrome-u. Nema instalacije, nema interneta,
+Dupli klik na **`index.html`**. Otvara se u pregledaču koji ti je podrazumevan
+(na ovom računaru: Edge ili Brave — Chrome nije potreban). Nema instalacije, nema interneta,
 nema naloga. Sve radi lokalno na tvom računaru.
 
 ---
@@ -14,7 +15,7 @@ bot napiše plan  →  Uvoz  →  doteraš u dizajneru  →  Sačuvaj kao PDF
 1. **Uvoz** — nalepiš JSON ili tekst od bota (format je u `SPEC.md`).
 2. **Urediš** — klikneš na bilo koji tekst u dokumentu i kucaš. Dokument *jeste* editor;
    ono što vidiš na ekranu je tačno ono što izlazi u PDF-u.
-3. **Sačuvaj kao PDF** — otvara Chrome štampu. Odaberi *Save as PDF*, A4.
+3. **Sačuvaj kao PDF** — otvara prozor za štampu. Odaberi *Sačuvaj kao PDF*, A4.
    U *More settings* isključi „Headers and footers".
 
 Sve se čuva automatski u browseru. Zatvoriš prozor, otvoriš sutra — plan je tu.
