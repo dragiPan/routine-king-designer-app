@@ -565,11 +565,29 @@
      START
      ============================================================ */
 
+  /* Prvi put kad se aplikacija otvori, ubaci ugradjeni sablon
+     (tvoj postojeci plan) medju sablone. Radi se SAMO jednom —
+     ako ga posle obrises, ne vraca se. */
+  function zasej() {
+    if (!window.SEED || !SEED.sabloni) return;
+    var kljuc = 'dpx_diet_zasejano';
+    try {
+      if (localStorage.getItem(kljuc) === String(SEED.verzija)) return;
+      SEED.sabloni.forEach(function (s) {
+        var vec = IO.sabloni().some(function (x) { return x.naziv === s.naziv; });
+        if (!vec) IO.sacuvajSablon(s.naziv, s.plan);
+      });
+      localStorage.setItem(kljuc, String(SEED.verzija));
+    } catch (e) { /* pregledac blokira localStorage — nista strasno */ }
+  }
+
   function start() {
     root     = document.getElementById('doc');
     modalBg  = document.getElementById('modalBg');
     modalBox = document.getElementById('modalBox');
     toastEl  = document.getElementById('toast');
+
+    zasej();
 
     plan = IO.ucitajPlan();
     if (!plan || !plan.obroci) {
