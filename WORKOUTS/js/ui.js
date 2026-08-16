@@ -24,20 +24,35 @@ window.UI = (function () {
     return (Math.round(v * 10) / 10).toString().replace(/\.0$/, '');
   }
 
+  /* Svako polje nosi uz sebe i "ogledalo" — običan tekst koji se vidi
+     samo pri štampi. Razlog: <input> ne prelama tekst, a <textarea>
+     ima visinu izračunatu na širini ekrana, pa bi na papiru (koji je
+     uži) duži tekst bio odsečen. Ogledalo je čist tekst i uvek se
+     prelomi kako treba. Održava se u main.js pri svakom kucanju. */
+  function ogledalo(val, cls) {
+    return '<span class="fp' + (cls ? ' ' + cls : '') + '">' + esc(val) + '</span>';
+  }
+
   function inp(path, val, opts) {
     opts = opts || {};
-    return '<input class="f' + (opts.cls ? ' ' + opts.cls : '') + '" type="text"' +
-      ' data-bind="' + path + '"' +
-      (opts.num ? ' data-type="num"' : '') +
-      ' value="' + esc(val) + '"' +
-      ' placeholder="' + esc(opts.ph || '') + '">';
+    return '<span class="fw">' +
+      '<input class="f' + (opts.cls ? ' ' + opts.cls : '') + '" type="text"' +
+        ' data-bind="' + path + '"' +
+        (opts.num ? ' data-type="num"' : '') +
+        ' value="' + esc(val) + '"' +
+        ' placeholder="' + esc(opts.ph || '') + '">' +
+      ogledalo(val, opts.cls) +
+    '</span>';
   }
 
   function ta(path, val, opts) {
     opts = opts || {};
-    return '<textarea class="f' + (opts.cls ? ' ' + opts.cls : '') + '" rows="1"' +
-      ' data-bind="' + path + '"' +
-      ' placeholder="' + esc(opts.ph || '') + '">' + esc(val) + '</textarea>';
+    return '<span class="fw">' +
+      '<textarea class="f' + (opts.cls ? ' ' + opts.cls : '') + '" rows="1"' +
+        ' data-bind="' + path + '"' +
+        ' placeholder="' + esc(opts.ph || '') + '">' + esc(val) + '</textarea>' +
+      ogledalo(val, opts.cls) +
+    '</span>';
   }
 
   function btn(act, label, opts) {
@@ -57,6 +72,13 @@ window.UI = (function () {
   /* prazno polje koje klijentkinja popunjava rukom */
   function prazno(sirina) {
     return '<span class="upisi" style="min-width:' + (sirina || 42) + 'px">&nbsp;</span>';
+  }
+
+  /* Neobavezan red: na ekranu se uvek vidi (da moze da se popuni),
+     a u PDF-u se sakriva ako je prazan — inace klijent dobija
+     prazne "Napomena trenera" redove kroz ceo dokument. */
+  function opt(val) {
+    return String(val == null ? '' : val).trim() ? '' : ' class="opt"';
   }
 
   /* ============================================================
@@ -100,7 +122,7 @@ window.UI = (function () {
         '<td>' + inp('parametri.model', p.model) + '</td>' +
         '<td>' + inp('parametri.trajanjeBloka', p.trajanjeBloka) + '</td>' +
         '<td>' + inp('parametri.trajanjeTreninga', p.trajanjeTreninga) + '</td>' +
-        '<td>' + inp('parametri.kardio', p.kardio, { ph: 'npr. 2x 30 min hodanje' }) + '</td>' +
+        '<td>' + ta('parametri.kardio', p.kardio, { ph: 'npr. 2x 30 min hodanje' }) + '</td>' +
       '</tr></tbody></table>' +
       (p.napomena || true
         ? '<div class="note"><span class="lbl">Napomena uz program</span>' +
@@ -127,8 +149,8 @@ window.UI = (function () {
       h += '<tr' + (odmor ? ' class="dim"' : '') + '>' +
         '<td>' + inp('raspored.' + i + '.dan', r.dan, { cls: 'b' }) + '</td>' +
         '<td>' + inp('raspored.' + i + '.trening', r.trening, { ph: 'TRENING 1 / Odmor' }) + '</td>' +
-        '<td>' + inp('raspored.' + i + '.fokus', r.fokus) + '</td>' +
-        '<td>' + inp('raspored.' + i + '.napomena', r.napomena) + '</td>' +
+        '<td>' + ta('raspored.' + i + '.fokus', r.fokus) + '</td>' +
+        '<td>' + ta('raspored.' + i + '.napomena', r.napomena) + '</td>' +
         '<td class="rowtools">' +
           btn('gore-dan', '↑', { data: d(i) }) +
           btn('dole-dan', '↓', { data: d(i) }) +
@@ -221,7 +243,7 @@ window.UI = (function () {
       '</div></div>';
 
     h += '<dl class="kv tight">' +
-      '<dt>Fokus</dt><dd>' + inp('treninzi.' + i + '.fokus', t.fokus, { ph: 'npr. Full Body A' }) + '</dd>' +
+      '<dt>Fokus</dt><dd>' + ta('treninzi.' + i + '.fokus', t.fokus, { ph: 'npr. Full Body A' }) + '</dd>' +
       '<dt>Dan</dt><dd>' + inp('treninzi.' + i + '.dan', t.dan, { ph: 'Ponedeljak' }) + '</dd>' +
     '</dl>';
 
@@ -265,7 +287,7 @@ window.UI = (function () {
     h += '<table class="t"><tbody>';
     t.feedback.forEach(function (f, j) {
       h += '<tr>' +
-        '<td style="width:60%">' + inp('treninzi.' + i + '.feedback.' + j, f) + '</td>' +
+        '<td style="width:60%">' + ta('treninzi.' + i + '.feedback.' + j, f) + '</td>' +
         '<td>' + prazno(200) + '</td>' +
         '<td class="rowtools">' + btn('obrisi-feedback', '×', { cls: 'danger', data: d(i, j) }) + '</td>' +
       '</tr>';
@@ -317,7 +339,7 @@ window.UI = (function () {
         '<td>' + inp(sb + '.rpe', s.rpe, { ph: '8' }) + '</td>' +
         '<td>' + (s.kg ? '<span class="b">' + esc(s.kg) + '</span>' : prazno(50)) + '</td>' +
         '<td>' + prazno(70) + '</td>' +
-        '<td>' + inp(sb + '.napomena', s.napomena) + '</td>' +
+        '<td>' + ta(sb + '.napomena', s.napomena) + '</td>' +
         '<td class="rowtools">' +
           btn('obrisi-seriju', '×', { cls: 'danger', data: d(i, j, k) }) +
         '</td>' +
@@ -329,12 +351,17 @@ window.UI = (function () {
         btn('dodaj-seriju', '+ serija', { cls: 'add', data: d(i, j) }) +
       '</div>';
 
-    /* --- pauza / tempo / zamena --- */
+    /* --- pauza / tempo / zamena ---
+       Tempo, zamena i napomena umeju da budu duge recenice, pa idu kao
+       textarea koji se sam siri. Obican <input> bi ih u PDF-u odsekao. */
     h += '<dl class="kv tight">' +
       '<dt>Pauza između serija</dt><dd>' + inp(base + '.pauza', v.pauza, { ph: '2 min' }) + '</dd>' +
-      '<dt>Tempo izvedbe</dt><dd>' + inp(base + '.tempo', v.tempo, { ph: 'npr. 2-0-1-0' }) + '</dd>' +
-      '<dt>Zamena vežbe</dt><dd>' + inp(base + '.zamena', v.zamena, { ph: 'ako je mašina zauzeta…' }) + '</dd>' +
-      '<dt>Napomena trenera</dt><dd>' + ta(base + '.komentar', v.komentar, { ph: 'na šta da pazi…' }) + '</dd>' +
+      '<dt' + opt(v.tempo) + '>Tempo izvedbe</dt>' +
+        '<dd' + opt(v.tempo) + '>' + ta(base + '.tempo', v.tempo, { ph: 'npr. 2-0-1-0' }) + '</dd>' +
+      '<dt' + opt(v.zamena) + '>Zamena vežbe</dt>' +
+        '<dd' + opt(v.zamena) + '>' + ta(base + '.zamena', v.zamena, { ph: 'ako je mašina zauzeta…' }) + '</dd>' +
+      '<dt' + opt(v.komentar) + '>Napomena trenera</dt>' +
+        '<dd' + opt(v.komentar) + '>' + ta(base + '.komentar', v.komentar, { ph: 'na šta da pazi…' }) + '</dd>' +
     '</dl>';
 
     /* --- izvedba --- */

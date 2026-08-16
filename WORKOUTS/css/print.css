@@ -64,6 +64,11 @@
     height: 1.35em;
   }
 
+  /* Neobavezna polja koja su ostala prazna ne idu na papir.
+     Bez ovoga klijent dobija "Tempo izvedbe / Zamena vezbe /
+     Napomena trenera" kao prazne redove ispod svake vezbe. */
+  .opt { display: none !important; }
+
   /* --- boje moraju da se stampaju --- */
   * {
     -webkit-print-color-adjust: exact !important;

@@ -665,3 +665,15 @@ table.t.vol td:first-child { font-weight: 600; }
   cursor: pointer;
 }
 .check input { width: 15px; height: 15px; accent-color: var(--accent); cursor: pointer; }
+
+/* Neobavezan red koji je prazan: na ekranu blago prigusen, sa oznakom
+   da nece izaci na papir dok se ne popuni. U print.css se sakriva. */
+.kv dt.opt, .kv dd.opt { opacity: .55; }
+.kv dt.opt::after {
+  content: " (ne štampa se dok je prazno)";
+  font-size: 8.5px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-4);
+}
