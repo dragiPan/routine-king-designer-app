@@ -1,6 +1,6 @@
 /* ============================================================
    Proverava da primeri iz WORKOUTS/SPEC.md stvarno mogu da se
-   uvezu. Ako se format ikad promeni a SPEC ne, ovaj test pada —
+   uvezu. Ako se format ikad promeni a SPEC ne, ovaj test pada -
    pa dokument koji daješ svojim botovima ne može tiho da zastari.
 
    Pokretanje:  node _REFERENCA/test-spec.js

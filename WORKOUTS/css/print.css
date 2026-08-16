@@ -1,5 +1,5 @@
 ﻿/* ============================================================
-   PRINT / PDF  —  A4
+   PRINT / PDF  -  A4
    Edge / Brave / Chrome:  Ctrl+P  ->  Odrediste: "Sacuvaj kao PDF"
                          ->  Margine: Podrazumevano
                          ->  Zaglavlja i podnozja: ISKLJUCENO
@@ -65,7 +65,7 @@
   }
 
   /* Na papiru se ne stampa samo polje za unos nego njegovo
-     "ogledalo" — obican tekst koji se uredno prelama.
+     "ogledalo" - obican tekst koji se uredno prelama.
      <input> nikad ne prelama, a <textarea> ima visinu racunatu
      na sirini ekrana, pa bi na uzem papiru tekst bio odsecen. */
   .fw > input.f,

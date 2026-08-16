@@ -73,9 +73,9 @@ const brSerija = plan.treninzi.reduce((a, tr) =>
   a + tr.vezbe.reduce((b, v) => b + v.serije.length, 0), 0);
 
 /* Od izmene 16.08.2026. KG i Odradjeno vise nisu mrtvi <span>-ovi
-   nego prava polja — trener moze da ih otkuca, a ako ostanu prazna
+   nego prava polja - trener moze da ih otkuca, a ako ostanu prazna
    u PDF-u izlaze kao linija za ruku. */
-/* samo serije u vezbama — tabela "Primer u praksi" takodje ima
+/* samo serije u vezbama - tabela "Primer u praksi" takodje ima
    kolonu odradjeno, pa mora da se izuzme */
 const kgPolja  = (h.match(/data-bind="treninzi\.[^"]*\.serije\.\d+\.kg"/g) || []).length;
 const odrPolja = (h.match(/data-bind="treninzi\.[^"]*\.serije\.\d+\.odradjeno"/g) || []).length;
@@ -86,7 +86,7 @@ t('svaka serija ima polje za Odrađeno (' + brSerija + ')', odrPolja === brSerij
 t('obe kolone su označene za upis', upisCel === brSerija * 2, upisCel);
 t('zaglavlje kaže "upisuješ ti"', h.indexOf('upisuješ ti') !== -1);
 
-/* i dalje moraju da stignu prazna — sadrzaj upisuje klijentkinja */
+/* i dalje moraju da stignu prazna - sadrzaj upisuje klijentkinja */
 const kgPopunjeno = (h.match(/data-bind="[^"]*\.kg" value="(?!")/g) || []).length;
 t('nijedno KG polje ne stiže popunjeno', kgPopunjeno === 0, kgPopunjeno);
 

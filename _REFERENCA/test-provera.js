@@ -1,5 +1,5 @@
 /* ============================================================
-   Proverava dugme "Provera" u oba dizajnera — da javi ono što
+   Proverava dugme "Provera" u oba dizajnera - da javi ono što
    stvarno fali, a da ne viče na ono što je u redu.
 
    Pokretanje:  node _REFERENCA/test-provera.js

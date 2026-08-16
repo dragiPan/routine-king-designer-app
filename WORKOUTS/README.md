@@ -1,20 +1,20 @@
 # DPX · Dizajner plana treninga
 
 Dupli klik na **`index.html`**. Otvara se u pregledaču koji ti je podrazumevan
-(na ovom računaru: Edge ili Brave — oba rade jednako dobro, Chrome nije potreban).
+(na ovom računaru: Edge ili Brave - oba rade jednako dobro, Chrome nije potreban).
 Nema instalacije, nema interneta, nema naloga. Sve ostaje na tvom računaru.
 
 ---
 
 ## Radni tok
 
-1. **Uvoz** — zalepi plan koji ti je vratio bot (JSON ili običan tekst).
+1. **Uvoz** - zalepi plan koji ti je vratio bot (JSON ili običan tekst).
    Format je opisan u `SPEC.md`; taj fajl daj botu kao instrukciju.
-2. **Sredi** — sve u dokumentu je izmenjivo. Ono što vidiš na ekranu je tačno
+2. **Sredi** - sve u dokumentu je izmenjivo. Ono što vidiš na ekranu je tačno
    ono što izlazi na papir.
-3. **Provera** — kaže ti šta fali (vežba bez izvedbe, bez zamene, raspored koji
+3. **Provera** - kaže ti šta fali (vežba bez izvedbe, bez zamene, raspored koji
    pominje trening koji ne postoji). Ništa nije blokirano, to je podsetnik.
-4. **Sačuvaj kao PDF** — `Ctrl+P`, pa *Sačuvaj kao PDF*.
+4. **Sačuvaj kao PDF** - `Ctrl+P`, pa *Sačuvaj kao PDF*.
 
 ### Podešavanja štampe (samo prvi put)
 
@@ -26,7 +26,7 @@ Nema instalacije, nema interneta, nema naloga. Sve ostaje na tvom računaru.
 | Zaglavlja i podnožja | **isključeno** |
 | Pozadinska grafika | **uključeno** |
 
-Bez poslednja dva PDF izgleda osiromašeno — nema narandžastih naslova i
+Bez poslednja dva PDF izgleda osiromašeno - nema narandžastih naslova i
 sivih polja, a na vrhu svake strane piše adresa fajla.
 
 ---
@@ -35,7 +35,7 @@ sivih polja, a na vrhu svake strane piše adresa fajla.
 
 | Dugme | Šta radi |
 |---|---|
-| **Uvoz** | Zalepi ceo plan odjednom — JSON ili tekst |
+| **Uvoz** | Zalepi ceo plan odjednom - JSON ili tekst |
 | **Izvoz JSON** | Snima plan kao fajl, za arhivu ili slanje |
 | **Šabloni** | Sačuvaj ceo plan kao polaznu tačku za sledećeg klijenta |
 | **Biblioteka vežbi** | Ugrađene vežbe + one koje si ti sačuvao |
@@ -68,14 +68,14 @@ Svako polje se klikne i kuca. Dugmići uz svaki red:
 
 ### Po vežbi postoje još tri dugmeta
 
-**`grupe`** — koje mišićne grupe vežba puni i sa kojim udelom.
+**`grupe`** - koje mišićne grupe vežba puni i sa kojim udelom.
 Udeo `1` znači da se sve serije broje toj grupi, `0.5` da se broji pola.
 Primer: rumunsko mrtvo dizanje → gluteus `1`, zadnja loža `0.5`.
 Tu se podešava i skok kilaže i da li je vežba složena.
 
-**`progresija`** — kalkulator, opisan niže.
+**`progresija`** - kalkulator, opisan niže.
 
-**`alati`** (na nivou treninga) — deload i devolume.
+**`alati`** (na nivou treninga) - deload i devolume.
 
 ---
 
@@ -86,17 +86,17 @@ ne može ručno da se pregazi.
 
 To je namerno: u tvojoj Excel tabeli ručno održan pregled volumena se vremenom
 razišao sa stvarnim planom (Trening 2 je u pregledu imao 13 radnih serija, a
-stvarno ih je bilo 11 — sam sheet je to protivrečio u ćeliji
+stvarno ih je bilo 11 - sam sheet je to protivrečio u ćeliji
 `UKUPNO RADNIH SERIJA`). Ovako se to ne može desiti.
 
 ---
 
-## Progresija — trenerski alat
+## Progresija - trenerski alat
 
 Dugme **`progresija`** na svakoj vežbi. **Ne ide u PDF.**
 
-Uneseš šta je klijentkinja stvarno odradila prošli trening — kilažu, ponavljanja
-po svakoj seriji, najviši RPE — i alat kaže šta je sledeći cilj, po tvojim
+Uneseš šta je klijentkinja stvarno odradila prošli trening - kilažu, ponavljanja
+po svakoj seriji, najviši RPE - i alat kaže šta je sledeći cilj, po tvojim
 pravilima:
 
 | Situacija | Predlog |
@@ -113,17 +113,17 @@ zapiše unos u dnevnik, da sledeći put imaš istoriju pred sobom.
 
 ### Zašto su kolone KG i Odrađeno prazne u PDF-u
 
-Zato što ih klijentkinja popunjava rukom u teretani — to je tvoja
+Zato što ih klijentkinja popunjava rukom u teretani - to je tvoja
 autoregulacija. U PDF-u stoje kao prazne linije sa oznakom *(upisuješ ti)*.
 
 Kalkulator je odvojen baš zato da bi PDF ostao prazan. Ako se ikad pojavi
-upisana kilaža u PDF-u koju nisi ti stavio — to je greška, javi.
+upisana kilaža u PDF-u koju nisi ti stavio - to je greška, javi.
 
 ---
 
 ## Tabela za klijenta (Google Sheets)
 
-PDF je za čitanje. Za upisivanje klijentkinja dobija **Google tabelu** —
+PDF je za čitanje. Za upisivanje klijentkinja dobija **Google tabelu** -
 otvara je na telefonu, kuca odmah, bez naloga i bez prijave. Ti vidiš svaku
 izmenu čim je upiše, jer je tabela u tvom Drive-u i ti si vlasnik.
 
@@ -134,18 +134,22 @@ Posle toga: unesi ime klijenta → **Tabela za klijenta** → **Napravi tabelu**
 → dobiješ link koji pošalješ.
 
 ```
-Moj disk / DPX Klijenti / <Ime klijenta> / DPX — <Ime> — Trening — 2026-08
+Moj disk / DPX Klijenti / <Ime klijenta> / DPX - <Ime> - Trening - 2026-08
 ```
 
 | Kartica | Šta je |
 |---|---|
-| **Uputstvo** | objašnjenje za klijentkinju, na srpskom |
+| **Uputstvo** | objašnjenje za klijentkinju, na srpskom; objašnjava i RPE i Status |
 | **Nedelja 1…N** | jedna po nedelji bloka; popunjava KG, Odrađeno, RPE, napomenu |
-| **Merenja** | težina, obimi, koraci, san — jednom nedeljno |
+| **Merenja** | težina svaki dan; struk, kukovi, koraci, san kad stigne |
+| **Grafikoni** | kretanje kroz vreme, crta se sam iz Merenja |
 
-Kolona **Status** se popunjava sama i radi po istim pravilima kao dugme
-`progresija` u dizajneru — otvoriš tabelu i odmah vidiš gde ide teža kilaža.
-Da se to dvoje nikad ne raziđe, čuva ih `_REFERENCA/test-sheets.js`.
+Kolona **Status** se popunjava sama iz **prve serije** vežbe (dogovor
+16.08.2026 - ostale serije se namerno ne broje). To je namerno drugačije od
+dugmeta `progresija` u dizajneru, koje gleda sve serije koje mu ručno uneseš
+kad sedneš da pregledaš detaljnije. Tabela je za brz pregled uzgred, dugme
+za detaljan pregled kad ti zatreba. Formula je proverena u
+`_REFERENCA/test-kod-gs.js` (stvarno izvršava Kod.gs).
 
 ---
 
@@ -212,7 +216,7 @@ U `css/app.css`, na vrhu:
 --accent: #E8590C;
 ```
 
-Promeniš tu jednu liniju i menja se svuda — i na ekranu i u PDF-u.
+Promeniš tu jednu liniju i menja se svuda - i na ekranu i u PDF-u.
 
 ---
 

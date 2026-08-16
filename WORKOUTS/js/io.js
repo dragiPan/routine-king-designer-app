@@ -536,12 +536,12 @@ window.IO = (function () {
   }
 
   /* ============================================================
-     GOOGLE SHEETS — tabela koju klijentkinja popunjava
+     GOOGLE SHEETS - tabela koju klijentkinja popunjava
 
      Zasto forma a ne fetch(): stranica otvorena duplim klikom radi
      na file:// protokolu, gde pregledac blokira fetch ka spoljnoj
      adresi (CORS). Slanje preko <form target="_blank"> nije pod tim
-     ogranicenjem — otvori se novi tab, skript odradi svoje i prikaze
+     ogranicenjem - otvori se novi tab, skript odradi svoje i prikaze
      link. Zato ovo radi bez ijednog servera i bez instalacije.
      ============================================================ */
 
@@ -554,7 +554,7 @@ window.IO = (function () {
     return set(K_SKRIPT, url);
   }
 
-  /* Salje samo ono sto tabeli treba — ne ceo plan.
+  /* Salje samo ono sto tabeli treba - ne ceo plan.
      Bez izvedbe, napomena i legende: to je u PDF-u. */
   function saziPlan(plan) {
     return {

@@ -1,6 +1,6 @@
 ﻿/* ============================================================
    PRIKAZ / UREDJIVANJE  (ishrana)
-   Dokument JESTE uredjivac — ono sto vidis je tacno ono sto se stampa.
+   Dokument JESTE uredjivac - ono sto vidis je tacno ono sto se stampa.
    ============================================================ */
 
 window.UI = (function () {
@@ -21,7 +21,7 @@ window.UI = (function () {
   }
 
   /* input koji izgleda kao tekst */
-  /* Svako polje nosi uz sebe i "ogledalo" — običan tekst koji se vidi
+  /* Svako polje nosi uz sebe i "ogledalo" - običan tekst koji se vidi
      samo pri štampi. Razlog: <input> ne prelama tekst, a <textarea>
      ima visinu izračunatu na širini ekrana, pa bi na papiru (koji je
      uži) duži tekst bio odsečen. Ogledalo je čist tekst i uvek se
@@ -70,7 +70,7 @@ window.UI = (function () {
       (grupe[f.grupa] = grupe[f.grupa] || []).push(f);
     });
     var h = '<select class="f" data-bind="' + path + '" data-type="food">';
-    h += '<option value="">— ručno —</option>';
+    h += '<option value="">(ručno, bez baze)</option>';
     Object.keys(grupe).forEach(function (g) {
       h += '<optgroup label="' + esc(g) + '">';
       grupe[g].forEach(function (f) {
@@ -87,12 +87,15 @@ window.UI = (function () {
      SEKCIJE
      ============================================================ */
 
+  /* Datum se dopisuje samo ako postoji - bez ovoga u zaglavlju
+     PDF-a stoji crta umesto datuma, sto izgleda kao greska. */
   function zaglavlje() {
     var k = plan.klijent;
+    var d = esc(k.datum).trim();
     return '' +
       '<h1 class="doc-title">PLAN ISHRANE</h1>' +
-      '<p class="doc-sub"><b>' + (esc(k.ime) || 'Klijent') + '</b> &nbsp;·&nbsp; ' +
-      (esc(k.datum) || '—') + '</p>';
+      '<p class="doc-sub"><b>' + (esc(k.ime) || 'Klijent') + '</b>' +
+      (d ? ' &nbsp;·&nbsp; ' + d : '') + '</p>';
   }
 
   function sekcijaKlijent() {
@@ -424,8 +427,9 @@ window.UI = (function () {
     /* naslov dokumenta */
     var t = root.querySelector('.doc-sub');
     if (t) {
-      t.innerHTML = '<b>' + (esc(plan.klijent.ime) || 'Klijent') + '</b> &nbsp;·&nbsp; ' +
-                    (esc(plan.klijent.datum) || '—');
+      var dd = esc(plan.klijent.datum).trim();
+      t.innerHTML = '<b>' + (esc(plan.klijent.ime) || 'Klijent') + '</b>' +
+                    (dd ? ' &nbsp;·&nbsp; ' + dd : '');
     }
   }
 

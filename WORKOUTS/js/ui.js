@@ -1,6 +1,6 @@
 /* ============================================================
    PRIKAZ / UREDJIVANJE  (trening)
-   Dokument JESTE uredjivac — ono sto vidis je tacno ono sto se stampa.
+   Dokument JESTE uredjivac - ono sto vidis je tacno ono sto se stampa.
 
    Kolone "KG" i "Odradjeno" ostaju PRAZNE u PDF-u: to klijentkinja
    popunjava rukom u teretani. Trenerski kalkulator progresije je
@@ -24,7 +24,7 @@ window.UI = (function () {
     return (Math.round(v * 10) / 10).toString().replace(/\.0$/, '');
   }
 
-  /* Svako polje nosi uz sebe i "ogledalo" — običan tekst koji se vidi
+  /* Svako polje nosi uz sebe i "ogledalo" - običan tekst koji se vidi
      samo pri štampi. Razlog: <input> ne prelama tekst, a <textarea>
      ima visinu izračunatu na širini ekrana, pa bi na papiru (koji je
      uži) duži tekst bio odsečen. Ogledalo je čist tekst i uvek se
@@ -75,7 +75,7 @@ window.UI = (function () {
   }
 
   /* Neobavezan red: na ekranu se uvek vidi (da moze da se popuni),
-     a u PDF-u se sakriva ako je prazan — inace klijent dobija
+     a u PDF-u se sakriva ako je prazan - inace klijent dobija
      prazne "Napomena trenera" redove kroz ceo dokument. */
   function opt(val) {
     return String(val == null ? '' : val).trim() ? '' : ' class="opt"';
@@ -85,8 +85,8 @@ window.UI = (function () {
      ZAGLAVLJE + KLIJENT
      ============================================================ */
 
-  /* Datum se dopisuje samo ako postoji — bez ovoga u zaglavlju
-     PDF-a stoji "Klijentkinja · —", sto izgleda kao greska. */
+  /* Datum se dopisuje samo ako postoji - bez ovoga u zaglavlju
+     PDF-a stoji crta umesto datuma, sto izgleda kao greska. */
   function zaglavlje() {
     var k = plan.klijent;
     var d = esc(k.datum).trim();
@@ -167,7 +167,7 @@ window.UI = (function () {
   }
 
   /* ============================================================
-     NEDELJNI VOLUMEN  —  racuna se iz vezbi, ne kuca se rukom
+     NEDELJNI VOLUMEN  -  racuna se iz vezbi, ne kuca se rukom
      ============================================================ */
 
   function tabelaVolumena() {
@@ -197,7 +197,7 @@ window.UI = (function () {
     return '' +
       '<h2 class="sec">Nedeljni volumen po mišićnoj grupi</h2>' +
       '<table class="t vol" data-calc="volumen">' + tabelaVolumena() + '</table>' +
-      '<p class="fine">Tabela se računa automatski iz vežbi i serija u planu — ' +
+      '<p class="fine">Tabela se računa automatski iz vežbi i serija u planu - ' +
       'ne popunjava se ručno, pa ne može da se raziđe sa stvarnim treninzima. ' +
       'Vežba može da puni dve grupe (npr. rumunsko mrtvo dizanje: gluteus pun udeo, ' +
       'zadnja loža pola).</p>';
@@ -253,7 +253,7 @@ window.UI = (function () {
     if (t.deload) {
       h += '<div class="note" style="background:var(--warn-soft);border-color:var(--warn)">' +
         '<span class="lbl" style="color:var(--warn)">Deload nedelja</span>' +
-        'Manje serija i lakša kilaža. Cilj je oporavak, ne rekord — ' +
+        'Manje serija i lakša kilaža. Cilj je oporavak, ne rekord - ' +
         'ne teraj do otkaza ni na jednoj seriji.</div>';
     }
 
@@ -340,7 +340,7 @@ window.UI = (function () {
         '<td class="b">Serija ' + (k + 1) + '</td>' +
         '<td>' + inp(sb + '.ponavljanja', s.ponavljanja, { ph: '8-12' }) + '</td>' +
         '<td>' + inp(sb + '.rpe', s.rpe, { ph: '8' }) + '</td>' +
-        /* KG i Odrađeno su PRAVA polja — mogu da se otkucaju i u
+        /* KG i Odrađeno su PRAVA polja - mogu da se otkucaju i u
            dizajneru. Ako ostanu prazna, u PDF-u izađu kao linija
            za ruku; ako se popune, odštampa se vrednost. */
         '<td class="upis">' + inp(sb + '.kg', s.kg, { cls: 'num b' }) + '</td>' +

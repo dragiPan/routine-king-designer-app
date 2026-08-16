@@ -72,7 +72,7 @@ function vidljivTekst(fajl) {
   }
 
   src.split(/\r?\n/).forEach((linija, i) => {
-    /* preskoci komentare — oni se ne prikazuju korisniku */
+    /* preskoci komentare - oni se ne prikazuju korisniku */
     const bezKom = linija.replace(/\/\*.*?\*\//g, '').replace(/\/\/.*$/, '');
     if (/^\s*[*]/.test(linija)) return;
 
@@ -115,7 +115,7 @@ const FAJLOVI = [
   'DIETS/js/state.js', 'DIETS/js/io.js', 'DIETS/js/foods.js'
 ];
 
-console.log('\nSrpska latinica sa kvačicama — vidljiv tekst\n');
+console.log('\nSrpska latinica sa kvačicama - vidljiv tekst\n');
 
 FAJLOVI.forEach(f => {
   const p = proveri(f);

@@ -213,7 +213,7 @@ window.DS = (function () {
 
         /* Odstupanje od cilja obroka.
            Tolerancija je namerno labavija (10%, tj. javi se tek preko
-           ~25% razlike) — kod hrane je +-10 g normalno i sa strogim
+           ~25% razlike) - kod hrane je +-10 g normalno i sa strogim
            pragom bi provera vikala na skoro svaku varijantu, pa bi se
            prestala citati. */
         var m = makroiVarijante(v);

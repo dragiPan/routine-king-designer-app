@@ -1,5 +1,5 @@
 /* ============================================================
-   BAZA NAMIRNICA  —  vrednosti su na 100 g (sirova mera)
+   BAZA NAMIRNICA  -  vrednosti su na 100 g (sirova mera)
    `kom` = koliko grama ima jedan komad (za jaja, banane...)
 
    SLOBODNO DODAJ SVOJE: samo dopisi red u listu ispod.

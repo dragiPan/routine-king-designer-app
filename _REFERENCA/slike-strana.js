@@ -41,7 +41,7 @@ function brojStrana(pdfPut) {
 }
 
 /* ---------- print.css bez @media print omotaca ---------- */
-/* Odmota SVE @media print blokove, ne samo prvi — inace pravila
+/* Odmota SVE @media print blokove, ne samo prvi - inace pravila
    dopisana u novom bloku ne bi ni bila u proveri, pa bi slika
    pokazivala nesto drugo od pravog PDF-a. */
 function odmotaj(cssPut) {
@@ -124,7 +124,7 @@ const poslovi = [
 
 for (const p of poslovi) {
   const strana = traziStrana || brojStrana(path.join(__dirname, 'pdf', p.ime + '.pdf')) || 8;
-  console.log('\n' + p.folder + ' — ' + strana + ' strana');
+  console.log('\n' + p.folder + ' - ' + strana + ' strana');
   let html;
   try { html = pripremi(p.folder, p.kljuc, p.plan, p.ime); }
   catch (e) { console.log('  FAIL priprema: ' + e.message); continue; }

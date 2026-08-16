@@ -87,7 +87,7 @@ const m2 = DS.makroiVarijante(v2);
 console.log('   Ovsena kasa:', m2.p.toFixed(1) + ' P /', m2.m.toFixed(1) + ' M /',
             m2.uh.toFixed(1) + ' UH /', m2.kcal + ' kcal   (Excel: 42/18/75/630)');
 // Napomena: baza namirnica ima staticke, generalne vrednosti. Odstupanje od
-// Excela je razlika u izvoru podataka, ne greska u kodu — vrednosti u
+// Excela je razlika u izvoru podataka, ne greska u kodu - vrednosti u
 // foods.js se slobodno menjaju da odgovaraju tvojim brojevima.
 t('proteini u razumnom opsegu 35-60', m2.p > 35 && m2.p < 60, m2.p);
 t('grcki jogurt 5% NIJE zamenjen sa 0%',

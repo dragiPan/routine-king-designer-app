@@ -229,7 +229,7 @@ window.WS = (function () {
   }
 
   /* ============================================================
-     DELOAD  —  seci oboje: serije na pola I kilaza na ~70%
+     DELOAD  -  seci oboje: serije na pola I kilaza na ~70%
      ============================================================ */
 
   function deload(trening, procenatKilaze) {
@@ -263,7 +263,7 @@ window.WS = (function () {
   }
 
   /* ============================================================
-     DEVOLUME  —  smanji samo broj serija, kilaza ostaje
+     DEVOLUME  -  smanji samo broj serija, kilaza ostaje
      ============================================================ */
 
   function devolume(trening, procenat) {

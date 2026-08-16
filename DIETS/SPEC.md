@@ -57,14 +57,14 @@ Uvoz: dugme **Uvoz** u alatnoj traci → nalepi → *Uvezi*.
 
 ### Polja
 
-**`klijent`** — sve opciono.
+**`klijent`** - sve opciono.
 `ime`, `datum` (tekst, bilo koji oblik), `cilj`, `napomene`.
 
-**`ciljevi`** — dnevni makroi u gramima.
+**`ciljevi`** - dnevni makroi u gramima.
 `proteini`, `masti`, `uh`. Kalorije se **računaju same** (4P + 9M + 4UH), ne šalji ih.
 Ako baš hoćeš ručno: dodaj `"kalorije": 2470` i `"autoKcal": false`.
 
-**`obroci`** — niz, redosled se poštuje.
+**`obroci`** - niz, redosled se poštuje.
 
 | Polje | Tip | Značenje |
 |---|---|---|
@@ -75,9 +75,9 @@ Ako baš hoćeš ručno: dodaj `"kalorije": 2470` i `"autoKcal": false`.
 | `varijante` | niz | zamene za taj obrok (klijent bira jednu) |
 
 > Zbir `ciljP` po svim obrocima treba da da `ciljevi.proteini`. Dizajner ti
-> pokazuje razliku ako se ne poklopi — ne ispravlja te ćutke.
+> pokazuje razliku ako se ne poklopi - ne ispravlja te ćutke.
 
-**`varijante`** — svaka je jedno jelo.
+**`varijante`** - svaka je jedno jelo.
 
 | Polje | Tip | Značenje |
 |---|---|---|
@@ -89,12 +89,12 @@ Ako baš hoćeš ručno: dodaj `"kalorije": 2470` i `"autoKcal": false`.
 
 | Polje | Tip | Značenje |
 |---|---|---|
-| `naziv` | tekst | ime namirnice — po njemu se traži u bazi |
+| `naziv` | tekst | ime namirnice - po njemu se traži u bazi |
 | `gramaza` | broj | količina |
 | `jedinica` | tekst | `"g"` (podrazumevano), `"kom"`, `"ml"` |
 | `napomena` | tekst | „sirova mera", „kuvati u vodi"… |
-| `foodId` | tekst | *opciono* — ako znaš tačan id iz `js/foods.js`, preskače se pogađanje |
-| `per100` | objekat | *opciono* — `{"p":8.5,"m":5,"uh":4}` za namirnicu koje nema u bazi |
+| `foodId` | tekst | *opciono* - ako znaš tačan id iz `js/foods.js`, preskače se pogađanje |
+| `per100` | objekat | *opciono* - `{"p":8.5,"m":5,"uh":4}` za namirnicu koje nema u bazi |
 | `fiksno` | bool | `true` = ne dira se pri automatskom usklađivanju gramaža |
 
 ---
@@ -133,11 +133,11 @@ Napomena: glavni UH obrok uz trening
 - `# ` počinje **obrok**, `## ` počinje **varijantu**. Broj crtica je bitan.
 - U naslovu obroka delovi se odvajaju `|`. Deo koji nije makro (`40 P`) čita se kao **vreme**.
 - Sastojak: red počinje sa `-`, `*` ili `•`.
-  Oblik: `naziv | količina jedinica | napomena` — drugi i treći deo su opcioni.
+  Oblik: `naziv | količina jedinica | napomena` - drugi i treći deo su opcioni.
   Radi i bez crta: `krompir 325 g`.
 - Korak pripreme: red koji počinje brojem (`1.`, `2)`) ili sa `Korak 1:`.
   Slobodan red unutar varijante koja već ima sastojke se takođe upisuje kao korak.
-- `MAKROI: 39 P | 20 M | 75 UH` unutar varijante — postavlja makroe **ručno**.
+- `MAKROI: 39 P | 20 M | 75 UH` unutar varijante - postavlja makroe **ručno**.
   Koristi samo ako sastojci nisu u bazi; inače se računaju sami i ovo se ignoriše.
 
 ---
@@ -145,10 +145,10 @@ Napomena: glavni UH obrok uz trening
 ## 3. Šta se dešava posle uvoza
 
 1. Svaki sastojak se traži u bazi `js/foods.js` po nazivu.
-   **Procenat mlečne masti je bitan** — „grčki jogurt 5%" i „grčki jogurt 0%"
+   **Procenat mlečne masti je bitan** - „grčki jogurt 5%" i „grčki jogurt 0%"
    su različite namirnice i ne mešaju se.
 2. Makroi varijante se sabiraju iz sastojaka. Nepoznata namirnica se prijavljuje
-   crvenom zastavicom — dodaš je u `foods.js` ili joj upišeš `per100`.
+   crvenom zastavicom - dodaš je u `foods.js` ili joj upišeš `per100`.
 3. Sve je i dalje **ručno izmenjivo** u dizajneru. Uvoz je početna tačka, ne finalna.
 
 ### Ako namirnice nema u bazi
@@ -161,7 +161,7 @@ Otvori `js/foods.js` i dodaj red:
 
 `kom:55` dodaj ako se meri u komadima (55 = koliko grama je jedan komad).
 Vrednosti su na **100 g**. Slobodno menjaj i postojeće brojeve da odgovaraju
-tvojim izvorima — baza je namerno tvoja, ne zaključana.
+tvojim izvorima - baza je namerno tvoja, ne zaključana.
 
 ---
 
@@ -176,7 +176,7 @@ Kopiraj ovo:
 > "obroci": [ {"naziv","vreme","ciljP","ciljM","ciljUH","napomena",
 > "varijante": [ {"naziv","sastojci":[{"naziv","gramaza","jedinica","napomena"}],
 > "priprema":["korak","korak"]} ]} ] }`
-> Makroe daj u gramima. Kalorije ne šalji — računaju se same.
+> Makroe daj u gramima. Kalorije ne šalji - računaju se same.
 > `jedinica` je "g" osim za jaja i slično gde je "kom".
 > Koraci pripreme su rečenice bez rednih brojeva na početku.
 > Zbir `ciljP` po obrocima mora da da `ciljevi.proteini` (isto za masti i UH).

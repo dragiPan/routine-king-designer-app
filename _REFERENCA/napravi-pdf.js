@@ -36,7 +36,7 @@ function pripremi(folder, kljuc, planFajl, ime) {
   const dir = path.join(KOREN, folder);
   const html = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
 
-  /* plan mora da prodje kroz IO.izJson, isto kao dugme "Uvoz" —
+  /* plan mora da prodje kroz IO.izJson, isto kao dugme "Uvoz" -
      inace nema foodId/grupa i makroi u PDF-u ispadnu 0 */
   const plan = ucitaj(folder).plan;
 

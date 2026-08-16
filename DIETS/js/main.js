@@ -258,11 +258,11 @@
 
   /* ---------- UVOZ ---------- */
 
-  /* Spisak onoga sto fali u planu. Podsetnik, ne blokada —
+  /* Spisak onoga sto fali u planu. Podsetnik, ne blokada -
      plan i dalje moze da se odstampa takav kakav je. */
   function otvoriUpozorenja(poruke) {
     var h = '<p class="hint">Ovo fali ili ne štima. Možeš da dopuniš direktno ' +
-            'u dokumentu — ništa nije blokirano.</p><ul class="bul">';
+            'u dokumentu - ništa nije blokirano.</p><ul class="bul">';
     poruke.forEach(function (x) { h += '<li>' + UI.esc(x) + '</li>'; });
     h += '</ul>';
     modal('Provera plana (' + poruke.length + ')', h);
@@ -388,7 +388,7 @@
 
   function otvoriAlate() {
     var d = DS.dnevniCilj(plan);
-    modal('Alati — preračunavanje plana', '' +
+    modal('Alati - preračunavanje plana', '' +
       '<p class="hint">Trenutno: <b>' + d.kcal + ' kcal</b> · ' +
         UI.fmt(d.p) + ' P / ' + UI.fmt(d.m) + ' M / ' + UI.fmt(d.uh) + ' UH</p>' +
 
@@ -568,7 +568,7 @@
       case 'klijenti':   otvoriKlijente(); break;
       case 'provera':
         var up = DS.upozorenja(plan);
-        if (!up.poruke.length) toast('Sve štima — nema šta da se dopuni');
+        if (!up.poruke.length) toast('Sve štima - nema šta da se dopuni');
         else otvoriUpozorenja(up.poruke);
         break;
       case 'undo':       undo(); break;
@@ -581,7 +581,7 @@
      ============================================================ */
 
   /* Prvi put kad se aplikacija otvori, ubaci ugradjeni sablon
-     (tvoj postojeci plan) medju sablone. Radi se SAMO jednom —
+     (tvoj postojeci plan) medju sablone. Radi se SAMO jednom -
      ako ga posle obrises, ne vraca se. */
   function zasej() {
     if (!window.SEED || !SEED.sabloni) return;
@@ -593,7 +593,7 @@
         if (!vec) IO.sacuvajSablon(s.naziv, s.plan);
       });
       localStorage.setItem(kljuc, String(SEED.verzija));
-    } catch (e) { /* pregledac blokira localStorage — nista strasno */ }
+    } catch (e) { /* pregledac blokira localStorage - nista strasno */ }
   }
 
   function start() {

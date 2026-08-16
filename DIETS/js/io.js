@@ -273,7 +273,7 @@ window.IO = (function () {
         var poklapa = fProc.some(function (x) { return tProc.indexOf(x) !== -1; });
         score += poklapa ? 6 : -8;
       } else if (fProc.length && !tProc.length) {
-        score -= 1;   // baza precizira %, upit ne — blaga kazna
+        score -= 1;   // baza precizira %, upit ne - blaga kazna
       }
 
       if (score > bestScore) { bestScore = score; best = f; }
@@ -291,7 +291,7 @@ window.IO = (function () {
 
   /* ============================================================
      UVOZ IZ OBICNOG TEKSTA
-     Format je opisan u SPEC.md  —  tolerantan na sitne razlike.
+     Format je opisan u SPEC.md  -  tolerantan na sitne razlike.
      ============================================================ */
 
   function sastojakIzTeksta(red) {

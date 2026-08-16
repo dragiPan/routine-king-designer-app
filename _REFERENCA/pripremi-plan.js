@@ -1,6 +1,6 @@
 /* ============================================================
    Pretvara primer-plan.json (format za UVOZ, onakav kakav ti
-   vraćaju drugi botovi) u unutrašnji format aplikacije — isto
+   vraćaju drugi botovi) u unutrašnji format aplikacije - isto
    onako kako to uradi dugme "Uvoz" u samom dizajneru.
 
    Bez ovoga provera ispisa laže: sirov JSON nema foodId ni

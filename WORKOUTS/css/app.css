@@ -1,5 +1,5 @@
 ﻿/* ============================================================
-   DPX PLAN DESIGNER — DIZAJN SISTEM
+   DPX PLAN DESIGNER - DIZAJN SISTEM
    Isti fajl se koristi i u WORKOUTS folderu.
    Da promenis brend boju, promeni samo --accent ispod.
    ============================================================ */
@@ -232,7 +232,7 @@ table.t tr.total td:first-child {
 td.rowtools { width: 1%; white-space: nowrap; padding-right: 0; }
 
 /* ============================================================
-   POLJA ZA UNOS — izgledaju kao tekst, ne kao formular
+   POLJA ZA UNOS - izgledaju kao tekst, ne kao formular
    ============================================================ */
 
 .f {
@@ -615,7 +615,7 @@ textarea.paste:focus { outline: 2px solid var(--accent); border-color: var(--acc
    DODACI ZA TRENING
    ============================================================ */
 
-/* prazno polje koje klijentkinja popunjava rukom u teretani —
+/* prazno polje koje klijentkinja popunjava rukom u teretani -
    mora da se vidi i na papiru, zato ide puna donja linija */
 .upisi {
   display: inline-block;
@@ -681,7 +681,7 @@ table.t.vol td:first-child { font-weight: 600; }
 /* ============================================================
    POLJE + OGLEDALO ZA STAMPU
    Svako polje za unos ima uz sebe obican tekst ("ogledalo").
-   Na ekranu se vidi polje, na papiru ogledalo — jer <input>
+   Na ekranu se vidi polje, na papiru ogledalo - jer <input>
    ne prelama tekst, a <textarea> ima visinu racunatu na sirini
    ekrana, pa bi na uzem papiru duzi tekst bio odsecen.
    ============================================================ */
@@ -702,7 +702,7 @@ table.t.vol td:first-child { font-weight: 600; }
 
 /* ============================================================
    POLJA KOJA SE POPUNJAVAJU (KG, Odradjeno)
-   Prava polja za unos — mogu da se otkucaju u dizajneru.
+   Prava polja za unos - mogu da se otkucaju u dizajneru.
    Ako ostanu prazna, u PDF-u izlaze kao linija za pisanje rukom.
    ============================================================ */
 

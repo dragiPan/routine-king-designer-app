@@ -1,9 +1,9 @@
 /* ============================================================
-   DPX — pravljenje klijentske tabele u Google Sheets
+   DPX - pravljenje klijentske tabele u Google Sheets
 
    Ovaj kod ide u TVOJ Google nalog (dpxfitnes@gmail.com).
    Radi pod tvojim imenom, pa tabela nastaje u tvom Drive-u i ti je
-   vlasnik. Dizajner ga samo pozove — nikakvi kljucevi se nigde ne
+   vlasnik. Dizajner ga samo pozove - nikakvi kljucevi se nigde ne
    prosledjuju.
 
    Postavljanje: vidi UPUTSTVO.md u istom folderu.
@@ -34,7 +34,7 @@ function doPost(e) {
   }
 }
 
-/* Otvaranje adrese u pregledacu (bez podataka) — provera da radi */
+/* Otvaranje adrese u pregledacu (bez podataka) - provera da radi */
 function doGet(e) {
   if (e && e.parameter && e.parameter.data) return doPost(e);
   return HtmlService.createHtmlOutput(
@@ -51,8 +51,8 @@ function doGet(e) {
 
 function napraviTabelu(plan) {
   var ime = (plan.klijent && plan.klijent.ime ? plan.klijent.ime : 'Bez imena').trim();
-  var oznaka = plan.oznakaBloka || mesecOznaka(plan.klijent && plan.klijent.datum);
-  var naziv = 'DPX — ' + ime + ' — Trening — ' + oznaka;
+  var oznaka = plan.oznakaBloka || mesecOznaka(plan);
+  var naziv = 'DPX - ' + ime + ' - Trening - ' + oznaka;
 
   /* DPX Klijenti / <Ime klijenta> / */
   var koren = folderPoImenu(DriveApp.getRootFolder(), KORENI_FOLDER);
@@ -81,7 +81,8 @@ function napraviTabelu(plan) {
     }
   }
 
-  if (!ss.getSheetByName('Merenja')) napraviMerenja(ss);
+  if (!ss.getSheetByName('Merenja')) napraviMerenja(ss, plan);
+  if (!ss.getSheetByName('Grafikoni')) napraviGrafikone(ss);
   if (!ss.getSheetByName('Uputstvo')) napraviUputstvo(ss, plan);
 
   /* skloni podrazumevani prazan list */
@@ -104,7 +105,7 @@ function napraviTabelu(plan) {
 function napraviNedelju(ss, plan, naslov) {
   var sh = ss.insertSheet(naslov);
   var redovi = [];
-  var grupe = [];     // {prvi, zadnji, maxPon} po vezbi — za formulu statusa
+  var grupe = [];     // {prvi, zadnji, maxPon} po vezbi - za formulu statusa
 
   redovi.push(['Trening', 'Vežba', 'Serija', 'Cilj ponavljanja', 'Cilj RPE',
                'KG', 'Odrađeno', 'RPE', 'Napomena', 'Status']);
@@ -133,12 +134,14 @@ function napraviNedelju(ss, plan, naslov) {
 
   sh.getRange(1, 1, redovi.length, 10).setValues(redovi);
 
-  /* formula statusa — samo na prvom redu svake vezbe */
+  /* Status se racuna SAMO iz prve serije svake vezbe (dogovor
+     16.08.2026) - ne iz najslabije ili poslednje. Prva serija je
+     po metodologiji ionako ta koja pokazuje da li je kilaza dobra. */
   grupe.forEach(function (g) {
-    var f = '=IF(COUNT(G' + g.prvi + ':G' + g.zadnji + ')=0,"",' +
-            'IF(MAX(H' + g.prvi + ':H' + g.zadnji + ')>8,"Ponovi istu kilažu",' +
-            'IF(MIN(G' + g.prvi + ':G' + g.zadnji + ')>=' + g.maxPon + ',"Diži kilažu ▲",' +
-            '"Cilj "&(MIN(G' + g.prvi + ':G' + g.zadnji + ')+1)&" ponavljanja")))';
+    var f = '=IF(G' + g.prvi + '="","",' +
+            'IF(H' + g.prvi + '>8,"Ponovi istu kilažu",' +
+            'IF(G' + g.prvi + '>=' + g.maxPon + ',"Diži kilažu",' +
+            '"Cilj "&(G' + g.prvi + '+1)&" ponavljanja")))';
     sh.getRange(g.prvi, 10).setFormula(f);
   });
 
@@ -164,7 +167,7 @@ function stilizujNedelju(sh, brRedova, grupe) {
   sh.setFrozenRows(1);
   sh.setFrozenColumns(3);
 
-  /* kolone koje klijentkinja popunjava — blago obojene */
+  /* kolone koje klijentkinja popunjava - blago obojene */
   sh.getRange(2, PRVA_UPIS, Math.max(1, brRedova - 1), ZADNJA_UPIS - PRVA_UPIS + 1)
     .setBackground(BOJA_SOFT)
     .setBorder(true, true, true, true, true, true, BOJA_LINE,
@@ -216,7 +219,7 @@ function stilizujNedelju(sh, brRedova, grupe) {
 
   /* upozorenje ako dira zadate kolone (ne blokira, samo pita) */
   try {
-    var z = sh.protect().setDescription('Zadati plan — ne menjati');
+    var z = sh.protect().setDescription('Zadati plan - ne menjati');
     z.setUnprotectedRanges([
       sh.getRange(2, PRVA_UPIS, Math.max(1, brRedova - 1), ZADNJA_UPIS - PRVA_UPIS + 1)
     ]);
@@ -225,69 +228,245 @@ function stilizujNedelju(sh, brRedova, grupe) {
 }
 
 /* ============================================================
-   MERENJA
+   MERENJA - svakodnevna tezina, ostalo po zelji
    ============================================================ */
 
-function napraviMerenja(ss) {
+function napraviMerenja(ss, plan) {
   var sh = ss.insertSheet('Merenja');
+  var brDana = (plan.nedelja ? Number(plan.nedelja) : 8) * 7;
+  if (!(brDana > 0) || brDana > 200) brDana = 56;
+
+  var pocetak = datumPocetka(plan);
   var redovi = [['Datum', 'Težina (kg)', 'Struk (cm)', 'Kukovi (cm)',
-                 'Prosečni koraci', 'San (h)', 'Napomena']];
-  for (var i = 0; i < 20; i++) redovi.push(['', '', '', '', '', '', '']);
+                 'Koraci', 'San (h)', 'Napomena']];
+
+  for (var i = 0; i < brDana; i++) {
+    var d = new Date(pocetak);
+    d.setDate(d.getDate() + i);
+    redovi.push([d, '', '', '', '', '', '']);
+  }
 
   sh.getRange(1, 1, redovi.length, 7).setValues(redovi);
   sh.getRange(1, 1, 1, 7).setBackground(BOJA).setFontColor('#FFFFFF')
     .setFontWeight('bold').setVerticalAlignment('middle');
   sh.setRowHeight(1, 30);
   sh.setFrozenRows(1);
-  sh.getRange(2, 1, 20, 7).setBackground(BOJA_SOFT)
+  sh.getRange(2, 1, brDana, 7).setBackground(BOJA_SOFT)
     .setBorder(true, true, true, true, true, true, BOJA_LINE,
                SpreadsheetApp.BorderStyle.SOLID);
-  sh.getRange(2, 1, 20, 1).setNumberFormat('dd.mm.yyyy.');
-  [110, 110, 100, 110, 130, 90, 260].forEach(function (w, i) {
+  sh.getRange(2, 1, brDana, 1).setNumberFormat('dd.MM.yyyy.')
+    .setBackground('#FFFFFF').setFontColor('#3D434D');
+  [110, 110, 100, 110, 90, 90, 260].forEach(function (w, i) {
     sh.setColumnWidth(i + 1, w);
   });
   return sh;
 }
 
 /* ============================================================
+   GRAFIKONI - kretanje merenja kroz vreme
+   Referenca je na cele kolone Merenja, pa se sama siri kako se
+   dodaju novi dani. "Podesivo" - trener moze klikom na grafikon
+   u samom Sheets-u da promeni tip, boju ili opseg kad god hoce.
+   ============================================================ */
+
+function napraviGrafikone(ss) {
+  var merenja = ss.getSheetByName('Merenja');
+  if (!merenja) return null;
+
+  var sh = ss.insertSheet('Grafikoni');
+  sh.setHiddenGridlines(true);
+  sh.setColumnWidth(1, 800);
+
+  sh.getRange(1, 1).setValue('Napredak kroz vreme')
+    .setFontSize(15).setFontWeight('bold').setFontColor(BOJA);
+  sh.setRowHeight(1, 30);
+
+  var brRedova = merenja.getMaxRows();
+
+  function grafikon(naslovGrafa, kolona, gornjiRed) {
+    var b = sh.newChart()
+      .asLineChart()
+      .addRange(merenja.getRange(1, 1, brRedova, 1))          // Datum
+      .addRange(merenja.getRange(1, kolona, brRedova, 1))      // vrednost
+      .setNumHeaders(1)
+      .setOption('title', naslovGrafa)
+      .setOption('legend', { position: 'none' })
+      .setOption('colors', [BOJA])
+      .setOption('curveType', 'function')
+      .setOption('pointSize', 3)
+      .setOption('hAxis', { format: 'dd.MM', slantedText: true })
+      .setOption('width', 780)
+      .setOption('height', 300)
+      .setPosition(gornjiRed, 1, 0, 0);
+    sh.insertChart(b.build());
+  }
+
+  grafikon('Težina (kg)', 2, 3);
+  grafikon('Struk (cm)', 3, 19);
+  grafikon('Kukovi (cm)', 4, 35);
+
+  return sh;
+}
+
+/* ============================================================
    UPUTSTVO ZA KLIJENTA
+
+   Sadrzaj je odvojen od izgleda: sadrzajUputstva() vraca spisak
+   "blokova" (obican podatak, lako se menja), a iscrtajBlok() zna
+   kako svaki tip bloka da nacrta. Za izmenu teksta menja se SAMO
+   sadrzajUputstva - ne treba dirati stilizovanje.
    ============================================================ */
 
 function napraviUputstvo(ss, plan) {
   var sh = ss.insertSheet('Uputstvo', 0);
   var ime = (plan.klijent && plan.klijent.ime) ? plan.klijent.ime : '';
 
-  var redovi = [
-    ['DPXFITNES — kako se popunjava ova tabela'],
-    [''],
-    [ime ? ('Plan za: ' + ime) : ''],
-    [''],
-    ['1.  Otvori karticu za nedelju u kojoj si (dole levo: Nedelja 1, Nedelja 2…).'],
-    ['2.  Popunjavaš samo obojene kolone: KG, Odrađeno, RPE i Napomena.'],
-    ['3.  KG je kilaža koju si stvarno koristila u toj seriji.'],
-    ['4.  Odrađeno je koliko si ponavljanja stvarno uradila u toj seriji.'],
-    ['5.  RPE je koliko ti je serija bila teška: 7 znači da si mogla još 3,'],
-    ['     8 znači da si mogla još 2. U ovom bloku nikad ne idemo preko 8.'],
-    [''],
-    ['Kolona Status se popunjava sama, čim upišeš sve serije jedne vežbe:'],
-    ['     „Diži kilažu ▲"        sve serije su na vrhu raspona, sledeći put teže'],
-    ['     „Cilj X ponavljanja"   ista kilaža, ciljaj jedno ponavljanje više'],
-    ['     „Ponovi istu kilažu"   bilo je preteško, ostajemo isto još jedan trening'],
-    [''],
-    ['Kartica Merenja je za težinu i obime, jednom nedeljno, ujutru na prazan stomak.'],
-    [''],
-    ['Ne moraš ništa da čuvaš — tabela se sama snima i ja odmah vidim izmene.'],
-    ['Ako nešto ne razumeš ili te nešto boli, piši mi odmah, ne čekaj kraj nedelje.']
-  ];
-
-  sh.getRange(1, 1, redovi.length, 1).setValues(redovi);
-  sh.getRange(1, 1).setFontSize(15).setFontWeight('bold').setFontColor(BOJA);
-  sh.getRange(3, 1).setFontWeight('bold');
-  sh.getRange(12, 1).setFontWeight('bold');
-  sh.setColumnWidth(1, 720);
-  sh.getRange(1, 1, redovi.length, 1).setVerticalAlignment('middle');
+  sh.setColumnWidth(1, 10);
+  sh.setColumnWidth(2, 150);
+  sh.setColumnWidth(3, 560);
   sh.setHiddenGridlines(true);
+
+  var r = 1;
+  sadrzajUputstva(ime).forEach(function (blok) {
+    r = iscrtajBlok(sh, r, blok);
+  });
+
   return sh;
+}
+
+function sadrzajUputstva(ime) {
+  var blokovi = [
+    { tip: 'naslov', tekst: 'DPXFITNESS', pod: 'Kako se popunjava ova tabela' }
+  ];
+  if (ime) blokovi.push({ tip: 'ime', tekst: 'Plan za: ' + ime });
+  blokovi.push({ tip: 'razmak' });
+
+  blokovi.push({ tip: 'odeljak', tekst: 'Šta upisuješ' });
+  blokovi.push({ tip: 'tekst', tekst:
+    'Otvori karticu za nedelju u kojoj si - dole na traci kartica: Nedelja 1, Nedelja 2...' });
+  blokovi.push({ tip: 'tekst', tekst:
+    'Popunjavaš samo obojene kolone: KG, Odrađeno, RPE i Napomena.' });
+  blokovi.push({ tip: 'tekst', tekst: 'KG - kilaža koju si stvarno koristila u toj seriji.' });
+  blokovi.push({ tip: 'tekst', tekst:
+    'Odrađeno - koliko si ponavljanja stvarno uradila u toj seriji.' });
+  blokovi.push({ tip: 'razmak' });
+
+  blokovi.push({ tip: 'odeljak', tekst: 'Šta znači RPE' });
+  blokovi.push({ tip: 'tekst', tekst:
+    'RPE govori koliko ti je serija bila teška - koliko ponavljanja si još mogla ' +
+    'da uradiš posle poslednjeg koje si stvarno odradila.' });
+  blokovi.push({
+    tip: 'tabela',
+    naslov: ['RPE', 'Šta znači'],
+    redovi: [
+      ['10', 'Do otkaza. Nijedno ponavljanje više.'],
+      ['9',  'Mogla si tačno još 1 ponavljanje.'],
+      ['8',  'Mogla si još 2 ponavljanja.'],
+      ['7',  'Mogla si još 3 ponavljanja.'],
+      ['6',  'Lagano. Mogla si još 4 ili više.']
+    ]
+  });
+  blokovi.push({ tip: 'razmak' });
+
+  blokovi.push({ tip: 'odeljak', tekst: 'Kolona Status' });
+  blokovi.push({ tip: 'tekst', tekst: 'Popunjava se sama, čim upišeš prvu seriju vežbe:' });
+  blokovi.push({ tip: 'status', bg: '#E8F5EE', boja: '#1A7F4B', tekst: 'Diži kilažu',
+    opis: 'prva serija je na vrhu raspona - sledeći put ide teža kilaža' });
+  blokovi.push({ tip: 'status', bg: BOJA_SOFT, boja: BOJA, tekst: 'Cilj X ponavljanja',
+    opis: 'ista kilaža, cilj je jedno ponavljanje više' });
+  blokovi.push({ tip: 'status', bg: '#FFF4E6', boja: '#B25000', tekst: 'Ponovi istu kilažu',
+    opis: 'bilo je preteško, ostajemo isto još jedan trening' });
+  blokovi.push({ tip: 'razmak' });
+
+  blokovi.push({ tip: 'odeljak', tekst: 'Merenja' });
+  blokovi.push({ tip: 'tekst', tekst:
+    'Težina se meri SVAKI DAN, ujutru, na prazan stomak, pre doručka.' });
+  blokovi.push({ tip: 'tekst', tekst:
+    'Struk, kukovi, koraci i san popunjavaš kad stigneš - nisu obavezni svaki dan.' });
+  blokovi.push({ tip: 'tekst', tekst:
+    'Kartica Grafikoni prikazuje kretanje kroz vreme i ažurira se sama.' });
+  blokovi.push({ tip: 'razmak' });
+
+  blokovi.push({ tip: 'tekst', bold: true, tekst:
+    'Ne moraš ništa da čuvaš - tabela se sama snima i odmah vidim izmene.' });
+  blokovi.push({ tip: 'tekst', bold: true, tekst:
+    'Ako nešto ne razumeš ili te nešto boli, piši mi odmah, ne čekaj kraj nedelje.' });
+
+  return blokovi;
+}
+
+/* Nacrta jedan blok pocevsi od reda r, vrati sledeci slobodan red. */
+function iscrtajBlok(sh, r, b) {
+  var SIRINA = 3;   // ukupno kolona A:C
+
+  if (b.tip === 'naslov') {
+    sh.getRange(r, 1, 1, SIRINA).merge()
+      .setBackground(BOJA).setFontColor('#FFFFFF').setFontWeight('bold')
+      .setFontSize(17).setVerticalAlignment('middle');
+    sh.getRange(r, 1).setValue(b.tekst);
+    sh.setRowHeight(r, 40);
+    r++;
+    sh.getRange(r, 1, 1, SIRINA).merge()
+      .setBackground(BOJA).setFontColor(BOJA_LINE).setFontStyle('italic')
+      .setFontSize(11).setVerticalAlignment('middle');
+    sh.getRange(r, 1).setValue(b.pod || '');
+    sh.setRowHeight(r, 26);
+    return r + 2;   // +1 red + razmak posle banera
+  }
+
+  if (b.tip === 'ime') {
+    sh.getRange(r, 1, 1, SIRINA).merge().setFontWeight('bold').setFontSize(12);
+    sh.getRange(r, 1).setValue(b.tekst);
+    return r + 1;
+  }
+
+  if (b.tip === 'odeljak') {
+    sh.getRange(r, 1).setBackground(BOJA);
+    sh.getRange(r, 2, 1, SIRINA - 1).merge()
+      .setFontWeight('bold').setFontColor(BOJA).setFontSize(12.5);
+    sh.getRange(r, 2).setValue(b.tekst);
+    sh.setRowHeight(r, 24);
+    return r + 1;
+  }
+
+  if (b.tip === 'tekst') {
+    sh.getRange(r, 2, 1, SIRINA - 1).merge()
+      .setWrap(true).setFontWeight(b.bold ? 'bold' : 'normal');
+    sh.getRange(r, 2).setValue(b.tekst);
+    return r + 1;
+  }
+
+  if (b.tip === 'tabela') {
+    sh.getRange(r, 2).setBackground(BOJA).setFontColor('#FFFFFF').setFontWeight('bold')
+      .setValue(b.naslov[0]);
+    sh.getRange(r, 3).setBackground(BOJA).setFontColor('#FFFFFF').setFontWeight('bold')
+      .setValue(b.naslov[1]);
+    sh.setRowHeight(r, 24);
+    r++;
+    b.redovi.forEach(function (red, i) {
+      sh.getRange(r, 2).setValue(red[0]).setFontWeight('bold').setHorizontalAlignment('center');
+      sh.getRange(r, 3).setValue(red[1]).setWrap(true);
+      sh.getRange(r, 2, 1, 2)
+        .setBackground(i % 2 === 0 ? '#FFFFFF' : '#F7F8FA')
+        .setBorder(null, null, true, null, null, null, '#E3E6EA', SpreadsheetApp.BorderStyle.SOLID);
+      r++;
+    });
+    return r;
+  }
+
+  if (b.tip === 'status') {
+    sh.getRange(r, 2).setValue(b.tekst)
+      .setBackground(b.bg).setFontColor(b.boja).setFontWeight('bold')
+      .setHorizontalAlignment('center')
+      .setBorder(true, true, true, true, null, null, b.boja, SpreadsheetApp.BorderStyle.SOLID);
+    sh.getRange(r, 3).setValue(b.opis).setWrap(true).setVerticalAlignment('middle');
+    sh.setRowHeight(r, 26);
+    return r + 1;
+  }
+
+  /* razmak */
+  sh.setRowHeight(r, 10);
+  return r + 1;
 }
 
 /* ============================================================
@@ -299,12 +478,22 @@ function folderPoImenu(roditelj, ime) {
   return it.hasNext() ? it.next() : roditelj.createFolder(ime);
 }
 
-function mesecOznaka(datum) {
+/* Datum plana ("15.08.2026") -> Date, ili danas ako fali/ne parsira se. */
+function parseDatum(datumStr) {
   var d = new Date();
-  if (datum) {
-    var m = String(datum).match(/(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})/);
+  if (datumStr) {
+    var m = String(datumStr).match(/(\d{1,2})[.\/-](\d{1,2})[.\/-](\d{4})/);
     if (m) d = new Date(Number(m[3]), Number(m[2]) - 1, Number(m[1]));
   }
+  return d;
+}
+
+function datumPocetka(plan) {
+  return parseDatum(plan.klijent && plan.klijent.datum);
+}
+
+function mesecOznaka(plan) {
+  var d = parseDatum(plan.klijent && plan.klijent.datum);
   var mm = String(d.getMonth() + 1);
   if (mm.length < 2) mm = '0' + mm;
   return d.getFullYear() + '-' + mm;
@@ -345,7 +534,7 @@ function stranica(ime, url, folderUrl, greska) {
   return HtmlService.createHtmlOutput(omot(
     '<h1>Tabela je napravljena</h1>' +
     '<p class="p"><b>' + ime + '</b></p>' +
-    '<p class="p">Pošalji klijentkinji ovaj link — može da upisuje odmah, ' +
+    '<p class="p">Pošalji klijentkinji ovaj link - može da upisuje odmah, ' +
     'bez naloga i bez prijave:</p>' +
     '<a class="link" href="' + url + '">' + url + '</a>' +
     '<a class="b" href="' + url + '" target="_blank">Otvori tabelu</a>' +

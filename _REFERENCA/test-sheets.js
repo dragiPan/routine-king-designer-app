@@ -81,7 +81,7 @@ const posS = p.treninzi.reduce((a, x) => a + x.vezbe.reduce((b, v) => b + v.seri
 const izvS = plan.treninzi.reduce((a, x) => a + x.vezbe.reduce((b, v) => b + v.serije.length, 0), 0);
 t('sve serije su poslate (' + izvS + ')', posS === izvS, posS);
 
-/* ono sto NE treba da ide — to je u PDF-u, ne u tabeli */
+/* ono sto NE treba da ide - to je u PDF-u, ne u tabeli */
 const sirovo = poslato;
 t('ne šalje se opis izvedbe', !/Stopala u sredini/.test(sirovo));
 t('ne šalje se legenda', !/RPE = /.test(sirovo));
@@ -95,33 +95,35 @@ t('ne šalje se prazan KG', v0.serije[0].kg === undefined, JSON.stringify(v0.ser
 t('poruka nije prevelika za jedan zahtev', sirovo.length < 60000, sirovo.length + ' znakova');
 
 /* ============================================================ */
-console.log('\n3 · Status u tabeli se slaže sa kalkulatorom u dizajneru');
+console.log('\n3 · Status u tabeli gleda SAMO prvu seriju (dogovor 16.08.2026)');
 
-/* Ista pravila, dve implementacije: Kod.gs racuna formulom u
-   tabeli, WS.sledeciKorak racuna u dizajneru. Moraju isto. */
-function statusIzTabele(maxPon, odradjeno, rpe) {
-  if (!odradjeno.length) return '';
-  if (Math.max.apply(null, rpe) > 8) return 'Ponovi istu kilažu';
-  if (Math.min.apply(null, odradjeno) >= maxPon) return 'Diži kilažu';
-  return 'Cilj ' + (Math.min.apply(null, odradjeno) + 1) + ' ponavljanja';
+/* Kod.gs formula od 16.08.2026. referencira samo prvi red svake
+   vežbe (prvu seriju) - ostale serije se namerno ne broje, čak i
+   ako su lošije. To se ovde ogleda tako što se i WS.sledeciKorak
+   poziva samo sa prvom serijom, pa oba moraju da se slože. Stvarno
+   izvršavanje Kod.gs formule je pokriveno u test-kod-gs.js. */
+function statusIzTabele(maxPon, prvoPon, prviRpe) {
+  if (prvoPon == null || prvoPon === '') return '';
+  if (prviRpe > 8) return 'Ponovi istu kilažu';
+  if (prvoPon >= maxPon) return 'Diži kilažu';
+  return 'Cilj ' + (prvoPon + 1) + ' ponavljanja';
 }
 
 const vezba = { serije: [{ ponavljanja: '8-12' }, { ponavljanja: '8-12' }], skok: 2.5, slozena: true };
 
 const slucajevi = [
-  { opis: 'sve na 12, RPE 8',        pon: [12, 12], rpe: [7, 8],  ocek: 'dizi' },
-  { opis: 'sve na 12, RPE 9',        pon: [12, 12], rpe: [8, 9],  ocek: 'ponovi' },
-  { opis: '8 i 8, RPE 8',            pon: [8, 8],   rpe: [7, 8],  ocek: 'dodaj' },
-  { opis: '12 i 10, RPE 8',          pon: [12, 10], rpe: [7, 8],  ocek: 'dodaj' },
-  { opis: '11 i 12, RPE 7',          pon: [11, 12], rpe: [7, 7],  ocek: 'dodaj' },
-  { opis: '12 i 12, RPE 8.5',        pon: [12, 12], rpe: [8, 8.5], ocek: 'ponovi' }
+  { opis: 'prva serija 12, RPE 8',  prviPon: 12, prviRpe: 7, ocek: 'dizi' },
+  { opis: 'prva serija 12, RPE 9',  prviPon: 12, prviRpe: 9, ocek: 'ponovi' },
+  { opis: 'prva serija 8, RPE 7',   prviPon: 8,  prviRpe: 7, ocek: 'dodaj' },
+  { opis: 'prva serija 11, RPE 7',  prviPon: 11, prviRpe: 7, ocek: 'dodaj' },
+  { opis: 'prva serija 12, RPE 8.5', prviPon: 12, prviRpe: 8.5, ocek: 'ponovi' }
 ];
 
 slucajevi.forEach(s => {
-  const korak = WS.sledeciKorak(vezba, { kg: 40, ponavljanja: s.pon, rpe: Math.max.apply(null, s.rpe) });
-  const izTabele = statusIzTabele(12, s.pon, s.rpe);
+  const korak = WS.sledeciKorak(vezba, { kg: 40, ponavljanja: [s.prviPon], rpe: s.prviRpe });
+  const izTabele = statusIzTabele(12, s.prviPon, s.prviRpe);
 
-  t('dizajner: ' + s.opis + ' -> ' + s.ocek, korak.akcija === s.ocek, korak.akcija);
+  t('dizajner (prva serija): ' + s.opis + ' -> ' + s.ocek, korak.akcija === s.ocek, korak.akcija);
 
   const slaze =
     (korak.akcija === 'dizi'   && izTabele === 'Diži kilažu') ||
@@ -129,6 +131,11 @@ slucajevi.forEach(s => {
     (korak.akcija === 'dodaj'  && izTabele === 'Cilj ' + korak.ciljPonavljanja + ' ponavljanja');
   t('tabela se slaže: ' + s.opis, slaze, izTabele + '  vs  ' + korak.akcija + '/' + korak.ciljPonavljanja);
 });
+
+/* druga (loša) serija ne sme da promeni status - to je poenta izmene */
+const losaDruga = statusIzTabele(12, 12, 7);   // prva serija odlicna
+t('loša druga serija se ignoriše (proverava je stvarna formula u test-kod-gs.js)',
+  losaDruga === 'Diži kilažu', losaDruga);
 
 /* ============================================================ */
 console.log('\n4 · Apps Script kod je na mestu i celovit');
@@ -139,12 +146,16 @@ t('ima doPost (prima plan)', /function doPost/.test(gs));
 t('ima doGet (provera veze)', /function doGet/.test(gs));
 t('koristi brend boju #E11D48', /#E11D48/.test(gs));
 t('pravi folder DPX Klijenti', /DPX Klijenti/.test(gs));
-t('imenuje po konvenciji', /'DPX — ' \+ ime \+ ' — Trening — '/.test(gs));
+t('imenuje po konvenciji', /'DPX - ' \+ ime \+ ' - Trening - '/.test(gs));
 t('pravi karticu Merenja', /napraviMerenja/.test(gs));
 t('pravi Uputstvo za klijenta', /napraviUputstvo/.test(gs));
 t('deli link svima sa linkom', /ANYONE_WITH_LINK/.test(gs));
 t('zaključava zadate kolone', /setUnprotectedRanges/.test(gs));
 t('status formula koristi RPE 8 kao granicu', /">8,"/.test(gs.replace(/\s/g, '')) || />8/.test(gs));
+t('pravi karticu Grafikoni', /napraviGrafikone/.test(gs));
+t('Merenja su svakodnevna (broj dana = nedelja × 7)',
+  /brDana = \(plan\.nedelja/.test(gs) && gs.includes('* 7'));
+t('nema em dash u Kod.gs', !gs.includes(String.fromCharCode(0x2014)));
 
 const up = fs.readFileSync(path.join(KOREN, '_REFERENCA', 'google', 'UPUTSTVO.md'), 'utf8');
 t('UPUTSTVO.md postoji', up.length > 1500, up.length);

@@ -8,11 +8,11 @@ odjednom, bez ručnog prekucavanja.
 
 Dva su ulaza, oba rade:
 
-1. **JSON** — precizniji, preporučeno kad bot ume da ga proizvede
-2. **Običan tekst** — kad je lakše diktirati ili kopirati iz poruke
+1. **JSON** - precizniji, preporučeno kad bot ume da ga proizvede
+2. **Običan tekst** - kad je lakše diktirati ili kopirati iz poruke
 
 Oba se lepe u dizajneru preko dugmeta **Uvoz**. Posle uvoza **sve može ručno
-da se menja** u dokumentu — uvoz je polazna tačka, nije konačna reč.
+da se menja** u dokumentu - uvoz je polazna tačka, nije konačna reč.
 
 ---
 
@@ -113,26 +113,26 @@ da se menja** u dokumentu — uvoz je polazna tačka, nije konačna reč.
 | `vezbe[].zamena` | preporučeno | dizajner te upozori ako fali |
 | `serije[].kg` | **ne šalji** | vidi dole |
 
-### `grupe` i `udeo` — zašto postoji
+### `grupe` i `udeo` - zašto postoji
 
 `udeo` određuje koliko se ta vežba broji u tabeli nedeljnog volumena:
 
-- `udeo: 1` — sve serije te vežbe se broje toj grupi
-- `udeo: 0.5` — broji se pola serija
+- `udeo: 1` - sve serije te vežbe se broje toj grupi
+- `udeo: 0.5` - broji se pola serija
 
 Primer: rumunsko mrtvo dizanje ide `gluteus 1`, `zadnja loža 0.5`. Ukupan broj
-radnih serija se pri tome **ne duplira** — vežba i dalje ima onoliko serija
+radnih serija se pri tome **ne duplira** - vežba i dalje ima onoliko serija
 koliko ima.
 
 Tabela volumena se **računa sama** iz vežbi i serija. Ne šalje se u JSON-u i ne
-može ručno da se pregazi — upravo zato ne može da se raziđe sa stvarnim planom.
+može ručno da se pregazi - upravo zato ne može da se raziđe sa stvarnim planom.
 
-### `kg` i `odrađeno` — namerno ostaju prazni
+### `kg` i `odrađeno` - namerno ostaju prazni
 
 **Ne popunjavaj `serije[].kg` ni `serije[].odradjeno`.**
 
 Te dve kolone u gotovom PDF-u ostaju kao prazne linije sa oznakom
-*(upisuješ ti)* — klijentkinja ih popunjava rukom u teretani. To je deo
+*(upisuješ ti)* - klijentkinja ih popunjava rukom u teretani. To je deo
 metodologije, nije propust.
 
 Kilaža za sledeći trening se računa u samom dizajneru, dugmetom **progresija**
@@ -213,12 +213,12 @@ Sekcije se pišu velikim slovima na svom redu: `RASPORED:`, `ZAGREVANJE:`,
    tolerantno na padeže i velika slova).
 2. Ako se nađe, dopunjavaju se polja koja nisi poslao: `grupe`, `slozena`,
    `skok`, `pauza`, `tempo`, `zamena`, `izvedba`.
-3. Ako se ne nađe, vežba i dalje ulazi u plan — samo sa grupom `Ostalo`.
+3. Ako se ne nađe, vežba i dalje ulazi u plan - samo sa grupom `Ostalo`.
    Postaviš joj grupe ručno, dugmetom **grupe**.
 4. Tabela nedeljnog volumena se izračuna.
 5. Otvori se **Provera** sa spiskom onoga što fali (vežba bez izvedbe, vežba
    bez zamene, raspored koji pominje nepostojeći trening…). Ništa nije
-   blokirano — to je podsetnik, ne greška.
+   blokirano - to je podsetnik, ne greška.
 
 ---
 

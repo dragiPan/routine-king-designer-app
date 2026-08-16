@@ -20,12 +20,12 @@ const KOREN = path.join(__dirname, '..');
 const POSLOVI = [
   {
     folder: 'WORKOUTS',
-    sablon: 'Full Body 3x nedeljno — polazni',
+    sablon: 'Full Body 3x nedeljno - polazni',
     opis: 'Tvoj postojeći plan iz Excel-a, kao polazna tačka za novog klijenta.'
   },
   {
     folder: 'DIETS',
-    sablon: '4 obroka, 5 varijanti — polazni',
+    sablon: '4 obroka, 5 varijanti - polazni',
     opis: 'Tvoj postojeći plan ishrane iz Excel-a, kao polazna tačka.'
   }
 ];
@@ -51,7 +51,7 @@ for (const p of POSLOVI) {
     '   ne kreces od praznog papira.\n' +
     '\n' +
     '   Seje se SAMO jednom. Ako obrises sablon, nece se vratiti.\n' +
-    '   Fajl pravi _REFERENCA/napravi-seed.js — ne diraj ga rucno,\n' +
+    '   Fajl pravi _REFERENCA/napravi-seed.js - ne diraj ga rucno,\n' +
     '   nego promeni primer-plan.json pa pokreni skriptu ponovo.\n' +
     '   ============================================================ */\n\n' +
     'window.SEED = {\n' +
@@ -68,7 +68,7 @@ for (const p of POSLOVI) {
   const put = path.join(KOREN, p.folder, 'js', 'seed.js');
   fs.writeFileSync(put, telo, 'utf8');
   console.log('  ok   ' + p.folder + '/js/seed.js  (' +
-              Math.round(telo.length / 1024) + ' KB)  — šablon: ' + p.sablon);
+              Math.round(telo.length / 1024) + ' KB)  - šablon: ' + p.sablon);
 }
 
 console.log('\nGotovo. Ne zaboravi <script src="js/seed.js"> u index.html.');

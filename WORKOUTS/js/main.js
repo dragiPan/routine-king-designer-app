@@ -355,7 +355,7 @@
   }
 
   function otvoriUpozorenja(poruke) {
-    var h = '<p class="hint">Plan je uvezen. Ovo fali ili ne štima — možeš da dopuniš ' +
+    var h = '<p class="hint">Plan je uvezen. Ovo fali ili ne štima - možeš da dopuniš ' +
             'direktno u dokumentu, ništa nije blokirano.</p><ul class="bul">';
     poruke.forEach(function (x) { h += '<li>' + UI.esc(x) + '</li>'; });
     h += '</ul>';
@@ -458,7 +458,7 @@
     h += '<label class="check"><input type="checkbox" id="gSlozena"' +
          (v.slozena ? ' checked' : '') + '> Složena (višezglobna) vežba</label>';
 
-    modal('Mišićne grupe — ' + v.naziv, h,
+    modal('Mišićne grupe - ' + v.naziv, h,
       '<button class="btn" data-close>Otkaži</button>' +
       '<button class="btn primary" data-snimi-grupe="' + i + '.' + j + '">Sačuvaj</button>');
   }
@@ -472,7 +472,7 @@
     var brS = plan.treninzi.reduce(function (a, t) { return a + WS.serijaUTreningu(t); }, 0);
 
     var h = '<p class="hint">Pravi Google tabelu u <b>tvom</b> Drive-u koju ' +
-      'klijentkinja popunjava sa telefona — bez naloga i bez prijave. ' +
+      'klijentkinja popunjava sa telefona - bez naloga i bez prijave. ' +
       'Ti vidiš svaku izmenu čim je upiše.</p>';
 
     if (!ime) {
@@ -481,7 +481,7 @@
         'u dokumentu.</div>';
     } else {
       h += '<div class="note"><span class="lbl">Napraviće se</span>' +
-        '<b>DPX — ' + UI.esc(ime) + ' — Trening — ' + oznakaBloka() + '</b><br>' +
+        '<b>DPX - ' + UI.esc(ime) + ' - Trening - ' + oznakaBloka() + '</b><br>' +
         plan.treninzi.length + ' treninga &nbsp;·&nbsp; ' + brV + ' vežbi &nbsp;·&nbsp; ' +
         brS + ' serija &nbsp;·&nbsp; ' + (plan.nedelja || 8) + ' nedelja<br>' +
         '<span class="fine">Ide u: Moj disk / DPX Klijenti / ' + UI.esc(ime) + ' /</span>' +
@@ -533,7 +533,7 @@
     var ist = IO.istorija(plan.klijent.ime, v.naziv);
     zadnjiKorak = null;
 
-    var h = '<p class="hint">Ovo je <b>tvoj</b> alat — ne ide u PDF. ' +
+    var h = '<p class="hint">Ovo je <b>tvoj</b> alat - ne ide u PDF. ' +
       'Upiši šta je klijentkinja stvarno odradila prošli trening, ' +
       'pa ti alat kaže šta je sledeći cilj po pravilima duple progresije.</p>';
 
@@ -562,7 +562,7 @@
     h += '<div id="pRez" style="margin-top:16px"></div>';
 
     if (ist.length) {
-      h += '<h4 style="margin:20px 0 6px;font-size:13px">Istorija (' + UI.esc(plan.klijent.ime || '—') + ')</h4>';
+      h += '<h4 style="margin:20px 0 6px;font-size:13px">Istorija (' + UI.esc(plan.klijent.ime || 'bez imena') + ')</h4>';
       h += '<table class="t"><thead><tr><th>Datum</th><th>Kilaža</th>' +
            '<th>Odrađeno</th><th>RPE</th></tr></thead><tbody>';
       ist.forEach(function (x) {
@@ -573,7 +573,7 @@
       h += '</tbody></table>';
     }
 
-    modal('Progresija — ' + v.naziv, h,
+    modal('Progresija - ' + v.naziv, h,
       '<button class="btn" data-close>Zatvori</button>' +
       '<button class="btn" data-izracunaj="' + i + '.' + j + '">Izračunaj</button>' +
       '<button class="btn primary" data-primeni-korak="' + i + '.' + j + '">Izračunaj i upiši u plan</button>');
@@ -614,7 +614,7 @@
     var t = plan.treninzi[i];
     var ser = WS.serijaUTreningu(t);
 
-    modal('Alati — ' + t.naziv, '' +
+    modal('Alati - ' + t.naziv, '' +
       '<p class="hint">Trenutno: <b>' + t.vezbe.length + ' vežbi, ' + ser + ' radnih serija</b></p>' +
 
       '<h4 style="margin:16px 0 6px;font-size:13px">1 · Deload nedelja</h4>' +
@@ -793,7 +793,7 @@
       var r = IO.posaljiUSheets(plan);
       if (!r.ok) return toast(r.greska, true);
       zatvori();
-      toast('Tabela se pravi — link je u novom tabu');
+      toast('Tabela se pravi - link je u novom tabu');
       return;
     }
 
@@ -857,7 +857,7 @@
       case 'klijenti':   otvoriKlijente(); break;
       case 'provera':
         var up = WS.upozorenja(plan);
-        if (!up.poruke.length) toast('Sve štima — nema šta da se dopuni');
+        if (!up.poruke.length) toast('Sve štima - nema šta da se dopuni');
         else otvoriUpozorenja(up.poruke);
         break;
       case 'dodaj-trening':
@@ -876,7 +876,7 @@
      ============================================================ */
 
   /* Prvi put kad se aplikacija otvori, ubaci ugradjeni sablon
-     (tvoj postojeci plan) medju sablone. Radi se SAMO jednom —
+     (tvoj postojeci plan) medju sablone. Radi se SAMO jednom -
      ako ga posle obrises, ne vraca se. */
   function zasej() {
     if (!window.SEED || !SEED.sabloni) return;
@@ -888,7 +888,7 @@
         if (!vec) IO.sacuvajSablon(s.naziv, s.plan);
       });
       localStorage.setItem(kljuc, String(SEED.verzija));
-    } catch (e) { /* pregledac blokira localStorage — nista strasno */ }
+    } catch (e) { /* pregledac blokira localStorage - nista strasno */ }
   }
 
   function start() {
