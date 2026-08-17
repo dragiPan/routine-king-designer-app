@@ -139,17 +139,30 @@ Moj disk / DPX Klijenti / <Ime klijenta> / DPX - <Ime> - Trening - 2026-08
 
 | Kartica | Šta je |
 |---|---|
-| **Uputstvo** | objašnjenje za klijentkinju, na srpskom; objašnjava i RPE i Status |
-| **Nedelja 1…N** | jedna po nedelji bloka; popunjava KG, Odrađeno, RPE, napomenu |
-| **Merenja** | težina svaki dan; struk, kukovi, koraci, san kad stigne |
-| **Grafikoni** | kretanje kroz vreme, crta se sam iz Merenja |
+| **Uputstvo** | objašnjenje za klijentkinju, na srpskom; RPE, Status, Ciklus |
+| **Nedelja 1…N** | jedna po nedelji bloka; popunjava KG, Odrađeno, RPE, Napomenu, Ciklus |
+| **Merenja** | težina/koraci/san svaki dan; struk/kukovi jednom nedeljno |
+| **Grafikoni** | 5 grafikona merenja + napredak po vežbi sa poređenjem ciklusa |
+| **Podaci** | skrivena radna kartica, sažima sve nedelje za Grafikone |
 
 Kolona **Status** se popunjava sama iz **prve serije** vežbe (dogovor
 16.08.2026 - ostale serije se namerno ne broje). To je namerno drugačije od
 dugmeta `progresija` u dizajneru, koje gleda sve serije koje mu ručno uneseš
 kad sedneš da pregledaš detaljnije. Tabela je za brz pregled uzgred, dugme
-za detaljan pregled kad ti zatreba. Formula je proverena u
-`_REFERENCA/test-kod-gs.js` (stvarno izvršava Kod.gs).
+za detaljan pregled kad ti zatreba.
+
+Kolona **Ciklus** - kućica po vežbi; kad je čekirana, ceo red te vežbe menja
+boju (ljubičasta). Ništa ne menja u planu, samo obeležava - kasnije se koristi
+u Grafikonima za poređenje proseka van/u ciklusu, po vežbi.
+
+Grafikoni imaju padajuću listu vežbi: prvi grafikon prikazuje kilažu prve
+serije kroz nedelje, drugi (ako je Ciklus ikad obeležen za tu vežbu) prosek
+van ciklusa naspram u ciklusu. Osvežava se kad ponovo klikneš
+**Napravi tabelu** za taj blok - ostalih pet grafikona (merenja) su uvek uživo.
+
+Sve ovo je provereno u `_REFERENCA/test-kod-gs.js`, koje stvarno izvršava
+Kod.gs protiv lažnog Google Sheets/Drive API-ja - ali **nikad nije pokrenuto
+na pravom Google nalogu**. Prva prava izrada je prvi pravi test.
 
 ---
 

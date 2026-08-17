@@ -55,6 +55,19 @@ function napraviLazniAppsScript() {
     this.sheet._celija(this.r, this.c).spojeno = { nr: this.nr, nc: this.nc };
     return this;
   };
+  LazniOpseg.prototype.insertCheckboxes = function () {
+    /* Pravi Sheets ne garantuje da ce postojeci sadrzaj celije
+       (npr. prazan string iz masovnog setValues) automatski postati
+       FALSE - zato ovaj mock namerno NE dira vrednost, isto kao ni
+       stvarni API. Kod.gs mora eksplicitno da pozove setValue(false)
+       posle ovoga ako zeli garantovano pocetno stanje. */
+    this._celije().forEach(function (cel) { cel.checkbox = true; });
+    return this;
+  };
+  LazniOpseg.prototype.setDataValidation = function (pravilo) {
+    this._celije().forEach(function (cel) { cel.validation = pravilo; });
+    return this;
+  };
 
   function LazniList(ime) {
     this.ime = ime; this._mreza = {}; this._sirine = {}; this._visine = {}; this._grafikoni = [];
@@ -72,6 +85,21 @@ function napraviLazniAppsScript() {
   LazniList.prototype.setFrozenColumns = function () { return this; };
   LazniList.prototype.setHiddenGridlines = function () { return this; };
   LazniList.prototype.setConditionalFormatRules = function (arr) { this._pravila = arr; return this; };
+  LazniList.prototype.clearConditionalFormatRules = function () { this._pravila = []; return this; };
+  LazniList.prototype.clear = function () { this._mreza = {}; return this; };
+  LazniList.prototype.hideSheet = function () { this._skriven = true; return this; };
+  LazniList.prototype.getLastRow = function () {
+    var max = 0;
+    var mreza = this._mreza;
+    Object.keys(mreza).forEach(function (k) {
+      var cel = mreza[k];
+      if (cel.value !== undefined || cel.formula !== undefined) {
+        var r = parseInt(k.split(',')[0], 10);
+        if (r > max) max = r;
+      }
+    });
+    return max;
+  };
   LazniList.prototype.protect = function () {
     return {
       setDescription: function () { return this; },
@@ -83,10 +111,12 @@ function napraviLazniAppsScript() {
   LazniList.prototype.newChart = function () {
     var b = {
       _opcije: {}, _range: [],
-      asLineChart: function () { return this; },
+      asLineChart: function () { this._tip = 'line'; return this; },
+      asColumnChart: function () { this._tip = 'column'; return this; },
       addRange: function (r) { this._range.push(r); return this; },
       setNumHeaders: function () { return this; },
       setOption: function (k, v) { this._opcije[k] = v; return this; },
+      setTransposeRowsAndColumns: function () { return this; },
       setPosition: function () { return this; },
       build: function () { return this; }
     };
@@ -161,16 +191,27 @@ function napraviLazniAppsScript() {
     },
     open: function (fajl) { return fajl._tabela; },
     newConditionalFormatRule: function () {
-      var pravilo = {};
+      var pravilo = { rasponi: [] };
       return {
-        whenTextContains: function () { return this; },
-        setBackground: function () { return this; },
-        setFontColor: function () { return this; },
-        setRanges: function () { return this; },
+        whenTextContains: function (t) { pravilo.tekst = t; return this; },
+        whenFormulaSatisfied: function (f) { pravilo.formula = f; return this; },
+        setBackground: function (c) { pravilo.pozadina = c; return this; },
+        setFontColor: function (c) { pravilo.boja = c; return this; },
+        setRanges: function (r) { pravilo.rasponi = r; return this; },
         build: function () { return pravilo; }
       };
     },
-    BorderStyle: { SOLID: 'SOLID' }
+    BorderStyle: { SOLID: 'SOLID' },
+    newDataValidation: function () {
+      return {
+        _opseg: null,
+        requireValueInRange: function (opseg, prikaziDropdown) {
+          this._opseg = opseg; this._dropdown = prikaziDropdown; return this;
+        },
+        setAllowInvalid: function (b) { this._dozvoliNevazece = b; return this; },
+        build: function () { return this; }
+      };
+    }
   };
 
   var HtmlService = {

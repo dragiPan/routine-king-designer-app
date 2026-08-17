@@ -1,7 +1,7 @@
 # Stanje projekta
 
-Poslednje ažuriranje: 16.08.2026. (kasno veče - kvačice, brend boja,
-Google tabela, em dash pravilo)
+Poslednje ažuriranje: 17.08.2026. (menstrualni ciklus, dnevna/nedeljna
+merenja, napredak po vežbi u Grafikonima)
 
 ---
 
@@ -44,21 +44,42 @@ Oba dizajnera rade, otvaraju se duplim klikom, prave PDF.
 
 `_REFERENCA/google/Kod.gs` - Apps Script koji ide u nalog trenera
 (dpxfitnes@gmail.com), pravi tabelu po klijentu sa:
-- karticom **Uputstvo** (redizajnirana, sadržajno odvojeno od izgleda -
-  menja se `sadrzajUputstva()`, izgled ostaje netaknut), objašnjava RPE 6-10
-  i sve tri vrednosti kolone Status
-- karticom po **nedelji** bloka - kolona **Status** se računa iz **prve
-  serije** svake vežbe (dogovor 16.08.2026, ne iz svih serija)
-- karticom **Merenja** - težina se unosi **svaki dan** (ne nedeljno),
-  datumi su unapred popunjeni od datuma plana
-- karticom **Grafikoni** - 3 linijska grafikona (težina, struk, kukovi) koji
-  se sami šire kako se dodaju novi dani
+- karticom **Uputstvo** (sadržajno odvojeno od izgleda - menja se
+  `sadrzajUputstva()`, izgled ostaje netaknut), objašnjava RPE 6-10, sve tri
+  vrednosti kolone Status i kolonu Ciklus
+- karticom po **nedelji** bloka, 11 kolona (dodata **Ciklus** kućica pre
+  Statusa) - kolona **Status** se računa iz **prve serije** svake vežbe
+  (dogovor 16.08.2026, ne iz svih serija)
+- **Ciklus** - kućica po vežbi (17.08.2026); kad je čekirana, ceo red menja
+  boju (ljubičasta `#8B5CF6` / `#F7F4FE`), preko uslovnog formata po grupi.
+  Status ćelija zadržava svoju boju jer njena pravila idu prva u listi.
+- karticom **Merenja** - **težina/koraci/san svaki dan**, **struk/kukovi
+  jednom nedeljno** (17.08.2026, ranije je sve bilo dnevno) - nedeljne kolone
+  se zasivljuju van dana merenja preko `MOD(ROW()-2,7)<>0` uslovnog formata
+- skrivenom karticom **Podaci** - sažima sve nedelje po vežbi (KG po nedelji,
+  prosek van/u ciklusu); **osvežava se pri SVAKOM pozivu** `napraviTabelu`
+  (za razliku od ostalih kartica koje se prave samo jednom), jer je to jedini
+  način da se novi unosi klijentkinje odraze u Grafikonima
+- karticom **Grafikoni** - 5 grafikona merenja (težina, struk, kukovi, koraci,
+  san) + odeljak **Napredak po vežbi**: padajuća lista (validacija na
+  `Podaci!A`), grafikon kilaže po nedeljama za izabranu vežbu, i - ako je
+  Ciklus ikad obeležen za tu vežbu - grafikon poređenja proseka van/u
+  ciklusu. Vezuje se preko `INDEX/MATCH` staging formula, ne preko
+  QUERY/array-stacking uživo formula (razmatrano, odbačeno kao previše
+  rizično bez mogućnosti live testiranja - vidi commit `Ciklus tracking...`).
 
 Postavljanje: `_REFERENCA/google/UPUTSTVO.md`. **Napomena:** kod je proveren
-kroz `test-kod-gs.js`, koji ga stvarno izvršava protiv lažnog
-Google Sheets/Drive API-ja (`lazni-apps-script.js`) - ali nikad nije pokrenut
-na pravom Google nalogu, jer ja nemam pristup korisnikovom nalogu. Prva
-prava probna izrada tabele treba da se odradi ručno.
+kroz `test-kod-gs.js` (72 provere), koji ga stvarno izvršava protiv lažnog
+Google Sheets/Drive API-ja (`lazni-apps-script.js`) - uključujući stvarnu
+agregaciju KG/Ciklus podataka kroz više nedelja - ali **nikad nije pokrenut
+na pravom Google nalogu**, jer ja nemam pristup korisnikovom nalogu. Prva
+prava probna izrada tabele treba da se odradi ručno; najrizičniji deo je
+padajuća lista + INDEX/MATCH u Grafikonima (najsloženiji, nikad live-testiran).
+
+**17.08.2026:** korisnik je slučajno prvi put pokrenuo skript na
+`dtm.pantovic@gmail.com` (nalog povezan sa Claude sesijom) umesto na
+`dpxfitnes@gmail.com`. Sledeći pokušaj ide na pravi nalog - ništa iz ovog
+projekta to ne zahteva da se menja, samo je vredelo zabeležiti.
 
 ---
 
@@ -73,10 +94,10 @@ node _REFERENCA/test-provera.js     23    dugme Provera u oba dizajnera
 node _REFERENCA/test-kvacice.js     12    srpska latinica sa kvačicama svuda
 node _REFERENCA/test-bez-crte.js     1    nigde nema em dash karaktera
 node _REFERENCA/test-diet.js        53    motor ishrane
-node _REFERENCA/test-sheets.js      46    slanje plana u Google tabelu
-node _REFERENCA/test-kod-gs.js      40    Kod.gs stvarno izvršen protiv lažnog Sheets/Drive API-ja
+node _REFERENCA/test-sheets.js      49    slanje plana u Google tabelu
+node _REFERENCA/test-kod-gs.js      72    Kod.gs stvarno izvršen protiv lažnog Sheets/Drive API-ja
                                    ---
-                                    403   prolazi, 0 pada
+                                    438   prolazi, 0 pada
 ```
 
 Vizuelna provera ispisa (traži Edge, Brave ili Chrome - na ovoj mašini je Edge):

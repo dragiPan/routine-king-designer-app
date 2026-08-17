@@ -156,6 +156,10 @@ t('pravi karticu Grafikoni', /napraviGrafikone/.test(gs));
 t('Merenja su svakodnevna (broj dana = nedelja × 7)',
   /brDana = \(plan\.nedelja/.test(gs) && gs.includes('* 7'));
 t('nema em dash u Kod.gs', !gs.includes(String.fromCharCode(0x2014)));
+t('ima kolonu/kućicu Ciklus', /KOL_CIKLUS/.test(gs) && /insertCheckboxes/.test(gs));
+t('ima karticu Podaci koja se osvežava svaki poziv (van if-provere)',
+  /function azurirajPodaci/.test(gs) && /azurirajPodaci\(ss, plan\);/.test(gs));
+t('ima grafikon poređenja van/u ciklusu', /asColumnChart/.test(gs) && /van ciklusa naspram/.test(gs));
 
 const up = fs.readFileSync(path.join(KOREN, '_REFERENCA', 'google', 'UPUTSTVO.md'), 'utf8');
 t('UPUTSTVO.md postoji', up.length > 1500, up.length);

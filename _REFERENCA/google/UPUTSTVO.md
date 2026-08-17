@@ -78,7 +78,7 @@ Pamti se u pregledaču, unosi se samo jednom.
 3. Otvara se novi tab, tabela nastaje, dobiješ link
 4. Pošalji link klijentkinji - otvara ga na telefonu, upisuje odmah,
    bez naloga i bez prijave
-5. Ti vidiš svaku izmenu u realnom vremenu
+5. Ti vidiš svaku izmenu u realnom vremenu - vežbe, KG, Ciklus, merenja
 
 Tabela ide u:
 
@@ -90,16 +90,26 @@ Kartice u tabeli:
 
 | Kartica | Šta je |
 |---|---|
-| **Uputstvo** | objašnjenje za klijentkinju, na srpskom, sa objašnjenjem RPE i Statusa |
+| **Uputstvo** | objašnjenje za klijentkinju, na srpskom - RPE, Status, Ciklus |
 | **Nedelja 1…N** | jedna kartica po nedelji bloka |
-| **Merenja** | težina svaki dan; struk, kukovi, koraci, san kad stigne |
-| **Grafikoni** | kretanje kroz vreme, crta se samo iz Merenja |
+| **Merenja** | težina/koraci/san svaki dan; struk/kukovi jednom nedeljno |
+| **Grafikoni** | merenja kroz vreme + napredak po vežbi (vidi niže) |
+| **Podaci** | skrivena, radna kartica - ne treba da je diraš |
+
+> **Jedna razlika u brzini osvežavanja:** same vežbe, KG i Ciklus su
+> uvek uživo - to je isti Google dokument, vidiš izmenu čim je upiše.
+> Ali deo **Grafikoni → Napredak po vežbi** (padajuća lista i njena
+> dva grafikona) se osvežava samo kad ti ponovo klikneš
+> **Tabela za klijenta → Napravi tabelu** za taj blok - tada skript
+> ponovo pročita sve nedelje i osveži brojke. Ostalih pet grafikona
+> (težina, struk, kukovi, koraci, san) su uvek uživo, njih ništa ne
+> treba da osvežava.
 
 ---
 
 ## Šta klijentkinja može da menja
 
-Popunjava samo obojene kolone: **KG, Odrađeno, RPE, Napomena**.
+Popunjava samo obojene kolone: **KG, Odrađeno, RPE, Napomena, Ciklus**.
 Zadate kolone (vežba, serije, ciljevi) su zaštićene - ako pokuša da ih
 menja, Google je pita „da li si sigurna".
 
@@ -129,6 +139,35 @@ Otvoriš tabelu i odmah vidiš na kojim vežbama ide teža kilaža, bez računan
 
 ---
 
+## Kolona Ciklus
+
+Kućica pored svake vežbe - klijentkinja je čekira ako je tog dana trenirala
+u menstrualnom ciklusu. Kad je čekirana, **ceo red te vežbe** menja boju u
+ljubičastu (`#8B5CF6`), da se vizuelno izdvoji od ostatka nedelje. Status
+ćelija u tom redu i dalje pokazuje svoju boju (zeleno/žuto/roze) - ljubičasta
+prekriva samo ostatak reda, ne gasi informaciju o statusu.
+
+Ništa u planu se time ne menja - ovo je samo obeležavanje, radi kasnijeg
+poređenja u Grafikonima.
+
+## Grafikoni → Napredak po vežbi
+
+Ispod pet grafikona merenja je padajuća lista sa nazivima vežbi. Kad izabereš
+vežbu:
+
+- **Prvi grafikon** - kilaža prve serije te vežbe kroz nedelje bloka.
+- **Drugi grafikon** - ako je za tu vežbu Ciklus ikad obeležen, pojavljuje se
+  poređenje **proseka van ciklusa** naspram **proseka u ciklusu**. Ako
+  nikad nije obeležen (npr. klijent je muškarac), ovaj grafikon jednostavno
+  ostaje prazan - nije greška, tako je zamišljeno.
+
+Padajuća lista i oba grafikona vuku podatke iz skrivene kartice **Podaci**,
+koja se osvežava kad klikneš **Napravi tabelu** (vidi napomenu o osvežavanju
+gore). Ne moraš da otvaraš Podaci - ali ako je ikad otvoriš iz radoznalosti,
+desni klik na karticu "Nedelja 1" dole → **Prikaži skrivene listove**.
+
+---
+
 ## Ako nešto zapne
 
 **„Nije uspelo" sa porukom o dozvolama** - otvori skript, izaberi funkciju
@@ -141,4 +180,12 @@ olovka → *Version: New version* → **Deploy**. Adresa ostaje ista.
 `dpxfitnes@gmail.com`, a ne na drugi nalog.
 
 **Hoćeš da promeniš boju ili kolone** - sve je na vrhu `Kod.gs`
-(promenljive `BOJA`, `BOJA_SOFT`, `BOJA_LINE`).
+(promenljive `BOJA`, `BOJA_SOFT`, `BOJA_LINE`, `CIKLUS_BOJA`, `CIKLUS_SOFT`).
+
+**Grafikon "Napredak po vežbi" ne pokazuje ništa/pogrešnu vežbu** - klikni
+**Napravi tabelu** ponovo za taj blok da osvežiš karticu Podaci, pa proveri
+da li je u padajućoj listi zaista izabrana vežba čiji naziv postoji u planu
+(padajuća lista dozvoljava samo vrednosti koje već postoje u Podaci).
+Ovaj deo (padajuća lista + dva grafikona ispod nje) je najsloženiji u celoj
+tabeli i jedini koji nikad nije proveren na pravom Google nalogu - ako se
+ponaša čudno, pošalji mi šta tačno vidiš pa doteram.
