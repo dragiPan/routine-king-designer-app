@@ -1,7 +1,7 @@
 # Stanje projekta
 
 Poslednje ažuriranje: 17.08.2026. (menstrualni ciklus, dnevna/nedeljna
-merenja, napredak po vežbi u Grafikonima, BOT-PROMPT.md za izvoz sadržaja)
+merenja, napredak po vežbi u Grafikonima, BOT-PROMPT.md za oba dizajnera)
 
 ---
 
@@ -43,6 +43,16 @@ Oba dizajnera rade, otvaraju se duplim klikom, prave PDF.
 - Promena dnevnih kalorija sa preraspodelom po obrocima
 - Diet break i refeed preseti
 - Baza namirnica sa punom srpskom latinicom (č ć ž š đ)
+- **`WORKOUTS/BOT-PROMPT.md`** dobio blizanca: **`DIETS/BOT-PROMPT.md`** -
+  isti princip, samostalan fajl za bota koji piše sadržaj plana ishrane.
+  Za razliku od treninga, ovaj sadržaj **treba** punu dijakritiku (potvrđeno
+  u `primer-plan.json`) - dve različite konvencije, ne mešati ih. Dodato i
+  objašnjenje za `fiksno` (sastojci bez gramaže, npr. "so, biber po ukusu")
+  i ručni `makroi` override po varijanti (za nepoznate/kupovne proizvode) -
+  oba postojala u kodu, ali nisu bila dokumentovana u JSON delu SPEC-a.
+  Usput dopunjen i `DIETS/SPEC.md` istim pravilima. Provereno u
+  `test-spec-ishrana.js` (34/0, nov - SPEC.md nikad ranije nije imao svoj
+  test) i `test-bot-prompt-ishrana.js` (32/0).
 
 ### Google tabela za klijenta (samo WORKOUTS, za sada)
 
@@ -92,7 +102,8 @@ projekta to ne zahteva da se menja, samo je vredelo zabeležiti.
 ```
 node _REFERENCA/test-trening.js     91    motor treninga
 node _REFERENCA/test-render.js      28    prikaz i ispis
-node _REFERENCA/test-spec.js        76    primeri iz SPEC.md stvarno rade
+node _REFERENCA/test-spec.js        76    primeri iz WORKOUTS/SPEC.md stvarno rade
+node _REFERENCA/test-spec-ishrana.js 34   primeri iz DIETS/SPEC.md stvarno rade
 node _REFERENCA/test-seed.js        33    ugrađeni početni šablon
 node _REFERENCA/test-provera.js     23    dugme Provera u oba dizajnera
 node _REFERENCA/test-kvacice.js     12    srpska latinica sa kvačicama svuda
@@ -100,9 +111,10 @@ node _REFERENCA/test-bez-crte.js     1    nigde nema em dash karaktera
 node _REFERENCA/test-diet.js        53    motor ishrane
 node _REFERENCA/test-sheets.js      49    slanje plana u Google tabelu
 node _REFERENCA/test-kod-gs.js      72    Kod.gs stvarno izvršen protiv lažnog Sheets/Drive API-ja
-node _REFERENCA/test-bot-prompt.js  29    BOT-PROMPT.md primer se stvarno uveze
+node _REFERENCA/test-bot-prompt.js  30    WORKOUTS/BOT-PROMPT.md primer se stvarno uveze
+node _REFERENCA/test-bot-prompt-ishrana.js 32  DIETS/BOT-PROMPT.md primer se stvarno uveze
                                    ---
-                                    467   prolazi, 0 pada
+                                    534   prolazi, 0 pada
 ```
 
 Vizuelna provera ispisa (traži Edge, Brave ili Chrome - na ovoj mašini je Edge):

@@ -87,6 +87,7 @@ if (plan) {
 console.log('\n7 · Pravila iz teksta se poklapaju sa onim što uvoz stvarno radi');
 t('pominje da dijakritika nije obavezna', /dijakritika.{0,20}NIJE obavezna/i.test(md));
 t('zabranjuje kg/odradjeno', /NIKAD ne popunjavaj `kg` ni `odradjeno`/.test(md));
+t('zabranjuje em dash', /Nikad ne koristi em dash \(Unicode U\+2014/.test(md));
 t('zabranjuje "ŽUTA POLJA" / "SIVA POLJA" legendu', /ŽUTA POLJA/.test(md) && /Ne stavljaj/.test(md));
 t('kaže da se stara nedeljna Progresija tabela ne šalje (zamenjena Google tabelom)',
   /Google tabela/.test(md) && /list "Progresija"/.test(md));

@@ -250,6 +250,8 @@ Kad ti tražim plan treninga, vrati mi ga kao JSON u tačno ovom obliku:
 Pravila:
 - Sve na srpskom, latinicom. Dijakritika (č ć ž š đ) NIJE obavezna -
   dosadašnja praksa ih ne koristi, može i bez njih.
+- Nikad ne koristi em dash (Unicode U+2014, dugačku crtu) - koristi
+  običnu crtu "-".
 - NIKAD ne popunjavaj "kg" ni "odradjeno" u serijama. Te kolone klijent
   popunjava rukom u teretani (ili u Google tabeli, ako je dobije).
 - "udeo" je 1 kad vežba puni grupu u celosti, 0.5 kad je puni upola

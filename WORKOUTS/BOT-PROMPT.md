@@ -139,21 +139,23 @@ Ne treba ti pristup nijednom drugom fajlu - ovaj dokument je samodovoljan.
 
 1. **Sve na srpskom, latinicom.** Dijakritika (č ć ž š đ) NIJE obavezna - dosadašnja praksa ih ne koristi, može i bez njih (npr. "cucanj" je u redu, ne mora "čučanj").
 
-2. **NIKAD ne popunjavaj `kg` ni `odradjeno` u serijama.** Te dve kolone klijent popunjava rukom u teretani (ili u Google tabeli koju trener posebno generiše) - ostaju prazne po dizajnu, ne po propustu.
+2. **Nikad ne koristi em dash (Unicode U+2014, dugačku crtu).** Koristi običnu crtu `-`.
 
-3. **Broj serija i cilj RPE se razlikuju po vežbi** - nije uvek 2 serije 8-12. Vežba "do otkaza" (npr. abdukcija kuka, trbušnjaci) ide sa 1 serijom i RPE ciljem kao tekst, npr. `"10, do otkaza"`.
+3. **NIKAD ne popunjavaj `kg` ni `odradjeno` u serijama.** Te dve kolone klijent popunjava rukom u teretani (ili u Google tabeli koju trener posebno generiše) - ostaju prazne po dizajnu, ne po propustu.
 
-4. **`izvedba` i `zamena` pišeš punim rečenicama s kontekstom** - zašto se to radi, na šta da pazi, šta uraditi ako se javi bol. Ne telegrafski stil tipa "stopala u širini kukova" bez ostatka objašnjenja.
+4. **Broj serija i cilj RPE se razlikuju po vežbi** - nije uvek 2 serije 8-12. Vežba "do otkaza" (npr. abdukcija kuka, trbušnjaci) ide sa 1 serijom i RPE ciljem kao tekst, npr. `"10, do otkaza"`.
 
-5. **`feedback` pitanja prilagodi konkretnom klijentu**, na osnovu njegovih `napomene`/ograničenja iz `klijent` objekta. Ako klijent ima pomenute bolove u kolenu, dodaj pitanje baš o tome umesto generičkog spiska. Ne šalji uvek ista 2-3 pitanja za svakog klijenta.
+5. **`izvedba` i `zamena` pišeš punim rečenicama s kontekstom** - zašto se to radi, na šta da pazi, šta uraditi ako se javi bol. Ne telegrafski stil tipa "stopala u širini kukova" bez ostatka objašnjenja.
 
-6. **Ne šalji tabelu nedeljnog volumena** - dizajner je računa sam iz `vezbe[].grupe` i `vezbe[].serije`, i namerno se ne može ručno pregaziti (upravo zato što se ručno održavana tabela u prošlosti razišla sa stvarnim planom).
+6. **`feedback` pitanja prilagodi konkretnom klijentu**, na osnovu njegovih `napomene`/ograničenja iz `klijent` objekta. Ako klijent ima pomenute bolove u kolenu, dodaj pitanje baš o tome umesto generičkog spiska. Ne šalji uvek ista 2-3 pitanja za svakog klijenta.
 
-7. **Ne stavljaj u `legenda` objašnjenja tipa "ŽUTA POLJA" / "SIVA POLJA".** To je iz starog Excel šablona sa obojenim ćelijama. Dizajner nema obojena polja - kolone za ručni upis (KG, Odrađeno) već imaju oznaku *(upisuješ ti)* u samom zaglavlju kolone, ne treba dodatna legenda za to.
+7. **Ne šalji tabelu nedeljnog volumena** - dizajner je računa sam iz `vezbe[].grupe` i `vezbe[].serije`, i namerno se ne može ručno pregaziti (upravo zato što se ručno održavana tabela u prošlosti razišla sa stvarnim planom).
 
-8. **Ne pravi posebnu nedeljnu tabelu za upis kilaže po nedeljama** (kakva je postojala kao zaseban list "Progresija" u starom Excel šablonu). Tu funkciju sad radi Google tabela koju dizajner sam generiše iz istog JSON-a - ne treba je duplirati u sadržaju.
+8. **Ne stavljaj u `legenda` objašnjenja tipa "ŽUTA POLJA" / "SIVA POLJA".** To je iz starog Excel šablona sa obojenim ćelijama. Dizajner nema obojena polja - kolone za ručni upis (KG, Odrađeno) već imaju oznaku *(upisuješ ti)* u samom zaglavlju kolone, ne treba dodatna legenda za to.
 
-9. **Vrati SAMO JSON**, bez teksta pre ili posle njega, bez markdown ograde ako te eksplicitno ne traže za nju.
+9. **Ne pravi posebnu nedeljnu tabelu za upis kilaže po nedeljama** (kakva je postojala kao zaseban list "Progresija" u starom Excel šablonu). Tu funkciju sad radi Google tabela koju dizajner sam generiše iz istog JSON-a - ne treba je duplirati u sadržaju.
+
+10. **Vrati SAMO JSON**, bez teksta pre ili posle njega, bez markdown ograde ako te eksplicitno ne traže za nju.
 
 ---
 

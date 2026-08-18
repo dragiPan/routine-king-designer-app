@@ -90,12 +90,19 @@ Ako baš hoćeš ručno: dodaj `"kalorije": 2470` i `"autoKcal": false`.
 | Polje | Tip | Značenje |
 |---|---|---|
 | `naziv` | tekst | ime namirnice - po njemu se traži u bazi |
-| `gramaza` | broj | količina |
+| `gramaza` | broj | količina - **izostavi je** za "po ukusu" sastojke (so, biber); automatski postaju `fiksno` |
 | `jedinica` | tekst | `"g"` (podrazumevano), `"kom"`, `"ml"` |
 | `napomena` | tekst | „sirova mera", „kuvati u vodi"… |
 | `foodId` | tekst | *opciono* - ako znaš tačan id iz `js/foods.js`, preskače se pogađanje |
 | `per100` | objekat | *opciono* - `{"p":8.5,"m":5,"uh":4}` za namirnicu koje nema u bazi |
-| `fiksno` | bool | `true` = ne dira se pri automatskom usklađivanju gramaža |
+| `fiksno` | bool | `true` = ne dira se pri automatskom usklađivanju gramaža (dodaci, jaja u komadima) |
+
+**`makroi`** na nivou **varijante** (opciono, retko potrebno)
+
+Ručni fallback kad sastojci ne mogu potpuno da se izračunaju (npr. gotov
+kupovni proizvod bez poznatog sastava): `"makroi": {"p":39,"m":20,"uh":75}`.
+Koristi se **samo** ako makar jedan sastojak ostane nepoznat - ako svi
+sastojci imaju podatke, ovo se ignoriše i makroi se računaju iz njih.
 
 ---
 
@@ -170,13 +177,19 @@ tvojim izvorima - baza je namerno tvoja, ne zaključana.
 Kopiraj ovo:
 
 > Vrati mi plan ishrane isključivo kao JSON, bez ijedne reči objašnjenja pre ili posle.
-> Sav tekst na srpskom, latinica.
+> Sav tekst na srpskom, latinica, sa punom dijakritikom (č ć ž š đ).
+> Nikad ne koristi em dash (Unicode U+2014, dugačku crtu) - koristi običnu crtu "-".
 > Struktura:
 > `{ "klijent": {"ime","datum","cilj","napomene"}, "ciljevi": {"proteini","masti","uh"},
 > "obroci": [ {"naziv","vreme","ciljP","ciljM","ciljUH","napomena",
-> "varijante": [ {"naziv","sastojci":[{"naziv","gramaza","jedinica","napomena"}],
+> "varijante": [ {"naziv","sastojci":[{"naziv","gramaza","jedinica","napomena","fiksno"}],
 > "priprema":["korak","korak"]} ]} ] }`
 > Makroe daj u gramima. Kalorije ne šalji - računaju se same.
 > `jedinica` je "g" osim za jaja i slično gde je "kom".
-> Koraci pripreme su rečenice bez rednih brojeva na početku.
+> Procenat mlečne masti je deo naziva namirnice, ne izostavljaj ga -
+> "grčki jogurt 5%" i "grčki jogurt 0%" su različite namirnice.
+> Koraci pripreme su rečenice bez rednih brojeva na početku, sa konkretnim
+> vremenima i temperaturama gde je bitno, ne telegrafski stil.
+> Napomene o klijentu (alergije, šta voli/ne voli) drži specifične, i
+> variraj obroke i varijante u skladu s njima - ne šalji uvek isti šablon.
 > Zbir `ciljP` po obrocima mora da da `ciljevi.proteini` (isto za masti i UH).
