@@ -1,7 +1,7 @@
 # Stanje projekta
 
 Poslednje ažuriranje: 17.08.2026. (menstrualni ciklus, dnevna/nedeljna
-merenja, napredak po vežbi u Grafikonima)
+merenja, napredak po vežbi u Grafikonima, BOT-PROMPT.md za izvoz sadržaja)
 
 ---
 
@@ -32,6 +32,10 @@ Oba dizajnera rade, otvaraju se duplim klikom, prave PDF.
 - KG i Odrađeno su **prava polja** - kucaju se u dizajneru; ako ostanu
   prazna, u PDF-u izlaze kao linija za ruku
 - **Tabela za klijenta** (Google Sheets) - vidi odeljak niže
+- **`WORKOUTS/BOT-PROMPT.md`** - samostalan fajl za lepljenje u DRUGOG bota
+  (onaj koji piše sadržaj planova), da zna u kom obliku da izveze gotov
+  plan za uvoz ovde. Proveren realnim primerom drugog klijenta - vidi
+  `_REFERENCA/test-bot-prompt.js` (29/0)
 
 ### Specifično za DIETS
 - Makroi po sastojku, varijanti, obroku i danu
@@ -96,8 +100,9 @@ node _REFERENCA/test-bez-crte.js     1    nigde nema em dash karaktera
 node _REFERENCA/test-diet.js        53    motor ishrane
 node _REFERENCA/test-sheets.js      49    slanje plana u Google tabelu
 node _REFERENCA/test-kod-gs.js      72    Kod.gs stvarno izvršen protiv lažnog Sheets/Drive API-ja
+node _REFERENCA/test-bot-prompt.js  29    BOT-PROMPT.md primer se stvarno uveze
                                    ---
-                                    438   prolazi, 0 pada
+                                    467   prolazi, 0 pada
 ```
 
 Vizuelna provera ispisa (traži Edge, Brave ili Chrome - na ovoj mašini je Edge):
@@ -127,6 +132,24 @@ Nisam dirao, jer je to tekst koji ti pišeš klijentu. Ali pošto je taj plan sa
 i ugrađeni šablon, ta dva reda bi se prenela na svakog novog klijenta.
 Predlog: obriši ta dva reda i ostavi red **KG** i **Odrađeno**, koji već tačno
 opisuju šta se popunjava.
+
+**17.08.2026 - potvrđeno da se ponavlja:** demo plan za drugog klijenta
+(`Plan_treninga_klijentkinja_Split.xlsx`, koji si poslao) ima ISTU legendu sa
+ŽUTA/SIVA POLJA. Znači bot koji piše sadržaj to dosledno dodaje po navici iz
+starog Excel šablona. `WORKOUTS/BOT-PROMPT.md` sad eksplicitno traži da se to
+ne šalje - ali za VEĆ postojeći plan (ugrađeni šablon) ova stavka i dalje čeka
+tvoju odluku.
+
+### 1b. Tabela simptoma za deload nema svoje mesto u JSON šemi
+
+Isti demo fajl ima razrađen odeljak "DELOAD, KADA GA UVODIMO" - 5 pitanja
+za samoprocenu (da/ne) i tabela koja mapira broj potvrdnih odgovora na
+akciju (0-1 nastavljamo, 2 devolume, 3+ deload). Trenutna JSON šema nema
+poseban prostor za ovakvu tabelu - najbliže što postoji je `pravilaProgresije`
+(niz rečenica), gde bi ovo ušlo kao proza, izgubivši tabelarni oblik.
+
+Nisam menjao šemu za ovo večeras, jer nisi tražio - samo beležim da postoji,
+za slučaj da poželiš poseban odeljak "kada uvodimo deload" u dizajneru.
 
 ### 2. Nesklad u Excel tabeli volumena
 

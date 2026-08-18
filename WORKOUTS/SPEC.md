@@ -248,13 +248,28 @@ Kad ti tražim plan treninga, vrati mi ga kao JSON u tačno ovom obliku:
 }
 
 Pravila:
-- Sve na srpskom, latinicom.
+- Sve na srpskom, latinicom. Dijakritika (č ć ž š đ) NIJE obavezna -
+  dosadašnja praksa ih ne koristi, može i bez njih.
 - NIKAD ne popunjavaj "kg" ni "odradjeno" u serijama. Te kolone klijent
-  popunjava rukom u teretani.
+  popunjava rukom u teretani (ili u Google tabeli, ako je dobije).
 - "udeo" je 1 kad vežba puni grupu u celosti, 0.5 kad je puni upola
   (npr. rumunsko mrtvo: gluteus 1, zadnja loža 0.5).
 - Ne šalji tabelu volumena, ona se računa automatski.
+- Broj serija i cilj RPE se RAZLIKUJU po vežbi - nije uvek 2 serije.
+  Vežba "do otkaza" (npr. abdukcija, trbušnjaci) ide sa 1 serijom i
+  RPE ciljem tipa "10, do otkaza".
 - Svaka vežba treba "zamena" (šta ako je mašina zauzeta) i bar 3 koraka
-  u "izvedba".
+  u "izvedba" - pune rečenice s kontekstom (zašto, na šta da pazi), ne
+  telegrafski stil.
+- "feedback" pitanja PRILAGODI konkretnom klijentu, na osnovu njegovih
+  napomena/ograničenja (npr. ako klijent ima bolove u kolenu, dodaj
+  pitanje baš o tome) - ne šalji uvek ista 2 generička pitanja.
+- NE stavljaj u "legenda" objašnjenja tipa "ŽUTA POLJA" / "SIVA POLJA" -
+  to je iz starog Excel šablona sa obojenim ćelijama. Dizajner nema
+  obojena polja; kolone za ručni upis već imaju oznaku "(upisuješ ti)"
+  u samom zaglavlju, ne treba dodatna legenda za to.
+- Ne pravi posebnu nedeljnu tabelu za upis kilaže po nedeljama (stari
+  Excel list "Progresija") - tu funkciju sad radi Google tabela koju
+  dizajner sam generiše.
 - Vrati SAMO JSON, bez objašnjenja oko njega.
 ```
