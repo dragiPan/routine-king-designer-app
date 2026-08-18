@@ -173,6 +173,26 @@ desni klik na karticu "Nedelja 1" dole → **Prikaži skrivene listove**.
 **„Nije uspelo" sa porukom o dozvolama** - otvori skript, izaberi funkciju
 `doGet` i pritisni **Run** jednom ručno, pa odobri pristup.
 
+**Google Disk kaže „ne možemo da otvorimo datoteku" / „proverite adresu"**
+kad otvoriš `/exec` adresu - ovo skoro uvek znači da je Chrome pomešao
+naloge, ne da nešto stvarno ne radi. Adresa izgleda ovako:
+`script.google.com/macros/u/1/s/…/exec` - taj **`u/1`** je redni broj
+naloga u TOM pregledaču (0 = prvi prijavljen, 1 = drugi, itd.), ne mora
+da se poklapa sa nalogom pod kojim je skript objavljen.
+
+Rešenje: otvori adresu u prozoru gde je `dpxfitnes@gmail.com` **jedini**
+prijavljen nalog (novi/anonimni prozor prijavljen samo na taj nalog je
+najsigurnije), ili ručno probaj da promeniš `u/1` u `u/0`, `u/2`… dok ne
+pogodiš. Ako i dalje ne radi, proveri u `script.google.com` (dok si
+prijavljen KAO `dpxfitnes@gmail.com`) da li **Deploy → Manage deployments**
+uopšte pokazuje aktivan Web app deployment, i uzmi adresu direktno odatle
+- ne iz stare beleške ili sa drugog naloga.
+
+Google One (plaćen dodatni prostor) tu nema veze - Apps Script i pravljenje
+tabela rade i na potpuno besplatnom nalogu, sve dok se ne popuni besplatnih
+15 GB. To bi se javilo kao jasna poruka o prekoračenom prostoru, ne kao
+„ne možemo da otvorimo datoteku".
+
 **Promenio si kod** - moraš ponovo **Deploy** → **Manage deployments** →
 olovka → *Version: New version* → **Deploy**. Adresa ostaje ista.
 
