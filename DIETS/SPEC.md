@@ -193,3 +193,7 @@ Kopiraj ovo:
 > Napomene o klijentu (alergije, šta voli/ne voli) drži specifične, i
 > variraj obroke i varijante u skladu s njima - ne šalji uvek isti šablon.
 > Zbir `ciljP` po obrocima mora da da `ciljevi.proteini` (isto za masti i UH).
+> Lice/obraćanje: kad rečenica pominje trenera, piši u prvom licu
+> ("javi mi", ne "javi treneru"). Kad se obraća klijentkinji, obraćaj
+> joj se direktno u drugom licu, ne bezlično/treće lice. Važi za
+> `klijent.napomene`, `obroci[].napomena` i slična polja.

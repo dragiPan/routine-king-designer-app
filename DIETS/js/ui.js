@@ -62,24 +62,26 @@ window.UI = (function () {
       ' title="' + esc(opts.title || label) + '">' + esc(label) + '</button>';
   }
 
-  /* ---------- selektor namirnice ---------- */
-
+  /* ---------- selektor namirnice ----------
+     Input + <datalist> umesto golog <select> - ostaje isti klik-pa-vidi-
+     spisak dropdown (native ponasanje browsera), ali kucanje odmah filtrira
+     spisak kao brzi search bar, u istom polju. Sam <datalist> se renderuje
+     JEDNOM za ceo dokument (vidi datalistNamirnica()), ne po sastojku -
+     inace bi se stotine <option> ponavljalo za svaki red. */
   function selNamirnice(path, val) {
-    var grupe = {};
-    window.FOODS.forEach(function (f) {
-      (grupe[f.grupa] = grupe[f.grupa] || []).push(f);
+    var trenutna = DS.nadjiNamirnicu(val);
+    return '<input class="f" type="text" list="dl-namirnice"' +
+      ' data-bind="' + path + '" data-type="foodsearch"' +
+      ' value="' + esc(trenutna ? trenutna.naziv : '') + '"' +
+      ' placeholder="(ručno, bez baze) - klikni ili kucaj za pretragu">';
+  }
+
+  function datalistNamirnica() {
+    var h = '<datalist id="dl-namirnice">';
+    IO.sveNamirnice().forEach(function (f) {
+      h += '<option value="' + esc(f.naziv) + '">';
     });
-    var h = '<select class="f" data-bind="' + path + '" data-type="food">';
-    h += '<option value="">(ručno, bez baze)</option>';
-    Object.keys(grupe).forEach(function (g) {
-      h += '<optgroup label="' + esc(g) + '">';
-      grupe[g].forEach(function (f) {
-        h += '<option value="' + f.id + '"' + (f.id === val ? ' selected' : '') + '>' +
-             esc(f.naziv) + '</option>';
-      });
-      h += '</optgroup>';
-    });
-    h += '</select>';
+    h += '</datalist>';
     return h;
   }
 
@@ -147,13 +149,13 @@ window.UI = (function () {
     plan.obroci.forEach(function (o, i) {
       var c = DS.ciljObroka(o);
       h += '<tr>' +
-        '<td>' + inp('obroci.' + i + '.naziv', o.naziv, { cls: 'b' }) + '</td>' +
+        '<td>' + ta('obroci.' + i + '.naziv', o.naziv, { cls: 'b' }) + '</td>' +
         '<td>' + inp('obroci.' + i + '.vreme', o.vreme, { ph: 'npr. doručak' }) + '</td>' +
         '<td class="num">' + inp('obroci.' + i + '.ciljP', fmt(o.ciljP), { num: true, cls: 'num' }) + '</td>' +
         '<td class="num">' + inp('obroci.' + i + '.ciljM', fmt(o.ciljM), { num: true, cls: 'num' }) + '</td>' +
         '<td class="num">' + inp('obroci.' + i + '.ciljUH', fmt(o.ciljUH), { num: true, cls: 'num' }) + '</td>' +
         '<td class="num calc" data-calc="obrok:' + i + ':kcal">' + c.kcal + '</td>' +
-        '<td>' + inp('obroci.' + i + '.napomena', o.napomena) + '</td>' +
+        '<td>' + ta('obroci.' + i + '.napomena', o.napomena) + '</td>' +
         '<td class="rowtools">' +
           btn('gore-obrok', '↑', { data: ' data-i="' + i + '"' }) +
           btn('dole-obrok', '↓', { data: ' data-i="' + i + '"' }) +
@@ -169,7 +171,7 @@ window.UI = (function () {
       '<td class="num" data-calc="zbir:m">'  + fmt(z.m)  + '</td>' +
       '<td class="num" data-calc="zbir:uh">' + fmt(z.uh) + '</td>' +
       '<td class="num" data-calc="zbir:kcal">' + z.kcal + '</td>' +
-      '<td colspan="2" data-calc="zbir:ocena">' + ocenaZbira(z, d) + '</td>' +
+      '<td colspan="2" class="no-print" data-calc="zbir:ocena">' + ocenaZbira(z, d) + '</td>' +
     '</tr>';
 
     h += '</tbody></table>';
@@ -196,7 +198,7 @@ window.UI = (function () {
 
     h += '<div class="card-head">' +
       '<div class="grow"><h3 class="blk">' +
-        inp('obroci.' + i + '.naziv', o.naziv, { cls: 'big' }) +
+        ta('obroci.' + i + '.naziv', o.naziv, { cls: 'big' }) +
       '</h3></div>' +
       '<div class="tools">' +
         btn('dodaj-varijantu', '+ varijanta', { cls: 'add', data: ' data-i="' + i + '"' }) +
@@ -204,16 +206,39 @@ window.UI = (function () {
       '</div>' +
     '</div>';
 
+    /* Vreme/napomena su editabilni ovde direktno (isti podaci kao u
+       tabeli "Raspored obroka" gore) - ne mora da se skroluje do vrha
+       da bi se doterali. napomeneDodatne je otvorena lista - "+ napomena"
+       dodaje još jednu liniju kad zatreba, nije obavezno popunjena.
+       Stari planovi bez ovog polja tretiraju se kao prazna lista. */
+    var dodatne = o.napomeneDodatne || [];
     h += '<div class="note"><span class="lbl">Ciljevi obroka</span>' +
       '<b>' + fmt(c.p) + ' g proteina &nbsp;·&nbsp; ' + fmt(c.m) + ' g masti &nbsp;·&nbsp; ' +
       fmt(c.uh) + ' g ugljenih hidrata &nbsp;·&nbsp; ' + c.kcal + ' kcal</b>' +
-      (o.vreme ? '<br>Okvirno vreme: ' + esc(o.vreme) : '') +
-      (o.napomena ? '<br>' + esc(o.napomena) : '') +
+      '<div class="obrok-vreme"><b>Okvirno vreme:</b> ' +
+        inp('obroci.' + i + '.vreme', o.vreme, { ph: 'npr. doručak' }) +
+      '</div>' +
+      ta('obroci.' + i + '.napomena', o.napomena, { ph: 'Napomena uz ovaj obrok…' });
+    dodatne.forEach(function (x, k) {
+      h += '<div class="obrok-napomena-red">' +
+        ta('obroci.' + i + '.napomeneDodatne.' + k, x) +
+        btn('obrisi-napomenu-obroka', '×', { cls: 'danger no-print', data: ' data-i="' + i + '" data-k="' + k + '"' }) +
+      '</div>';
+    });
+    h += '<div class="no-print" style="margin-top:4px">' +
+      btn('dodaj-napomenu-obroka', '+ napomena', { cls: 'add', data: ' data-i="' + i + '"' }) +
     '</div>';
+    h += '</div>';
 
     o.varijante.forEach(function (v, j) {
       h += varijanta(v, i, j, c);
     });
+
+    /* + varijanta i na dnu liste - kad ima vise varijanti sa sastojcima
+       i pripremom, ne mora da se skroluje nazad do vrha kartice */
+    h += '<div class="no-print" style="margin:6px 0 2px">' +
+      btn('dodaj-varijantu', '+ varijanta', { cls: 'add', data: ' data-i="' + i + '"' }) +
+    '</div>';
 
     h += '</section>';
     return h;
@@ -229,7 +254,7 @@ window.UI = (function () {
 
     h += '<div class="v-head">' +
       '<span class="v-num">Varijanta ' + (j + 1) + '</span>' +
-      '<div class="grow">' + inp(base + '.naziv', v.naziv, { cls: 'b', ph: 'Naziv jela' }) + '</div>' +
+      '<div class="grow">' + ta(base + '.naziv', v.naziv, { cls: 'b', ph: 'Naziv jela' }) + '</div>' +
       '<div class="tools">' +
         btn('uskladi', '⟳ uskladi gramaže', {
           cls: 'add', title: 'Automatski preračunaj gramaže da pogode cilj obroka',
@@ -245,37 +270,54 @@ window.UI = (function () {
 
     h += '<div class="v-body">';
 
-    /* --- sastojci --- */
-    h += '<table class="t"><thead><tr>' +
+    /* --- sastojci ---
+       Tabela namerno drzana na 8 kolona (bilo 12) - tri rucna P/M/UH i tri
+       izracunata P/M/UH su svaka spojena u JEDNU kolonu (grupa od 3 uska
+       polja/broja razdvojena kosom crtom), inace se na sirini paper-a
+       (~A4) sve toliko stiska da se rowtools (dugme za brisanje) gura
+       van vidljivog dela i deluje kao da brisanje ne postoji. Tabela je
+       uz to umotana u .tbl-wrap sa overflow-x:auto kao sigurnosna mreza. */
+    h += '<div class="tbl-wrap"><table class="t"><thead><tr>' +
       '<th>Sastojak</th>' +
       '<th class="no-print">Namirnica iz baze</th>' +
+      '<th class="no-print" title="Popuni SAMO ako namirnica nije u bazi - makroi na 100g (redosled P / M / UH)">na 100g</th>' +
       '<th class="num">Gramaža</th><th>Jed.</th>' +
-      '<th class="num no-print">P</th><th class="num no-print">M</th><th class="num no-print">UH</th>' +
+      '<th class="no-print" title="Izračunato: P / M / UH za ovu gramažu">P / M / UH</th>' +
       '<th>Napomena</th><th class="rowtools"></th>' +
     '</tr></thead><tbody>';
 
     v.sastojci.forEach(function (s, k) {
       var sb = base + '.sastojci.' + k;
       var sm = DS.makroiSastojka(s);
+      var p100 = s.per100 || {};
+      var mozeUBazu = !s.foodId && s.naziv && (p100.p || p100.m || p100.uh);
+      var lock = sm.poznato ? '' : ' locked';
       h += '<tr>' +
-        '<td>' + inp(sb + '.naziv', s.naziv, { ph: 'naziv sastojka' }) + '</td>' +
+        '<td>' + ta(sb + '.naziv', s.naziv, { ph: 'naziv sastojka' }) + '</td>' +
         '<td class="no-print">' + selNamirnice(sb + '.foodId', s.foodId) + '</td>' +
+        '<td class="no-print"><span class="tri">' +
+          inp(sb + '.per100.p', p100.p ? fmt(p100.p) : '', { num: true, cls: 'num mini', ph: 'P' }) +
+          inp(sb + '.per100.m', p100.m ? fmt(p100.m) : '', { num: true, cls: 'num mini', ph: 'M' }) +
+          inp(sb + '.per100.uh', p100.uh ? fmt(p100.uh) : '', { num: true, cls: 'num mini', ph: 'UH' }) +
+        '</span></td>' +
         '<td class="num">' + inp(sb + '.gramaza', fmt(s.gramaza), { num: true, cls: 'num' }) + '</td>' +
         '<td>' + inp(sb + '.jedinica', s.jedinica, { cls: 'mid' }) + '</td>' +
-        '<td class="num no-print calc' + (sm.poznato ? '' : ' locked') + '" data-calc="sast:' + i + ':' + j + ':' + k + ':p">' +
-          (sm.poznato ? fmt(sm.p) : '–') + '</td>' +
-        '<td class="num no-print calc' + (sm.poznato ? '' : ' locked') + '" data-calc="sast:' + i + ':' + j + ':' + k + ':m">' +
-          (sm.poznato ? fmt(sm.m) : '–') + '</td>' +
-        '<td class="num no-print calc' + (sm.poznato ? '' : ' locked') + '" data-calc="sast:' + i + ':' + j + ':' + k + ':uh">' +
-          (sm.poznato ? fmt(sm.uh) : '–') + '</td>' +
-        '<td>' + inp(sb + '.napomena', s.napomena, { ph: '' }) + '</td>' +
+        '<td class="no-print calc' + lock + '">' +
+          '<span data-calc="sast:' + i + ':' + j + ':' + k + ':p">' + (sm.poznato ? fmt(sm.p) : '–') + '</span> / ' +
+          '<span data-calc="sast:' + i + ':' + j + ':' + k + ':m">' + (sm.poznato ? fmt(sm.m) : '–') + '</span> / ' +
+          '<span data-calc="sast:' + i + ':' + j + ':' + k + ':uh">' + (sm.poznato ? fmt(sm.uh) : '–') + '</span>' +
+        '</td>' +
+        '<td>' + ta(sb + '.napomena', s.napomena, { ph: '' }) + '</td>' +
         '<td class="rowtools">' +
+          (mozeUBazu
+            ? btn('u-bazu-namirnica', '↓ baza', { title: 'Sačuvaj kao namirnicu u bazi, za buduće planove', data: ' data-i="' + i + '" data-j="' + j + '" data-k="' + k + '"' })
+            : '') +
           btn('obrisi-sastojak', '×', { cls: 'danger', data: ' data-i="' + i + '" data-j="' + j + '" data-k="' + k + '"' }) +
         '</td>' +
       '</tr>';
     });
 
-    h += '</tbody></table>';
+    h += '</tbody></table></div>';
     h += '<div class="no-print" style="margin:4px 0 2px">' +
       btn('dodaj-sastojak', '+ sastojak', { cls: 'add', data: ' data-i="' + i + '" data-j="' + j + '"' }) +
     '</div>';
@@ -354,6 +396,7 @@ window.UI = (function () {
 
   function render() {
     var h = '<div class="paper">';
+    h += datalistNamirnica();
     h += zaglavlje();
     h += sekcijaKlijent();
     h += sekcijaCiljevi();

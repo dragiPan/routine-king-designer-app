@@ -92,6 +92,27 @@
       if (s) s.per100 = null;
       UI.osveziRacun(); cuvaj();
       return;
+    } else if (tip === 'foodsearch') {
+      /* input + datalist umesto select-a - kucanje se poredi sa nazivom
+         namirnice. Tacno poklapanje (i klik na predlog iz datalist-a daje
+         tacno poklapanje) odmah postavlja foodId. Napustanje polja
+         (change/blur) dodatno pokusava fazi-pogadjanje (kao pri uvozu),
+         za slucaj sitne razlike u kucanju - i "zalepi" polje na tacan naziv. */
+      var upit = (val || '').trim();
+      var poklapanje = upit
+        ? IO.sveNamirnice().filter(function (f) { return f.naziv.toLowerCase() === upit.toLowerCase(); })[0]
+        : null;
+      if (!poklapanje && upit && e.type === 'change') {
+        var pogId = IO.pogodiNamirnicu(upit);
+        if (pogId) poklapanje = DS.nadjiNamirnicu(pogId);
+      }
+      var bezF = path.replace(/\.foodId$/, '');
+      var sF = getByPath(plan, bezF);
+      setByPath(plan, path, poklapanje ? poklapanje.id : null);
+      if (sF && poklapanje) sF.per100 = null;
+      if (e.type === 'change' && poklapanje) el.value = poklapanje.naziv;
+      UI.osveziRacun(); cuvaj();
+      return;
     }
 
     setByPath(plan, path, val);
@@ -144,6 +165,15 @@
       case 'dole-obrok':
         if (i >= plan.obroci.length - 1) return;
         snapshot(); pomeri(plan.obroci, i, i + 1); break;
+
+      case 'dodaj-napomenu-obroka':
+        snapshot();
+        if (!o.napomeneDodatne) o.napomeneDodatne = [];
+        o.napomeneDodatne.push('');
+        break;
+
+      case 'obrisi-napomenu-obroka':
+        snapshot(); o.napomeneDodatne.splice(k, 1); break;
 
       /* --- varijante --- */
       case 'dodaj-varijantu':
@@ -205,6 +235,19 @@
 
       case 'obrisi-sastojak':
         snapshot(); v.sastojci.splice(k, 1); break;
+
+      case 'u-bazu-namirnica':
+        var sast = v.sastojci[k];
+        if (!sast || !sast.per100) return;
+        IO.sacuvajNamirnicu({
+          naziv: sast.naziv, grupa: 'Ostalo',
+          p: sast.per100.p, m: sast.per100.m, uh: sast.per100.uh
+        });
+        snapshot();
+        sast.foodId = IO.mojeNamirnice()[0].id;
+        sast.per100 = null;
+        toast('Sačuvano u bazu namirnica: ' + sast.naziv);
+        break;
 
       /* --- koraci --- */
       case 'dodaj-korak':
@@ -340,15 +383,18 @@
       '<button class="btn primary" data-nov-sablon>Sacuvaj trenutni plan kao sablon</button>');
   }
 
-  /* ---------- BIBLIOTEKA ---------- */
+  /* ---------- BIBLIOTEKA JELA ---------- */
 
   function otvoriBiblioteku(ciljObrok) {
     var b = IO.biblioteka();
-    var h = '<p class="hint">Biblioteka pojedinacnih jela. Sacuvaj varijantu jednom, koristi je kod svakog buduceg klijenta.</p>';
-    h += '<div class="list">';
+    var h = '<p class="hint">Biblioteka pojedinacnih jela. Sacuvaj varijantu jednom (ili je uvezi iz JSON-a), ' +
+            'koristi je kod svakog buduceg klijenta. Ponovno "↓ sačuvaj" pod istim nazivom je ažurira.</p>';
+    h += '<input class="f" id="bibJelaFilter" type="text" placeholder="Pretraži po nazivu ili obroku…" style="margin-bottom:10px">';
+    h += '<div class="list" id="bibJelaLista">';
     if (!b.length) h += '<div class="empty">Biblioteka je prazna. Klikni "↓ sacuvaj" na bilo kojoj varijanti.</div>';
     b.forEach(function (x) {
-      h += '<div class="row">' +
+      var pretraga = (x.naziv + ' ' + (x.oznaka || '')).toLowerCase();
+      h += '<div class="row" data-pretraga="' + UI.esc(pretraga) + '">' +
         '<div class="grow"><b>' + UI.esc(x.naziv) + '</b>' +
           '<div class="meta">' + UI.esc(x.oznaka || '') + ' · ' +
             UI.fmt(x.makroi.p) + ' P / ' + UI.fmt(x.makroi.m) + ' M / ' +
@@ -361,6 +407,66 @@
     });
     h += '</div>';
     modal('Biblioteka jela', h);
+  }
+
+  function filtrirajListu(inputEl, listaEl) {
+    var q = (inputEl.value || '').trim().toLowerCase();
+    var redovi = listaEl.querySelectorAll('.row');
+    for (var i = 0; i < redovi.length; i++) {
+      var r = redovi[i];
+      r.hidden = !!q && r.getAttribute('data-pretraga').indexOf(q) === -1;
+    }
+  }
+
+  /* ---------- BIBLIOTEKA NAMIRNICA ---------- */
+
+  function otvoriNamirnice() {
+    var b = IO.sveNamirnice();
+    var h = '<p class="hint">Ugrađena baza + namirnice koje si ti dodao (ručno ovde, uvozom JSON-a, ili dugmetom ' +
+            '"↓ baza" na sastojku). Sve je direktno editabilno ispod - i ugrađene (izmena se čuva kao zakrpa, ' +
+            '"vrati original" je poništava).</p>';
+    h += '<input class="f" id="namFilter" type="text" placeholder="Pretraži po nazivu ili grupi…" style="margin-bottom:10px">';
+
+    h += '<div class="grid3" style="margin-bottom:8px">' +
+      '<div class="field"><label>Naziv</label><input type="text" id="nNaziv"></div>' +
+      '<div class="field"><label>Grupa</label><input type="text" id="nGrupa" value="Ostalo"></div>' +
+      '<div class="field"><label>Kom = koliko g (opciono)</label><input type="number" id="nKom"></div>' +
+    '</div>' +
+    '<div class="grid3" style="margin-bottom:8px">' +
+      '<div class="field"><label>Proteini /100g</label><input type="number" id="nP"></div>' +
+      '<div class="field"><label>Masti /100g</label><input type="number" id="nM"></div>' +
+      '<div class="field"><label>UH /100g</label><input type="number" id="nUH"></div>' +
+    '</div>' +
+    '<button class="btn primary" data-dodaj-namirnicu style="margin-bottom:14px">+ dodaj namirnicu</button>';
+
+    h += '<div class="list" id="namLista">';
+    if (!b.length) h += '<div class="empty">Baza je prazna.</div>';
+    b.forEach(function (x) {
+      var pretraga = (x.naziv + ' ' + x.grupa).toLowerCase();
+      var oznaka = x.moja ? 'tvoja' : (x.izmenjena ? 'ugrađena, izmenjena' : 'ugrađena');
+      /* SVAKA namirnica je direktno editabilna ovde - i tvoje i ugradjene
+         (19.08.2026, ranije su ugradjene bile samo za čitanje). Izmena
+         ugradjene se čuva kao zakrpa preko id-a (foods.js se ne može
+         prepisivati iz browsera), "vrati original" je briše. Čuva se na
+         svaku izmenu, bez re-otvaranja modala, da ne izgubiš fokus dok
+         kucaš. */
+      h += '<div class="row" data-pretraga="' + UI.esc(pretraga) + '">' +
+        '<div class="grow">' +
+          '<input class="f b" type="text" data-edit-nam="' + x.id + '" data-polje="naziv" value="' + UI.esc(x.naziv) + '">' +
+          '<div class="meta tri-meta">' +
+            '<input class="f mini" type="text" data-edit-nam="' + x.id + '" data-polje="grupa" value="' + UI.esc(x.grupa) + '"> ·' +
+            '<input class="f mini num" type="number" data-edit-nam="' + x.id + '" data-polje="p" value="' + UI.fmt(x.p) + '"> P /' +
+            '<input class="f mini num" type="number" data-edit-nam="' + x.id + '" data-polje="m" value="' + UI.fmt(x.m) + '"> M /' +
+            '<input class="f mini num" type="number" data-edit-nam="' + x.id + '" data-polje="uh" value="' + UI.fmt(x.uh) + '"> UH na 100g · ' + oznaka +
+          '</div>' +
+        '</div>' +
+        (x.moja
+          ? '<button class="mini danger" data-obrisi-namirnicu="' + x.id + '">×</button>'
+          : (x.izmenjena ? '<button class="mini" data-vrati-namirnicu="' + x.id + '">vrati original</button>' : '')) +
+      '</div>';
+    });
+    h += '</div>';
+    modal('Biblioteka namirnica', h);
   }
 
   /* ---------- KLIJENTI ---------- */
@@ -479,6 +585,28 @@
     var ob = t.getAttribute('data-obrisi-bib');
     if (ob) { IO.obrisiIzBiblioteke(ob); otvoriBiblioteku(); return; }
 
+    /* biblioteka namirnica */
+    if (t.hasAttribute('data-dodaj-namirnicu')) {
+      var nn = modalBox.querySelector('#nNaziv').value.trim();
+      if (!nn) return toast('Unesi naziv namirnice', true);
+      IO.sacuvajNamirnicu({
+        naziv: nn,
+        grupa: modalBox.querySelector('#nGrupa').value.trim() || 'Ostalo',
+        p: DS.n(modalBox.querySelector('#nP').value),
+        m: DS.n(modalBox.querySelector('#nM').value),
+        uh: DS.n(modalBox.querySelector('#nUH').value),
+        kom: DS.n(modalBox.querySelector('#nKom').value) || undefined
+      });
+      toast('Namirnica dodata: ' + nn);
+      UI.render();
+      otvoriNamirnice();
+      return;
+    }
+    var on = t.getAttribute('data-obrisi-namirnicu');
+    if (on) { IO.obrisiNamirnicu(on); UI.render(); otvoriNamirnice(); return; }
+    var vn = t.getAttribute('data-vrati-namirnicu');
+    if (vn) { IO.obrisiPreklapanjeNamirnice(vn); UI.render(); otvoriNamirnice(); return; }
+
     /* klijenti */
     if (t.hasAttribute('data-sacuvaj-klijenta')) {
       if (!plan.klijent.ime) return toast('Prvo unesi ime klijenta', true);
@@ -565,6 +693,7 @@
       case 'izvoz':      IO.izvoziPlan(plan); toast('JSON preuzet'); break;
       case 'sabloni':    otvoriSablone(); break;
       case 'biblioteka': otvoriBiblioteku(); break;
+      case 'namirnice':  otvoriNamirnice(); break;
       case 'klijenti':   otvoriKlijente(); break;
       case 'provera':
         var up = DS.upozorenja(plan);
@@ -620,6 +749,17 @@
 
     document.querySelector('.toolbar').addEventListener('click', naToolbar);
     modalBg.addEventListener('click', naKlikModal);
+    modalBg.addEventListener('input', function (e) {
+      if (e.target.id === 'bibJelaFilter') filtrirajListu(e.target, modalBox.querySelector('#bibJelaLista'));
+      if (e.target.id === 'namFilter') filtrirajListu(e.target, modalBox.querySelector('#namLista'));
+      var editId = e.target.getAttribute && e.target.getAttribute('data-edit-nam');
+      if (editId) {
+        var polje = e.target.getAttribute('data-polje');
+        var izmena = {}; izmena[polje] = e.target.value;
+        IO.azurirajNamirnicu(editId, izmena);
+        UI.render();
+      }
+    });
 
     document.addEventListener('keydown', function (e) {
       if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !e.shiftKey) { e.preventDefault(); undo(); }

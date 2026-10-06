@@ -31,7 +31,10 @@
   --sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
 
   --radius: 6px;
-  --paper-w: 210mm;
+  /* Sirim od stvarnog A4 (210mm) na ekranu - vise prostora za citanje/
+     uredjivanje. Stampa ovo ignorise (print.css resetuje .paper na
+     width:auto i @page sam odredjuje A4), pa PDF ostaje nepromenjen. */
+  --paper-w: min(94vw, 1400px);
   --paper-pad: 15mm;
 }
 
@@ -561,6 +564,7 @@ textarea.paste:focus { outline: 2px solid var(--accent); border-color: var(--acc
   border-bottom: 1px solid var(--line-2);
   font-size: 13px;
 }
+.list .row[hidden] { display: none; }
 .list .row:last-child { border-bottom: none; }
 .list .row:hover { background: var(--soft); }
 .list .row .grow { flex: 1; min-width: 0; }

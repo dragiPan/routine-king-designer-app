@@ -8,6 +8,19 @@ window.WS = (function () {
 
   function uid() { return 'x' + Math.random().toString(36).slice(2, 9); }
 
+  /* Podrazumevani tekst pravila o pauzi (19.08.2026) - i dalje JEDNO
+     fiksno mesto po planu, ne polje po vežbi svuda, ali sad izmenjivo
+     ako trener hoće da ga prilagodi za konkretnog klijenta. Stari
+     planovi sačuvani pre ovoga nemaju `napomenaPauza` polje - render
+     ga tada prikazuje kao podrazumevani tekst dok se prvi put ne
+     izmeni (vidi napomenaPauza() u ui.js). */
+  var PAUZA_DEFAULT =
+    'Uvek minimum 2 minuta - važi i pri unilateralnim vežbama, znači 2 min i ' +
+    'između strana (leva/desna ruka ili noga). U praksi pauza treba da traje ' +
+    'onoliko koliko ti treba da umor ne utiče na radnu seriju - može biti i ' +
+    '5+ minuta ako osećaš da ti treba, cilj je otkaz ili približan otkaz mišića, ' +
+    'ne brzina treninga.';
+
   function n(v, def) {
     var x = parseFloat(String(v == null ? '' : v).replace(',', '.'));
     return isFinite(x) ? x : (def === undefined ? 0 : def);
@@ -55,13 +68,11 @@ window.WS = (function () {
       fokus: '',
       dan: '',
       vezbe: [prazanaVezba(1)],
-      feedback: [
-        'Kako se trening osećao (1-10)',
-        'Bol ili nelagoda (DA/NE i opis)',
-        'Vežba na kojoj si imala poteškoća sa izvedbom',
-        'Odrađen ceo trening (DA/NE)',
-        'Dodatna napomena treneru'
-      ]
+      /* Namerno bez podrazumevanih pitanja (19.08.2026) - feedback pitanja
+         piše bot po klijentu (BOT-PROMPT.md pravilo 6), ili ih trener sam
+         doda dugmetom "+ pitanje" kad zatreba. Generička lista ovde bi se
+         tiho pojavljivala na svakom ručno dodatom treningu. */
+      feedback: []
     };
   }
 
@@ -83,6 +94,7 @@ window.WS = (function () {
         { dan: 'Nedelja',    trening: 'Odmor',     fokus: '', napomena: '' }
       ],
       zagrevanje: [''],
+      napomenaPauza: PAUZA_DEFAULT,
       treninzi: [prazanTrening(1), prazanTrening(2), prazanTrening(3)],
       pravilaProgresije: [],
       primerProgresije: [],
@@ -167,65 +179,6 @@ window.WS = (function () {
       radnePoTreningu: radne,
       radneUkupno: radne.reduce(function (a, b) { return a + b; }, 0)
     };
-  }
-
-  /* ============================================================
-     DUPLA PROGRESIJA  (alat za trenera, ne ide u PDF klijenta)
-
-     Pravila su tvoja, iz plana:
-       - krece se od kilaze za 8 ponavljanja (1. serija RPE 7, 2. RPE 8)
-       - svaki trening +1 ponavljanje, ista kilaza, do gornje granice
-       - kad SVE serije pogode gornju granicu a RPE nije presao 8 -> dize se kilaza
-       - slozene +2.5 kg, izolacije najmanji moguci skok
-       - sa novom kilazom ponavljanja padaju na donju granicu
-       - ako je serija presla RPE 8 -> ista kilaza jos jedan trening
-     ============================================================ */
-
-  function sledeciKorak(vezba, unos) {
-    var r = raspon((vezba.serije[0] || {}).ponavljanja || '8-12');
-    var kgSad = n(unos.kg);
-    var pon = (unos.ponavljanja || []).map(function (x) { return n(x); })
-                                      .filter(function (x) { return x > 0; });
-    var rpe = n(unos.rpe, 0);
-
-    if (!kgSad || !pon.length) {
-      return { akcija: 'nedovoljno', kg: kgSad, ciljPonavljanja: r.min,
-               obrazlozenje: 'Upiši kilažu i odrađena ponavljanja.' };
-    }
-
-    var najmanje = Math.min.apply(null, pon);
-    var skok = n(vezba.skok, vezba.slozena ? 2.5 : 2.5);
-
-    if (rpe > 8) {
-      return {
-        akcija: 'ponovi', kg: kgSad, ciljPonavljanja: najmanje,
-        obrazlozenje: 'RPE ' + rpe + ' je preko 8. Ista kilaža i isti cilj još jedan trening.'
-      };
-    }
-
-    if (najmanje >= r.max) {
-      return {
-        akcija: 'dizi', kg: kg(kgSad + skok), ciljPonavljanja: r.min,
-        obrazlezenjeSkok: skok,
-        obrazlozenje: 'Sve serije su na ' + r.max + ' uz RPE do 8. Kilaža ide +' +
-                      skok + ' kg, ponavljanja padaju na ' + r.min + '.'
-      };
-    }
-
-    return {
-      akcija: 'dodaj', kg: kgSad, ciljPonavljanja: najmanje + 1,
-      obrazlozenje: 'Ista kilaža, cilj ' + (najmanje + 1) + ' ponavljanja u svakoj seriji.'
-    };
-  }
-
-  /* primeni predlog na vezbu: upisi novi cilj u serije */
-  function primeni(vezba, korak) {
-    if (korak.akcija === 'nedovoljno') return false;
-    vezba.serije.forEach(function (s) {
-      s.ponavljanja = String(korak.ciljPonavljanja);
-      s.kg = korak.kg ? String(korak.kg) : s.kg;
-    });
-    return true;
   }
 
   /* ============================================================
@@ -314,9 +267,9 @@ window.WS = (function () {
     prazanaVezba: prazanaVezba, prazanaSerija: prazanaSerija,
     nadjiVezbu: nadjiVezbu, izBiblioteke: izBiblioteke,
     serijaUTreningu: serijaUTreningu, volumen: volumen,
-    sledeciKorak: sledeciKorak, primeni: primeni,
     deload: deload, devolume: devolume,
-    upozorenja: upozorenja
+    upozorenja: upozorenja,
+    pauzaDefault: PAUZA_DEFAULT
   };
 
 })();

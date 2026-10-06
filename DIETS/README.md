@@ -29,7 +29,8 @@ Sve se čuva automatski u browseru. Zatvoriš prozor, otvoriš sutra - plan je t
 | **Uvoz** | Nalepi JSON ili tekst i napravi ceo plan odjednom |
 | **Izvoz JSON** | Snimi plan kao `.json` fajl (bekap, slanje, arhiva) |
 | **Šabloni** | Sačuvaj ceo plan kao šablon i pozovi ga za sledećeg klijenta |
-| **Biblioteka jela** | Pojedinačna jela koja se ponavljaju - sačuvaj jednom, ubaci svuda |
+| **Biblioteka jela** | Pojedinačna jela koja se ponavljaju - sačuvaj jednom, ubaci svuda. Pretraga/filter u prozoru; ponovno "↓ sačuvaj" pod istim nazivom AŽURIRA postojeće jelo (ne pravi duplikat) |
+| **Biblioteka namirnica** | Ugrađena baza + tvoje dodate namirnice - pretraga/filter, ručno dodavanje. Uvoz JSON-a i dugme "↓ baza" na sastojku ovde takođe automatski čuvaju namirnice koje nisu bile u bazi |
 | **Klijenti** | Spisak klijenata sa njihovim planovima |
 | **Provera** | Spisak onoga što fali ili jako odstupa od cilja |
 | **← Vrati** | Undo (Ctrl+Z) |
@@ -56,6 +57,13 @@ Na svakoj **varijanti**:
   izvora masti - dobiješ crveno upozorenje sa brojkama, a ne tih pogrešan rezultat.
 - `U biblioteku` - sačuvaj ovo jelo za kasnije
 - `Kopiraj` - dupliraj pa menjaj
+
+Na svakom **sastojku**: ako namirnica nije u bazi (padajuća lista pokazuje
+"(ručno, bez baze)"), upiši makroe ručno u kolone **P/100g M/100g UH/100g**
+(19.08.2026) - dizajner ih koristi za računicu isto kao da je namirnica
+iz baze. Kad su ti kolone popunjene, pojavi se dugme **`↓ baza`** koje tu
+namirnicu trajno snima u Biblioteku namirnica, pa je sledeći put prepoznaje
+sama (i po nazivu, pri uvozu JSON-a, i u padajućoj listi).
 
 **Alati** (dugme pored dnevnih ciljeva):
 
@@ -122,6 +130,6 @@ cd _REFERENCA
 node test-diet.js
 ```
 
-41 provere nad stvarnim receptima iz tvog Excela - kalorije, uvoz, prepoznavanje
+53 provere nad stvarnim receptima iz tvog Excela - kalorije, uvoz, prepoznavanje
 namirnica, usklađivanje gramaža, diet break, refeed, JSON kružni tok.
 Pokreni posle svake izmene u `js/foods.js` ili `js/state.js`.

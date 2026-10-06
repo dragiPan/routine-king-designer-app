@@ -197,11 +197,12 @@ function napraviLazniAppsScript() {
         whenFormulaSatisfied: function (f) { pravilo.formula = f; return this; },
         setBackground: function (c) { pravilo.pozadina = c; return this; },
         setFontColor: function (c) { pravilo.boja = c; return this; },
+        setBold: function (b) { pravilo.podebljano = b; return this; },
         setRanges: function (r) { pravilo.rasponi = r; return this; },
         build: function () { return pravilo; }
       };
     },
-    BorderStyle: { SOLID: 'SOLID' },
+    BorderStyle: { SOLID: 'SOLID', SOLID_MEDIUM: 'SOLID_MEDIUM', SOLID_THICK: 'SOLID_THICK' },
     newDataValidation: function () {
       return {
         _opseg: null,

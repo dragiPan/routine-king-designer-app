@@ -66,14 +66,12 @@ Svako polje se klikne i kuca. Dugmići uz svaki red:
 | `⧉` | kopiraj vežbu ispod (sa svim serijama i izvedbom) |
 | `↓ sačuvaj` | pošalji vežbu u biblioteku, za sledeći put |
 
-### Po vežbi postoje još tri dugmeta
+### Po vežbi postoji još jedno dugme
 
 **`grupe`** - koje mišićne grupe vežba puni i sa kojim udelom.
 Udeo `1` znači da se sve serije broje toj grupi, `0.5` da se broji pola.
 Primer: rumunsko mrtvo dizanje → gluteus `1`, zadnja loža `0.5`.
 Tu se podešava i skok kilaže i da li je vežba složena.
-
-**`progresija`** - kalkulator, opisan niže.
 
 **`alati`** (na nivou treninga) - deload i devolume.
 
@@ -91,33 +89,19 @@ stvarno ih je bilo 11 - sam sheet je to protivrečio u ćeliji
 
 ---
 
-## Progresija - trenerski alat
+### Zašto KG i Odrađeno više ne postoje u PDF-u
 
-Dugme **`progresija`** na svakoj vežbi. **Ne ide u PDF.**
+Otkad postoji Google tabela za klijenta (vidi niže), klijentkinja upisuje KG
+i Odrađeno uživo tamo - nema smisla da fiksan, odštampan dokument i dalje
+nudi te dve kolone (19.08.2026, ranije su bile prazne linije u PDF-u sa
+oznakom *(upisuješ ti)*, sad ih PDF uopšte ne prikazuje).
 
-Uneseš šta je klijentkinja stvarno odradila prošli trening - kilažu, ponavljanja
-po svakoj seriji, najviši RPE - i alat kaže šta je sledeći cilj, po tvojim
-pravilima:
-
-| Situacija | Predlog |
-|---|---|
-| RPE preko 8 | ista kilaža, isti cilj još jedan trening |
-| sve serije na gornjoj granici, RPE do 8 | **+ skok kilaže**, ponavljanja padaju na donju granicu |
-| inače | ista kilaža, cilj = najslabija serija + 1 ponavljanje |
-
-Složene vežbe idu `+2.5 kg`, izolacije onoliko koliko mašina dozvoljava
-(podešava se u `grupe`).
-
-Dugme **Izračunaj i upiši u plan** primeni predlog na sve serije te vežbe i
-zapiše unos u dnevnik, da sledeći put imaš istoriju pred sobom.
-
-### Zašto su kolone KG i Odrađeno prazne u PDF-u
-
-Zato što ih klijentkinja popunjava rukom u teretani - to je tvoja
-autoregulacija. U PDF-u stoje kao prazne linije sa oznakom *(upisuješ ti)*.
-
-Kalkulator je odvojen baš zato da bi PDF ostao prazan. Ako se ikad pojavi
-upisana kilaža u PDF-u koju nisi ti stavio - to je greška, javi.
+**19.08.2026 - trenerski kalkulator duple progresije je uklonjen** (dugme
+`progresija` na svakoj vežbi, plus dnevnik istorije po klijentu/vežbi). Isti
+posao - šta je klijentkinja odradila i šta ide sledeće - sad radi kolona
+**Status** u Google tabeli, uživo, bez ručnog prekucavanja u drugi alat.
+Ostavljena redundanca bi značila da postoje dva mesta koja mogu da se
+razminu; sheet je izvor istine za sve što se tiče kilaže/RPE tokom bloka.
 
 ---
 
@@ -140,16 +124,16 @@ Moj disk / DPX Klijenti / <Ime klijenta> / DPX - <Ime> - Trening - 2026-08
 | Kartica | Šta je |
 |---|---|
 | **Uputstvo** | objašnjenje za klijentkinju, na srpskom; RPE, Status, Ciklus |
-| **Nedelja 1…N** | jedna po nedelji bloka; popunjava KG, Odrađeno, RPE, Napomenu, Ciklus |
+| **Nedelja 1…N** | jedna po nedelji bloka; popunjava KG, Odrađeno, RPE, Napomenu, Ciklus; ispod svakog treninga i Feedback |
 | **Merenja** | težina/koraci/san svaki dan; struk/kukovi jednom nedeljno |
 | **Grafikoni** | 5 grafikona merenja + napredak po vežbi sa poređenjem ciklusa |
 | **Podaci** | skrivena radna kartica, sažima sve nedelje za Grafikone |
 
 Kolona **Status** se popunjava sama iz **prve serije** vežbe (dogovor
-16.08.2026 - ostale serije se namerno ne broje). To je namerno drugačije od
-dugmeta `progresija` u dizajneru, koje gleda sve serije koje mu ručno uneseš
-kad sedneš da pregledaš detaljnije. Tabela je za brz pregled uzgred, dugme
-za detaljan pregled kad ti zatreba.
+16.08.2026 - ostale serije se namerno ne broje), i ima 6 kategorija
+(19.08.2026, vidi `_REFERENCA/google/UPUTSTVO.md` za punu tabelu): Diži
+kilažu, Cilj X ponavljanja, Smanji intenzitet, Ponovi istu kilažu, Spusti
+kilažu, i - kod serija "do otkaza" - Kilaža je dobra.
 
 Kolona **Ciklus** - kućica po vežbi; kad je čekirana, ceo red te vežbe menja
 boju (ljubičasta). Ništa ne menja u planu, samo obeležava - kasnije se koristi
@@ -194,7 +178,7 @@ WORKOUTS/
     print.css         ← izgled na papiru
   js/
     exercises.js      ← biblioteka vežbi
-    state.js          ← računica (volumen, progresija, deload)
+    state.js          ← računica (volumen, deload, devolume)
     io.js             ← uvoz, izvoz, čuvanje
     ui.js             ← crtanje dokumenta
     main.js           ← povezivanje dugmadi
@@ -226,7 +210,7 @@ Trajno (da bude tu i posle brisanja podataka pregledača): dopiši je u
 U `css/app.css`, na vrhu:
 
 ```css
---accent: #E8590C;
+--accent: #E11D48;
 ```
 
 Promeniš tu jednu liniju i menja se svuda - i na ekranu i u PDF-u.
@@ -236,7 +220,7 @@ Promeniš tu jednu liniju i menja se svuda - i na ekranu i u PDF-u.
 ## Provera računice
 
 ```
-node ../_REFERENCA/test-trening.js    motor: volumen, progresija, deload
+node ../_REFERENCA/test-trening.js    motor: volumen, deload, devolume
 node ../_REFERENCA/test-render.js     prikaz: da sve izađe na papir
 node ../_REFERENCA/test-spec.js       da primeri iz SPEC.md stvarno rade
 ```

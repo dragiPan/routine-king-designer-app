@@ -8,8 +8,7 @@ window.IO = (function () {
     plan:     'dpx_trening_plan',
     sabloni:  'dpx_trening_sabloni',
     vezbe:    'dpx_trening_biblioteka_vezbi',
-    klijenti: 'dpx_trening_klijenti',
-    dnevnik:  'dpx_trening_dnevnik'
+    klijenti: 'dpx_trening_klijenti'
   };
 
   /* ---------- localStorage ---------- */
@@ -96,40 +95,6 @@ window.IO = (function () {
   }
   function obrisiKlijenta(id) {
     set(K.klijenti, klijenti().filter(function (x) { return x.id !== id; }));
-  }
-
-  /* ---------- dnevnik progresije (trenerska strana) ----------
-     Klijentkinja vraca kilazu i ponavljanja; ovde se to cuva po
-     klijentu + vezbi da bi kalkulator imao istoriju.            */
-
-  function dnevnik() { return get(K.dnevnik, {}); }
-
-  function upisiUDnevnik(imeKlijenta, nazivVezbe, unos) {
-    var d = dnevnik();
-    var kl = (imeKlijenta || 'bez imena').trim();
-    if (!d[kl]) d[kl] = {};
-    if (!d[kl][nazivVezbe]) d[kl][nazivVezbe] = [];
-    d[kl][nazivVezbe].unshift({
-      datum: unos.datum || danas(),
-      kg: unos.kg,
-      ponavljanja: unos.ponavljanja,
-      rpe: unos.rpe
-    });
-    d[kl][nazivVezbe] = d[kl][nazivVezbe].slice(0, 20);
-    set(K.dnevnik, d);
-    return d[kl][nazivVezbe];
-  }
-
-  function istorija(imeKlijenta, nazivVezbe) {
-    var d = dnevnik();
-    var kl = (imeKlijenta || 'bez imena').trim();
-    return (d[kl] && d[kl][nazivVezbe]) || [];
-  }
-
-  function obrisiDnevnik(imeKlijenta) {
-    var d = dnevnik();
-    delete d[(imeKlijenta || '').trim()];
-    set(K.dnevnik, d);
   }
 
   function danas() {
@@ -610,7 +575,6 @@ window.IO = (function () {
     mojeVezbe: mojeVezbe, sacuvajVezbu: sacuvajVezbu, obrisiVezbu: obrisiVezbu,
     sveVezbe: sveVezbe, pogodiVezbu: pogodiVezbu,
     klijenti: klijenti, sacuvajKlijenta: sacuvajKlijenta, obrisiKlijenta: obrisiKlijenta,
-    dnevnik: dnevnik, upisiUDnevnik: upisiUDnevnik, istorija: istorija, obrisiDnevnik: obrisiDnevnik,
     izvoziPlan: izvoziPlan, preuzmi: preuzmi,
     adresaSkripta: adresaSkripta, sacuvajAdresuSkripta: sacuvajAdresuSkripta,
     posaljiUSheets: posaljiUSheets,

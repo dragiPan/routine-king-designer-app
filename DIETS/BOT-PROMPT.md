@@ -113,7 +113,9 @@ Zbir `ciljP` po svim obrocima treba da da `ciljevi.proteini` (isto za masti i UH
 
 7. **`napomene` i izbor varijanti prilagodi konkretnom klijentu** - iskoristi alergije i „voli/ne voli" liste iz `klijent.napomene` da BIRAŠ stvarno jestive varijante za tog klijenta, ne generički meni koji ignoriše te podatke.
 
-8. **Vrati SAMO JSON**, bez teksta pre ili posle njega, bez markdown ograde ako te eksplicitno ne traže za nju.
+8. **Lice/obraćanje: prvo lice za trenera, drugo lice direktno za klijentkinju.** Kad rečenica pominje tebe (trenera), piši u prvom licu - "javi mi", ne "javi treneru". Kad se rečenica obraća klijentkinji, obraćaj joj se direktno u drugom licu, ne bezlično/treće lice ("klijentkinja treba da..."). Ovo važi za `klijent.napomene`, `obroci[].napomena` i slična polja koja klijentkinja čita u gotovom PDF-u.
+
+9. **Vrati SAMO JSON**, bez teksta pre ili posle njega, bez markdown ograde ako te eksplicitno ne traže za nju.
 
 ---
 

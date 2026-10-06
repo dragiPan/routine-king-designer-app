@@ -103,49 +103,7 @@ t('radne serije po treningu = zbir serija u vežbama',
     x === plan.treninzi[i].vezbe.reduce((a, v) => a + v.serije.length, 0)),
   vol.radnePoTreningu.join('/'));
 
-console.log('\n== 5. Dupla progresija ==');
-const v = plan.treninzi[0].vezbe[0];      // Leg press, složena
-console.log('   vežba: ' + v.naziv + '  (složena: ' + v.slozena + ', skok ' + v.skok + ' kg)');
-
-let k = WS.sledeciKorak(v, { kg: 40, ponavljanja: [8, 8], rpe: 8 });
-console.log('   40kg 8/8 RPE8  -> ' + k.akcija + ' ' + k.kg + 'kg x' + k.ciljPonavljanja);
-t('8/8 pri RPE 8 -> dodaj ponavljanje', k.akcija === 'dodaj', k.akcija);
-t('kilaža ostaje 40', k.kg === 40, k.kg);
-t('cilj 9', k.ciljPonavljanja === 9, k.ciljPonavljanja);
-
-k = WS.sledeciKorak(v, { kg: 40, ponavljanja: [12, 12], rpe: 8 });
-console.log('   40kg 12/12 RPE8 -> ' + k.akcija + ' ' + k.kg + 'kg x' + k.ciljPonavljanja);
-t('12/12 pri RPE 8 -> diži kilažu', k.akcija === 'dizi', k.akcija);
-t('složena +2.5 kg', k.kg === 42.5, k.kg);
-t('ponavljanja padaju na 8', k.ciljPonavljanja === 8, k.ciljPonavljanja);
-
-k = WS.sledeciKorak(v, { kg: 40, ponavljanja: [12, 12], rpe: 9 });
-console.log('   40kg 12/12 RPE9 -> ' + k.akcija + ' ' + k.kg + 'kg x' + k.ciljPonavljanja);
-t('RPE preko 8 -> ponovi istu kilažu', k.akcija === 'ponovi', k.akcija);
-t('kilaža se NE diže i pored 12/12', k.kg === 40, k.kg);
-
-k = WS.sledeciKorak(v, { kg: 40, ponavljanja: [12, 10], rpe: 8 });
-console.log('   40kg 12/10 RPE8 -> ' + k.akcija + ' ' + k.kg + 'kg x' + k.ciljPonavljanja);
-t('nisu SVE serije na 12 -> ne diže kilažu', k.akcija === 'dodaj', k.akcija);
-t('cilj se vodi po najslabijoj seriji (10+1=11)', k.ciljPonavljanja === 11, k.ciljPonavljanja);
-
-k = WS.sledeciKorak(v, { kg: '', ponavljanja: [], rpe: 8 });
-t('bez unosa -> traži podatke', k.akcija === 'nedovoljno', k.akcija);
-
-const izo = plan.treninzi[0].vezbe.find(x => !x.slozena);
-console.log('   izolacija: ' + izo.naziv + ' (skok ' + izo.skok + ' kg)');
-k = WS.sledeciKorak(izo, { kg: 7.5, ponavljanja: [12, 12], rpe: 7 });
-t('izolacija diže za svoj skok', k.akcija === 'dizi' && k.kg === WS.kg(7.5 + izo.skok), k.kg);
-
-console.log('\n== 6. Primena predloga na vežbu ==');
-const kopija = JSON.parse(JSON.stringify(v));
-WS.primeni(kopija, WS.sledeciKorak(v, { kg: 40, ponavljanja: [12, 12], rpe: 8 }));
-t('sve serije dobile novi cilj', kopija.serije.every(s => s.ponavljanja === '8'),
-  kopija.serije.map(s => s.ponavljanja).join('/'));
-t('sve serije dobile novu kilažu', kopija.serije.every(s => s.kg === '42.5'),
-  kopija.serije.map(s => s.kg).join('/'));
-
-console.log('\n== 7. Deload: seci serije I kilažu ==');
+console.log('\n== 5. Deload: seci serije I kilažu ==');
 const planD = IO.izJson(fs.readFileSync(path.join(W, 'primer-plan.json'), 'utf8'));
 planD.treninzi[0].vezbe.forEach(x => x.serije.forEach(s => { s.kg = '40'; }));
 const serijePre = WS.serijaUTreningu(planD.treninzi[0]);
@@ -162,7 +120,7 @@ t('RPE spušten na 6',
   planD.treninzi[0].vezbe.every(x => x.serije.every(s => s.rpe === '6')));
 t('trening označen kao deload', planD.treninzi[0].deload === true);
 
-console.log('\n== 8. Devolume: samo serije, kilaža ostaje ==');
+console.log('\n== 6. Devolume: samo serije, kilaža ostaje ==');
 const planV = IO.izJson(fs.readFileSync(path.join(W, 'primer-plan.json'), 'utf8'));
 planV.treninzi[0].vezbe.forEach(x => x.serije.forEach(s => { s.kg = '40'; }));
 const preV = WS.serijaUTreningu(planV.treninzi[0]);
@@ -173,7 +131,7 @@ t('serija manje', posleV < preV, preV + ' -> ' + posleV);
 t('kilaža nedirnuta',
   planV.treninzi[0].vezbe.every(x => x.serije.every(s => s.kg === '40')));
 
-console.log('\n== 9. Prepoznavanje vežbe iz biblioteke ==');
+console.log('\n== 7. Prepoznavanje vežbe iz biblioteke ==');
 function gadja(upit, ocekivanId) {
   const got = IO.pogodiVezbu(upit);
   t('"' + upit + '" -> ' + ocekivanId, got && got.id === ocekivanId,
@@ -187,7 +145,7 @@ gadja('Rumunsko mrtvo dizanje sa bučicama', 'rumunsko-mrtvo-dizanje');
 t('"kuvanje pasulja" -> ništa', IO.pogodiVezbu('kuvanje pasulja') === null,
   IO.pogodiVezbu('kuvanje pasulja') && IO.pogodiVezbu('kuvanje pasulja').naziv);
 
-console.log('\n== 10. Uvoz iz slobodnog teksta ==');
+console.log('\n== 8. Uvoz iz slobodnog teksta ==');
 const tekst = `
 KLIJENT: Test Klijentkinja
 DATUM: 15.08.2026
@@ -262,7 +220,7 @@ t('legenda razdvojena na pojam/opis',
   pt.legenda[0].pojam === 'RPE' && /subjektivna/.test(pt.legenda[0].opis),
   JSON.stringify(pt.legenda[0]));
 
-console.log('\n== 11. JSON kružni tok ==');
+console.log('\n== 9. JSON kružni tok ==');
 const nazad = IO.izJson(JSON.stringify(plan));
 t('isti broj treninga', nazad.treninzi.length === plan.treninzi.length);
 t('iste vežbe', nazad.treninzi[0].vezbe.length === plan.treninzi[0].vezbe.length);
@@ -270,7 +228,7 @@ const volNazad = WS.volumen(nazad);
 t('isti volumen posle kruga', volNazad.radneUkupno === vol.radneUkupno,
   volNazad.radneUkupno + ' vs ' + vol.radneUkupno);
 
-console.log('\n== 12. Upozorenja treneru ==');
+console.log('\n== 10. Upozorenja treneru ==');
 const up = WS.upozorenja(plan);
 console.log('   ' + (up.poruke.length ? up.poruke.join('\n   ') : '(nema upozorenja)'));
 t('stvarni plan prolazi bez upozorenja', up.poruke.length === 0, up.poruke.length);

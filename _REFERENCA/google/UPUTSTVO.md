@@ -91,7 +91,7 @@ Kartice u tabeli:
 | Kartica | Šta je |
 |---|---|
 | **Uputstvo** | objašnjenje za klijentkinju, na srpskom - RPE, Status, Ciklus |
-| **Nedelja 1…N** | jedna kartica po nedelji bloka |
+| **Nedelja 1…N** | jedna kartica po nedelji bloka; ispod poslednje vežbe svakog treninga ide i **Feedback posle treninga** (19.08.2026 - odgovori se više ne pišu u fiksni PDF, upisuju se ovde, kurzivom su izdvojena pitanja) |
 | **Merenja** | težina/koraci/san svaki dan; struk/kukovi jednom nedeljno |
 | **Grafikoni** | merenja kroz vreme + napredak po vežbi (vidi niže) |
 | **Podaci** | skrivena, radna kartica - ne treba da je diraš |
@@ -124,11 +124,29 @@ Popunjava se sama, čim upiše **prvu seriju** vežbe - ostale serije se
 namerno ne gledaju, po tvom izričitom dogovoru (16.08.2026): prva serija je
 ta koja pokazuje da li je kilaža dobra, pa nema potrebe komplikovati.
 
+Logika je doterana 19.08.2026 (šest kategorija umesto tri), pošto je stara
+verzija davala pogrešan savet u dva slučaja koje si prijavio: kad RPE
+pređe 8 a klijentkinja nije stigla ni do donje granice ponavljanja
+(definitivno je preteško, ne "ponovi istu"), i kod serija "do otkaza"
+(cilj tu nije "jedno ponavljanje više", nego da otkaz padne u raspon).
+
+**Kad je cilj vežbe običan broj (npr. RPE 7, ne "do otkaza"):**
+
 | Kad (prva serija) | Piše |
 |---|---|
+| RPE preko 8, a nije stigla ni do donje granice ponavljanja | **Spusti kilažu** (crveno) |
 | RPE preko 8 | **Ponovi istu kilažu** (narandžasto) |
-| na vrhu raspona, RPE do 8 | **Diži kilažu** (zeleno) |
+| RPE preko CILJANOG RPE za tu vežbu (a nije preko 8) | **Smanji intenzitet** (žuto) |
+| na vrhu raspona | **Diži kilažu** (zeleno) |
 | inače | **Cilj X ponavljanja** (u brend boji) |
+
+**Kad je cilj vežbe "do otkaza"** (npr. `"10, do otkaza"` u Cilj RPE):
+
+| Kad (prva serija) | Piše |
+|---|---|
+| ispod donje granice ponavljanja | **Spusti kilažu** |
+| iznad gornje granice ponavljanja | **Diži kilažu** |
+| otkaz je pao unutar raspona | **Kilaža je dobra** (plavo) |
 
 Otvoriš tabelu i odmah vidiš na kojim vežbama ide teža kilaža, bez računanja.
 

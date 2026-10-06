@@ -32,6 +32,7 @@ window.DS = (function () {
       vreme: '',
       ciljP: 40, ciljM: 20, ciljUH: 75,
       napomena: '',
+      napomeneDodatne: [],
       varijante: [prazanaVarijanta(1)]
     };
   }
@@ -73,7 +74,7 @@ window.DS = (function () {
 
   function nadjiNamirnicu(id) {
     if (!id) return null;
-    var f = window.FOODS;
+    var f = window.IO ? IO.sveNamirnice() : (window.FOODS || []);
     for (var i = 0; i < f.length; i++) if (f[i].id === id) return f[i];
     return null;
   }

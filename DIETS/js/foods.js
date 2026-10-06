@@ -69,7 +69,8 @@ window.FOODS = [
   { id:'paprika',     naziv:'Paprika (babura)',                    grupa:'Povrće', p:1,   m:0.3, uh:6 },
   { id:'krastavac',   naziv:'Krastavac',                           grupa:'Povrće', p:0.7, m:0.1, uh:3.6 },
   { id:'spanac',      naziv:'Spanać',                              grupa:'Povrće', p:2.9, m:0.4, uh:3.6 },
-  { id:'mahune',      naziv:'Mahune',                              grupa:'Povrće', p:1.8, m:0.1, uh:7 },
+  { id:'mahune',      naziv:'Mahune',                              grupa:'Povrće', p:1.8, m:0.1, uh:7,
+    sin:['boranija'] },
   { id:'sargarepa',   naziv:'Šargarepa',                           grupa:'Povrće', p:0.9, m:0.2, uh:10 },
   { id:'luk',         naziv:'Crni luk',                            grupa:'Povrće', p:1.1, m:0.1, uh:9,
     sin:['luk','crni luk'] },
@@ -90,6 +91,9 @@ window.FOODS = [
 
   /* ---------- MASTI I ORASASTI ---------- */
   { id:'maslinovo',   naziv:'Maslinovo ulje',                      grupa:'Masti', p:0,  m:100, uh:0 },
+  { id:'suncokretovo',naziv:'Suncokretovo ulje',                   grupa:'Masti', p:0,  m:100, uh:0 },
+  { id:'susamovo',    naziv:'Susamovo ulje',                       grupa:'Masti', p:0,  m:100, uh:0,
+    sin:['sesamovo ulje'] },
   { id:'puter-kik',   naziv:'Puter od kikirikija',                 grupa:'Masti', p:25, m:50,  uh:20 },
   { id:'badem',       naziv:'Badem',                               grupa:'Masti', p:21, m:50,  uh:22 },
   { id:'orasi',       naziv:'Orasi',                               grupa:'Masti', p:15, m:65,  uh:14 },

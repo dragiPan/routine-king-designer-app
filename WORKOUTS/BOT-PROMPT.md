@@ -57,9 +57,8 @@ Ne treba ti pristup nijednom drugom fajlu - ovaj dokument je samodovoljan.
           ],
           "slozena": true,
           "skok": 2.5,
-          "pauza": "3 min",
           "tempo": "2 sekunde spuštanje, kontrolisano guranje",
-          "zamena": "Hack squat ili squat mašina. Ako se javi bol ili nelagoda u kuku, prekini seriju i javi treneru odmah.",
+          "zamena": "Hack squat ili squat mašina. Ako se javi bol ili nelagoda u kuku, prekini seriju i javi mi odmah.",
           "komentar": "Prve dve nedelje ostajemo na plitkoj dubini.",
           "serije": [
             { "ponavljanja": "8-12", "rpe": "7" },
@@ -77,7 +76,7 @@ Ne treba ti pristup nijednom drugom fajlu - ovaj dokument je samodovoljan.
           "grupe": [ { "g": "Gluteus medius i minimus", "udeo": 1 } ],
           "slozena": false,
           "skok": 2.5,
-          "pauza": "2 min",
+          "pauza": "Ide do otkaza - uzmi onoliko vremena koliko ti treba da se osećaš spremno za sledeći trening, mirno i 5+ min.",
           "zamena": "Cable abdukcija stojeći.",
           "serije": [
             { "ponavljanja": "8-12", "rpe": "10, do otkaza" }
@@ -110,7 +109,7 @@ Ne treba ti pristup nijednom drugom fajlu - ovaj dokument je samodovoljan.
     { "pojam": "Serije", "opis": "broj radnih serija - pripremne serije se ne broje i ne upisuju" }
   ],
   "napomene": [
-    "Ako te nešto boli, preskoči tu vežbu i javi treneru odmah, ne čekaj nedeljni update."
+    "Ako te nešto boli, preskoči tu vežbu i javi mi odmah, ne čekaj nedeljni update."
   ]
 }
 ```
@@ -130,6 +129,7 @@ Ne treba ti pristup nijednom drugom fajlu - ovaj dokument je samodovoljan.
 | `vezbe[].izvedba` | preporučeno | bar 3 puna koraka, ne telegrafski stil |
 | `vezbe[].zamena` | preporučeno | trener dobija upozorenje ako fali |
 | `serije[].kg`, `serije[].odradjeno` | **NIKAD ne šalji** | vidi pravilo ispod |
+| `vezbe[].pauza` | ne | **izostavi po pravilu** - popuni je SAMO ako se ta vežba razlikuje od opšteg pravila o pauzi (vidi pravilo ispod) |
 
 `udeo` u `grupe[]` govori koliko vežba puni tu mišićnu grupu: `1` = puna, `0.5` = pola. Primer: rumunsko mrtvo dizanje ide gluteus `1`, zadnja loža `0.5`. Ukupan broj radnih serija se pri tome **ne duplira**.
 
@@ -141,7 +141,7 @@ Ne treba ti pristup nijednom drugom fajlu - ovaj dokument je samodovoljan.
 
 2. **Nikad ne koristi em dash (Unicode U+2014, dugačku crtu).** Koristi običnu crtu `-`.
 
-3. **NIKAD ne popunjavaj `kg` ni `odradjeno` u serijama.** Te dve kolone klijent popunjava rukom u teretani (ili u Google tabeli koju trener posebno generiše) - ostaju prazne po dizajnu, ne po propustu.
+3. **NIKAD ne popunjavaj `kg` ni `odradjeno` u serijama.** Te vrednosti klijent upisuje uživo u Google tabeli koju trener posebno generiše - u samom PDF-u ih više NEMA (nekad su bile prazne kolone za ručni upis, sada ih zamenjuje tabela) - ne šalji ih.
 
 4. **Broj serija i cilj RPE se razlikuju po vežbi** - nije uvek 2 serije 8-12. Vežba "do otkaza" (npr. abdukcija kuka, trbušnjaci) ide sa 1 serijom i RPE ciljem kao tekst, npr. `"10, do otkaza"`.
 
@@ -151,11 +151,15 @@ Ne treba ti pristup nijednom drugom fajlu - ovaj dokument je samodovoljan.
 
 7. **Ne šalji tabelu nedeljnog volumena** - dizajner je računa sam iz `vezbe[].grupe` i `vezbe[].serije`, i namerno se ne može ručno pregaziti (upravo zato što se ručno održavana tabela u prošlosti razišla sa stvarnim planom).
 
-8. **Ne stavljaj u `legenda` objašnjenja tipa "ŽUTA POLJA" / "SIVA POLJA".** To je iz starog Excel šablona sa obojenim ćelijama. Dizajner nema obojena polja - kolone za ručni upis (KG, Odrađeno) već imaju oznaku *(upisuješ ti)* u samom zaglavlju kolone, ne treba dodatna legenda za to.
+8. **Ne stavljaj u `legenda` objašnjenja tipa "ŽUTA POLJA" / "SIVA POLJA".** To je iz starog Excel šablona sa obojenim ćelijama. Dizajner nema obojena polja, a KG/Odrađeno ni ne postoje u PDF-u (vidi pravilo 3) - ne treba legenda za njih.
 
-9. **Ne pravi posebnu nedeljnu tabelu za upis kilaže po nedeljama** (kakva je postojala kao zaseban list "Progresija" u starom Excel šablonu). Tu funkciju sad radi Google tabela koju dizajner sam generiše iz istog JSON-a - ne treba je duplirati u sadržaju.
+9. **Pauzu (`vezbe[].pauza`) izostavi po pravilu.** Dizajner sam ubacuje opšte pravilo o pauzi (uvek minimum 2 minuta, i pri unilateralnim vežbama i između strana, u praksi onoliko koliko treba da umor ne utiče na radnu seriju - može biti i 5+ min). Popuni `pauza` SAMO kad ta konkretna vežba treba nešto drugačije od tog pravila, i onda napiši i ZAŠTO (npr. "5 min - teška serija do otkaza, ne žuri"), ne samo broj minuta.
 
-10. **Vrati SAMO JSON**, bez teksta pre ili posle njega, bez markdown ograde ako te eksplicitno ne traže za nju.
+10. **Ne pravi posebnu nedeljnu tabelu za upis kilaže po nedeljama** (kakva je postojala kao zaseban list "Progresija" u starom Excel šablonu). Tu funkciju sad radi Google tabela koju dizajner sam generiše iz istog JSON-a - ne treba je duplirati u sadržaju.
+
+11. **Lice/obraćanje: prvo lice za trenera, drugo lice direktno za klijentkinju.** Kad rečenica pominje tebe (trenera), piši u prvom licu - "javi mi", ne "javi treneru". Kad se rečenica obraća klijentkinji, obraćaj joj se direktno u drugom licu - "javi", "preskoči", "uradi", ne bezlično/treće lice ("klijentkinja treba da..."). Ovo važi za `napomene`, `zamena`, `komentar`, `parametri.napomena` i sva slična polja koja klijentkinja čita u gotovom PDF-u.
+
+12. **Vrati SAMO JSON**, bez teksta pre ili posle njega, bez markdown ograde ako te eksplicitno ne traže za nju.
 
 ---
 

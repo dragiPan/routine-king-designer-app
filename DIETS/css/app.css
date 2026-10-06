@@ -31,7 +31,11 @@
   --sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
 
   --radius: 6px;
-  --paper-w: 210mm;
+  /* Na ekranu sirim od stvarnog A4 (210mm) - sastojci tabela ima dosta
+     no-print kolona i inace se stiska. Stampa ovo ignorise (print.css
+     resetuje .paper na width:auto i @page sam odredjuje A4), pa ovo
+     sirenje NE menja izgled PDF-a. */
+  --paper-w: min(94vw, 1400px);
   --paper-pad: 15mm;
 }
 
@@ -230,6 +234,26 @@ table.t tr.total td:first-child {
 
 /* red-hendler za brisanje */
 td.rowtools { width: 1%; white-space: nowrap; padding-right: 0; }
+
+/* Tabela sastojaka ume da ima dosta uskih no-print kolona (baza namirnica,
+   rucni/racunati makroi) - ako sve zajedno ne stanu u sirinu papira, radije
+   nek se tabela horizontalno skroluje nego da se dugme za brisanje (rowtools,
+   sasvim desno) stisne van vidljivog dela. */
+.tbl-wrap { overflow-x: auto; }
+
+/* grupa od 3 uska polja jedno pored drugog (P / M / UH na 100g) */
+.tri { display: flex; gap: 3px; }
+.tri .fw { display: inline-block; flex: 1; min-width: 30px; }
+.f.mini {
+  width: 46px;
+  display: inline-block;
+  vertical-align: middle;
+  padding: 2px 3px;
+  text-align: center;
+  font-size: 11px;
+}
+.f.mini[type="text"] { width: 76px; text-align: left; }
+.tri-meta { line-height: 2.1; }
 
 /* ============================================================
    POLJA ZA UNOS - izgledaju kao tekst, ne kao formular
@@ -432,6 +456,10 @@ td.rowtools { width: 1%; white-space: nowrap; padding-right: 0; }
   color: var(--accent);
   margin-bottom: 2px;
 }
+.obrok-vreme { margin-top: 4px; }
+.obrok-vreme .fw { display: inline-block; width: auto; min-width: 140px; }
+.obrok-napomena-red { display: flex; align-items: flex-start; gap: 4px; }
+.obrok-napomena-red .fw { flex: 1; min-width: 0; }
 
 .kv { display: grid; grid-template-columns: 190px 1fr; gap: 0; }
 .kv > dt {
@@ -561,6 +589,7 @@ textarea.paste:focus { outline: 2px solid var(--accent); border-color: var(--acc
   border-bottom: 1px solid var(--line-2);
   font-size: 13px;
 }
+.list .row[hidden] { display: none; }
 .list .row:last-child { border-bottom: none; }
 .list .row:hover { background: var(--soft); }
 .list .row .grow { flex: 1; min-width: 0; }

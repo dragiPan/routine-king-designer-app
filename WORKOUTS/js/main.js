@@ -6,7 +6,6 @@
 
   var plan, root, modalBg, modalBox, toastEl, toastT;
   var undoStack = [], redoStack = [];
-  var zadnjiKorak = null;      // rezultat kalkulatora progresije
 
   /* ---------- putanje ---------- */
 
@@ -60,6 +59,47 @@
   function cuvaj() {
     clearTimeout(cuvajT);
     cuvajT = setTimeout(function () { IO.sacuvajPlan(plan); }, 400);
+  }
+
+  /* ============================================================
+     STAMPA PO DELOVIMA
+     Puni "Sačuvaj kao PDF" ostaje netaknut (window.print() na celom
+     dokumentu). Ova dva dugmeta privremeno dodaju no-print klasu na
+     ono sto ne treba u tom izvozu, odstampaju, pa je uklone kad se
+     Print dijalog zatvori (afterprint) - i otkazivanje i stampanje
+     zatvaraju dijalog, pa se u oba slucaja ocisti.
+     ============================================================ */
+
+  function stampajSaSakrivanjem(elementi) {
+    var sakriveni = elementi.filter(Boolean);
+    sakriveni.forEach(function (el) { el.classList.add('no-print'); });
+    function vrati() {
+      sakriveni.forEach(function (el) { el.classList.remove('no-print'); });
+      window.removeEventListener('afterprint', vrati);
+    }
+    window.addEventListener('afterprint', vrati);
+    window.print();
+  }
+
+  function stampajUvod() {
+    var treninzi = root.querySelectorAll('.card[data-trening]');
+    stampajSaSakrivanjem(Array.prototype.slice.call(treninzi));
+  }
+
+  function stampajSveTreninge() {
+    var sakrij = [root.querySelector('#intro-block'), root.querySelector('#rep-block')];
+    stampajSaSakrivanjem(sakrij);
+  }
+
+  function stampajTrening(i) {
+    var sve = root.querySelectorAll('.card[data-trening]');
+    var sakrij = [];
+    for (var k = 0; k < sve.length; k++) {
+      if (+sve[k].getAttribute('data-trening') !== i) sakrij.push(sve[k]);
+    }
+    sakrij.push(root.querySelector('#intro-block'));
+    sakrij.push(root.querySelector('#rep-block'));
+    stampajSaSakrivanjem(sakrij);
   }
 
   function toast(msg, bad) {
@@ -133,6 +173,9 @@
       case 'alati-trening':
         otvoriAlate(i); return;
 
+      case 'stampaj-trening':
+        stampajTrening(i); return;
+
       /* --- vezbe --- */
       case 'dodaj-vezbu':
         snapshot(); t.vezbe.push(WS.prazanaVezba(t.vezbe.length + 1)); break;
@@ -166,9 +209,6 @@
 
       case 'iz-biblioteke':
         otvoriBiblioteku(i); return;
-
-      case 'progresija':
-        otvoriProgresiju(i, j); return;
 
       case 'grupe':
         otvoriGrupe(i, j); return;
@@ -389,17 +429,21 @@
     var b = IO.sveVezbe();
     var h = '<p class="hint">Ugrađene vežbe i one koje si ti sačuvao. ' +
             'Klikni "↓ sačuvaj" na bilo kojoj vežbi u planu da je dodaš ovde.</p>';
-    h += '<div class="list">';
+    h += '<input class="f" id="bibFilter" type="text" ' +
+         'placeholder="Pretraži po nazivu ili mišićnoj grupi…" style="margin-bottom:10px">';
+    h += '<div class="list" id="bibLista">';
     if (!b.length) h += '<div class="empty">Biblioteka je prazna.</div>';
     b.forEach(function (x, idx) {
       var grupe = (x.grupe || []).map(function (g) {
         return g.g + (g.udeo !== 1 ? ' (' + g.udeo + ')' : '');
       }).join(', ');
-      h += '<div class="row">' +
+      var pretraga = (x.naziv + ' ' + grupe).toLowerCase();
+      h += '<div class="row" data-pretraga="' + UI.esc(pretraga) + '">' +
         '<div class="grow"><b>' + UI.esc(x.naziv) + '</b>' +
           '<div class="meta">' + UI.esc(grupe) + ' · ' +
             (x.slozena ? 'složena' : 'izolacija') +
-            (x.moja ? ' · tvoja' : '') + '</div></div>' +
+            (x.moja ? ' · tvoja' : '') +
+            (x.pauza ? ' · pauza ' + UI.esc(x.pauza) : '') + '</div></div>' +
         (ciljTrening != null
           ? '<button class="mini add" data-ubaci="' + idx + '" data-cilj="' + ciljTrening + '">ubaci</button>'
           : '') +
@@ -408,6 +452,16 @@
     });
     h += '</div>';
     modal('Biblioteka vežbi', h);
+  }
+
+  /* filtrira Biblioteku dok trener kuca - poredi sa lowercase nazivom+grupama */
+  function filtrirajBiblioteku(upit) {
+    var q = (upit || '').trim().toLowerCase();
+    var redovi = modalBox.querySelectorAll('#bibLista .row');
+    for (var i = 0; i < redovi.length; i++) {
+      var r = redovi[i];
+      r.hidden = !!q && r.getAttribute('data-pretraga').indexOf(q) === -1;
+    }
   }
 
   /* ---------- KLIJENTI ---------- */
@@ -521,91 +575,6 @@
     var mm = String(d.getMonth() + 1);
     if (mm.length < 2) mm = '0' + mm;
     return d.getFullYear() + '-' + mm;
-  }
-
-  /* ---------- KALKULATOR PROGRESIJE (trenerski alat) ---------- */
-
-  /* ---------- KALKULATOR PROGRESIJE (trenerski alat) ---------- */
-
-  function otvoriProgresiju(i, j) {
-    var v = plan.treninzi[i].vezbe[j];
-    var r = WS.raspon((v.serije[0] || {}).ponavljanja || '8-12');
-    var ist = IO.istorija(plan.klijent.ime, v.naziv);
-    zadnjiKorak = null;
-
-    var h = '<p class="hint">Ovo je <b>tvoj</b> alat - ne ide u PDF. ' +
-      'Upiši šta je klijentkinja stvarno odradila prošli trening, ' +
-      'pa ti alat kaže šta je sledeći cilj po pravilima duple progresije.</p>';
-
-    h += '<div class="note"><span class="lbl">Vežba</span><b>' + UI.esc(v.naziv) + '</b><br>' +
-      'Raspon ponavljanja ' + r.min + '–' + r.max + ' &nbsp;·&nbsp; ' +
-      v.serije.length + ' ' + (v.serije.length === 1 ? 'serija' : 'serije') + ' &nbsp;·&nbsp; ' +
-      (v.slozena ? 'složena, skok ' : 'izolacija, skok ') + v.skok + ' kg</div>';
-
-    h += '<div class="field" style="max-width:200px;margin-top:14px">' +
-      '<label>Kilaža prošlog treninga</label>' +
-      '<input type="number" step="0.5" id="pKg" value="' +
-        (ist.length ? ist[0].kg : '') + '" placeholder="npr. 40"></div>';
-
-    h += '<h4 style="margin:16px 0 6px;font-size:13px">Odrađena ponavljanja po seriji</h4>' +
-         '<div class="grid3">';
-    v.serije.forEach(function (s, k) {
-      h += '<div class="field"><label>Serija ' + (k + 1) + '</label>' +
-        '<input type="number" class="pPon" id="pPon' + k + '" placeholder="' + r.max + '"></div>';
-    });
-    h += '</div>';
-
-    h += '<div class="field" style="max-width:200px;margin-top:10px">' +
-      '<label>Najviši RPE u vežbi</label>' +
-      '<input type="number" step="0.5" id="pRpe" value="8"></div>';
-
-    h += '<div id="pRez" style="margin-top:16px"></div>';
-
-    if (ist.length) {
-      h += '<h4 style="margin:20px 0 6px;font-size:13px">Istorija (' + UI.esc(plan.klijent.ime || 'bez imena') + ')</h4>';
-      h += '<table class="t"><thead><tr><th>Datum</th><th>Kilaža</th>' +
-           '<th>Odrađeno</th><th>RPE</th></tr></thead><tbody>';
-      ist.forEach(function (x) {
-        h += '<tr><td>' + UI.esc(x.datum) + '</td><td>' + UI.esc(x.kg) + ' kg</td>' +
-             '<td>' + UI.esc((x.ponavljanja || []).join(' / ')) + '</td>' +
-             '<td>' + UI.esc(x.rpe) + '</td></tr>';
-      });
-      h += '</tbody></table>';
-    }
-
-    modal('Progresija - ' + v.naziv, h,
-      '<button class="btn" data-close>Zatvori</button>' +
-      '<button class="btn" data-izracunaj="' + i + '.' + j + '">Izračunaj</button>' +
-      '<button class="btn primary" data-primeni-korak="' + i + '.' + j + '">Izračunaj i upiši u plan</button>');
-  }
-
-  function citajUnos() {
-    var pon = [];
-    modalBox.querySelectorAll('.pPon').forEach(function (el) {
-      if (el.value !== '') pon.push(WS.n(el.value));
-    });
-    return {
-      kg: WS.n(modalBox.querySelector('#pKg').value),
-      ponavljanja: pon,
-      rpe: WS.n(modalBox.querySelector('#pRpe').value, 8)
-    };
-  }
-
-  function prikaziKorak(v, korak) {
-    var boja = korak.akcija === 'dizi' ? 'ok'
-             : korak.akcija === 'ponovi' ? 'warn'
-             : korak.akcija === 'nedovoljno' ? 'bad' : '';
-    var naslov = { dizi: 'Diži kilažu', dodaj: 'Dodaj ponavljanje',
-                   ponovi: 'Ponovi isto', nedovoljno: 'Fale podaci' }[korak.akcija];
-
-    var h = '<div class="note ' + boja + '"><span class="lbl">Sledeći trening</span>' +
-      '<b style="font-size:15px">' + naslov + '</b><br>';
-    if (korak.akcija !== 'nedovoljno') {
-      h += '<b>' + UI.fmt(korak.kg) + ' kg &nbsp;×&nbsp; ' + korak.ciljPonavljanja +
-           ' ponavljanja</b> u svakoj od ' + v.serije.length + ' serija<br>';
-    }
-    h += UI.esc(korak.obrazlozenje) + '</div>';
-    modalBox.querySelector('#pRez').innerHTML = h;
   }
 
   /* ---------- ALATI: deload / devolume ---------- */
@@ -742,35 +711,6 @@
       return;
     }
 
-    /* --- progresija --- */
-    var iz = t.getAttribute('data-izracunaj');
-    if (iz) {
-      var di = iz.split('.');
-      var vi = plan.treninzi[+di[0]].vezbe[+di[1]];
-      zadnjiKorak = WS.sledeciKorak(vi, citajUnos());
-      prikaziKorak(vi, zadnjiKorak);
-      return;
-    }
-
-    var pk = t.getAttribute('data-primeni-korak');
-    if (pk) {
-      var dp = pk.split('.');
-      var tr = plan.treninzi[+dp[0]];
-      var vp = tr.vezbe[+dp[1]];
-      var unos = citajUnos();
-      var korak = WS.sledeciKorak(vp, unos);
-      if (korak.akcija === 'nedovoljno') {
-        prikaziKorak(vp, korak);
-        return toast('Upiši kilažu i bar jedno odrađeno ponavljanje', true);
-      }
-      snapshot();
-      WS.primeni(vp, korak);
-      IO.upisiUDnevnik(plan.klijent.ime, vp.naziv, unos);
-      UI.render(); cuvaj(); zatvori();
-      toast(vp.naziv + ': ' + UI.fmt(korak.kg) + ' kg × ' + korak.ciljPonavljanja + ' ponavljanja');
-      return;
-    }
-
     /* --- tabela za klijenta --- */
     if (t.hasAttribute('data-sh-sacuvaj')) {
       var nova = modalBox.querySelector('#shUrl').value.trim();
@@ -868,6 +808,8 @@
       case 'sheets':     otvoriSheets(); break;
       case 'undo':       undo(); break;
       case 'stampa':     window.print(); break;
+      case 'stampa-uvod': stampajUvod(); break;
+      case 'stampa-treninzi': stampajSveTreninge(); break;
     }
   }
 
@@ -915,6 +857,9 @@
 
     document.querySelector('.toolbar').addEventListener('click', naToolbar);
     modalBg.addEventListener('click', naKlikModal);
+    modalBg.addEventListener('input', function (e) {
+      if (e.target.id === 'bibFilter') filtrirajBiblioteku(e.target.value);
+    });
 
     document.addEventListener('keydown', function (e) {
       if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !e.shiftKey) { e.preventDefault(); undo(); }

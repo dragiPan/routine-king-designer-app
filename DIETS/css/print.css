@@ -29,6 +29,7 @@
   .no-print { display: none !important; }
 
   .desk { padding: 0 !important; display: block !important; }
+  .tbl-wrap { overflow: visible !important; }
 
   .paper {
     width: auto !important;
@@ -86,11 +87,16 @@
 
   .doc-title { font-size: 24pt; }
 
-  /* --- podnozje koje se ponavlja na svakoj strani --- */
+  /* --- podnozje koje se ponavlja na svakoj strani ---
+     position:fixed u stampi racuna bottom od FIZICKE ivice papira,
+     ne od @page margine - negativna vrednost (bilo je -10mm) gura
+     podnozje ISPOD papira, pa ga Chromium umesto da ga jednostavno
+     odseca, ubaci na sledecu stranu i preklopi njen sadrzaj. Zato
+     mora pozitivna vrednost, unutar donje @page margine (16mm). */
   .print-footer {
-    display: block !important;
+    display: flex !important;
     position: fixed;
-    bottom: -10mm;
+    bottom: 4mm;
     left: 0;
     right: 0;
     font-size: 7.5pt;
@@ -98,7 +104,6 @@
     color: var(--ink-3);
     border-top: 1px solid var(--line);
     padding-top: 2.5mm;
-    display: flex !important;
     justify-content: space-between;
   }
 }

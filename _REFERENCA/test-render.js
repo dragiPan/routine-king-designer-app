@@ -68,31 +68,25 @@ plan.treninzi.forEach(tr => tr.vezbe.forEach(v => {
 t('sve vežbe u dokumentu (' + vezbi + ')', true);
 t('svi koraci izvedbe u dokumentu (' + koraka + ')', true);
 
-console.log('\n4 · KG i Odrađeno su prava polja, ali stižu PRAZNA');
-const brSerija = plan.treninzi.reduce((a, tr) =>
-  a + tr.vezbe.reduce((b, v) => b + v.serije.length, 0), 0);
+console.log('\n4 · KG i Odrađeno se VIŠE NE prikazuju u dizajneru (žive u Google tabeli)');
 
-/* Od izmene 16.08.2026. KG i Odradjeno vise nisu mrtvi <span>-ovi
-   nego prava polja - trener moze da ih otkuca, a ako ostanu prazna
-   u PDF-u izlaze kao linija za ruku. */
-/* samo serije u vezbama - tabela "Primer u praksi" takodje ima
-   kolonu odradjeno, pa mora da se izuzme */
+/* Od izmene 19.08.2026. KG i Odradjeno su uklonjeni iz stampanog/
+   ekranskog prikaza - to sad upisuje klijentkinja uzivo u Google
+   tabeli (Kod.gs), ne ovde. Polje i dalje postoji u state-u (koristi
+   ga trenerski kalkulator progresije), samo se vise NIGDE ne renderuje
+   kao <input data-bind="....kg">/<input data-bind="....odradjeno">. */
 const kgPolja  = (h.match(/data-bind="treninzi\.[^"]*\.serije\.\d+\.kg"/g) || []).length;
 const odrPolja = (h.match(/data-bind="treninzi\.[^"]*\.serije\.\d+\.odradjeno"/g) || []).length;
-const upisCel  = (h.match(/<td class="upis">/g) || []).length;
 
-t('svaka serija ima polje za KG (' + brSerija + ')', kgPolja === brSerija, kgPolja);
-t('svaka serija ima polje za Odrađeno (' + brSerija + ')', odrPolja === brSerija, odrPolja);
-t('obe kolone su označene za upis', upisCel === brSerija * 2, upisCel);
-t('zaglavlje kaže "upisuješ ti"', h.indexOf('upisuješ ti') !== -1);
+t('nijedno KG polje se vise ne renderuje', kgPolja === 0, kgPolja);
+t('nijedno Odrađeno polje se vise ne renderuje', odrPolja === 0, odrPolja);
+t('zaglavlje VIŠE NE kaže "upisuješ ti" (te kolone su uklonjene)', h.indexOf('upisuješ ti') === -1);
 
-/* i dalje moraju da stignu prazna - sadrzaj upisuje klijentkinja */
-const kgPopunjeno = (h.match(/data-bind="[^"]*\.kg" value="(?!")/g) || []).length;
-t('nijedno KG polje ne stiže popunjeno', kgPopunjeno === 0, kgPopunjeno);
-
-/* polja za odgovore na feedback ostaju linije */
-t('feedback ima linije za odgovor', (h.match(/class="upisi"/g) || []).length > 0);
-t('nijedna serija nema unapred upisano "Odrađeno"',
+/* feedback pitanja se i dalje uređuju u dizajneru, ali odgovori se
+   vise ne pisu na papiru - cela sekcija ide pod no-print */
+t('feedback sekcija je označena no-print (ne štampa se)',
+  /<div class="no-print">[\s\S]*Feedback posle treninga/.test(h));
+t('nijedna serija nema unapred upisano "Odrađeno" (state ostaje čist)',
   plan.treninzi.every(tr => tr.vezbe.every(v => v.serije.every(s => !s.odradjeno))));
 
 console.log('\n5 · Tabela volumena se slaže sa motorom');

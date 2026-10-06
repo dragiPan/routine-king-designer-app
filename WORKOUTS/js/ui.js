@@ -2,9 +2,9 @@
    PRIKAZ / UREDJIVANJE  (trening)
    Dokument JESTE uredjivac - ono sto vidis je tacno ono sto se stampa.
 
-   Kolone "KG" i "Odradjeno" ostaju PRAZNE u PDF-u: to klijentkinja
-   popunjava rukom u teretani. Trenerski kalkulator progresije je
-   odvojen (dugme "progresija") i ne stampa se.
+   KG i Odradjeno se vise ne kucaju ovde - klijentkinja ih upisuje
+   uzivo u Google tabeli (vidi _REFERENCA/google/Kod.gs). Trenerski
+   kalkulator progresije je odvojen (dugme "progresija") i ne stampa se.
    ============================================================ */
 
 window.UI = (function () {
@@ -67,11 +67,6 @@ window.UI = (function () {
     if (j !== undefined) s += ' data-j="' + j + '"';
     if (k !== undefined) s += ' data-k="' + k + '"';
     return s;
-  }
-
-  /* prazno polje koje klijentkinja popunjava rukom */
-  function prazno(sirina) {
-    return '<span class="upisi" style="min-width:' + (sirina || 42) + 'px">&nbsp;</span>';
   }
 
   /* Neobavezan red: na ekranu se uvek vidi (da moze da se popuni),
@@ -197,8 +192,7 @@ window.UI = (function () {
     return '' +
       '<h2 class="sec">Nedeljni volumen po mišićnoj grupi</h2>' +
       '<table class="t vol" data-calc="volumen">' + tabelaVolumena() + '</table>' +
-      '<p class="fine">Tabela se računa automatski iz vežbi i serija u planu - ' +
-      'ne popunjava se ručno, pa ne može da se raziđe sa stvarnim treninzima. ' +
+      '<p class="fine">Tabela se računa automatski iz vežbi i serija u planu. ' +
       'Vežba može da puni dve grupe (npr. rumunsko mrtvo dizanje: gluteus pun udeo, ' +
       'zadnja loža pola).</p>';
   }
@@ -234,12 +228,13 @@ window.UI = (function () {
 
     h += '<div class="card-head">' +
       '<div class="grow"><h3 class="blk">' +
-        inp('treninzi.' + i + '.naziv', t.naziv, { cls: 'big' }) +
+        ta('treninzi.' + i + '.naziv', t.naziv, { cls: 'big' }) +
       '</h3></div>' +
       '<div class="tools">' +
         btn('dodaj-vezbu', '+ vežba', { cls: 'add', data: d(i) }) +
         btn('iz-biblioteke', 'iz biblioteke', { data: d(i) }) +
         btn('alati-trening', 'deload / devolume', { title: 'Deload i devolume za ovaj trening', data: d(i) }) +
+        btn('stampaj-trening', 'Ovaj trening (PDF)', { title: 'Odštampaj samo ovaj trening', data: d(i) }) +
         btn('gore-trening', '↑', { data: d(i) }) +
         btn('dole-trening', '↓', { data: d(i) }) +
         btn('obrisi-trening', '×', { cls: 'danger', data: d(i) }) +
@@ -283,19 +278,25 @@ window.UI = (function () {
 
     t.vezbe.forEach(function (v, j) { h += vezbaBlok(v, i, j); });
 
-    /* --- feedback --- */
+    /* --- feedback ---
+       Ova sekcija se vise ne stampa (klasa no-print) - odgovori se
+       sad upisuju uzivo u Google tabeli, ispod istog treninga. Pitanja
+       i dalje uredjujes ovde, samo se PDF vise ne koristi za odgovore. */
+    h += '<div class="no-print">';
     h += '<h2 class="sec" style="margin-top:16px">Feedback posle treninga' +
       '<span class="h-actions">' + btn('dodaj-feedback', '+ pitanje', { cls: 'add', data: d(i) }) +
       '</span></h2>';
+    h += '<p class="fine">Pitanja koja ćeš videti u Google tabeli, ispod ovog treninga - ' +
+      'odgovore klijentkinja upisuje tamo, ne ovde. Ova sekcija se ne štampa.</p>';
     h += '<table class="t"><tbody>';
     t.feedback.forEach(function (f, j) {
       h += '<tr>' +
-        '<td style="width:60%">' + ta('treninzi.' + i + '.feedback.' + j, f) + '</td>' +
-        '<td>' + prazno(200) + '</td>' +
+        '<td style="width:90%">' + ta('treninzi.' + i + '.feedback.' + j, f) + '</td>' +
         '<td class="rowtools">' + btn('obrisi-feedback', '×', { cls: 'danger', data: d(i, j) }) + '</td>' +
       '</tr>';
     });
     h += '</tbody></table>';
+    h += '</div>';
 
     h += '</section>';
     return h;
@@ -309,12 +310,8 @@ window.UI = (function () {
 
     h += '<div class="v-head">' +
       '<span class="v-num">' + (j + 1) + '</span>' +
-      '<div class="grow">' + inp(base + '.naziv', v.naziv, { cls: 'b', ph: 'Naziv vežbe' }) + '</div>' +
+      '<div class="grow">' + ta(base + '.naziv', v.naziv, { cls: 'b', ph: 'Naziv vežbe' }) + '</div>' +
       '<div class="tools">' +
-        btn('progresija', '⟳ progresija', {
-          cls: 'add', title: 'Trenerski kalkulator: unesi šta je odrađeno, dobiješ sledeći cilj',
-          data: d(i, j)
-        }) +
         btn('grupe', 'grupe', { title: 'Koje mišićne grupe puni ova vežba', data: d(i, j) }) +
         btn('u-biblioteku', '↓ sačuvaj', { title: 'Sačuvaj vežbu u biblioteku', data: d(i, j) }) +
         btn('kopiraj-vezbu', '⧉', { title: 'Dupliraj', data: d(i, j) }) +
@@ -325,12 +322,13 @@ window.UI = (function () {
 
     h += '<div class="v-body">';
 
-    /* --- serije --- */
+    /* --- serije ---
+       KG i Odradjeno se vise ne kucaju ovde - to sada zivi u Google
+       tabeli za klijenta (uzivo, kolona se sama racuna). Ovaj PDF je
+       fiksan dokument, nema smisla da se popunjava rukom naknadno. */
     h += '<table class="t"><thead><tr>' +
-      '<th style="width:14%">Serija</th><th style="width:16%">Ponavljanja</th>' +
-      '<th style="width:10%">RPE</th>' +
-      '<th style="width:14%">KG <span class="fine">(upisuješ ti)</span></th>' +
-      '<th style="width:16%">Odrađeno <span class="fine">(upisuješ ti)</span></th>' +
+      '<th style="width:18%">Serija</th><th style="width:22%">Ponavljanja</th>' +
+      '<th style="width:14%">RPE</th>' +
       '<th>Napomena</th><th class="rowtools"></th>' +
     '</tr></thead><tbody>';
 
@@ -340,11 +338,6 @@ window.UI = (function () {
         '<td class="b">Serija ' + (k + 1) + '</td>' +
         '<td>' + inp(sb + '.ponavljanja', s.ponavljanja, { ph: '8-12' }) + '</td>' +
         '<td>' + inp(sb + '.rpe', s.rpe, { ph: '8' }) + '</td>' +
-        /* KG i Odrađeno su PRAVA polja - mogu da se otkucaju i u
-           dizajneru. Ako ostanu prazna, u PDF-u izađu kao linija
-           za ruku; ako se popune, odštampa se vrednost. */
-        '<td class="upis">' + inp(sb + '.kg', s.kg, { cls: 'num b' }) + '</td>' +
-        '<td class="upis">' + inp(sb + '.odradjeno', s.odradjeno) + '</td>' +
         '<td>' + ta(sb + '.napomena', s.napomena) + '</td>' +
         '<td class="rowtools">' +
           btn('obrisi-seriju', '×', { cls: 'danger', data: d(i, j, k) }) +
@@ -361,7 +354,8 @@ window.UI = (function () {
        Tempo, zamena i napomena umeju da budu duge recenice, pa idu kao
        textarea koji se sam siri. Obican <input> bi ih u PDF-u odsekao. */
     h += '<dl class="kv tight">' +
-      '<dt>Pauza između serija</dt><dd>' + inp(base + '.pauza', v.pauza, { ph: '2 min' }) + '</dd>' +
+      '<dt' + opt(v.pauza) + '>Pauza (min)</dt>' +
+        '<dd' + opt(v.pauza) + '>' + ta(base + '.pauza', v.pauza, { ph: 'npr. 4-5 min ako je teška složena vežba' }) + '</dd>' +
       '<dt' + opt(v.tempo) + '>Tempo izvedbe</dt>' +
         '<dd' + opt(v.tempo) + '>' + ta(base + '.tempo', v.tempo, { ph: 'npr. 2-0-1-0' }) + '</dd>' +
       '<dt' + opt(v.zamena) + '>Zamena vežbe</dt>' +
@@ -475,17 +469,35 @@ window.UI = (function () {
      GLAVNI RENDER
      ============================================================ */
 
+  /* Pravilo o pauzi je namerno JEDNO mesto, ne po vezbi svuda -
+     vezbe imaju polje "Pauza" samo kad odstupaju od ovoga (opt()).
+     Sad izmenjivo (19.08.2026) - stari planovi bez `napomenaPauza`
+     polja i dalje prikazuju podrazumevani tekst dok se prvi put ne
+     izmeni (WS.pauzaDefault). */
+  function napomenaPauza() {
+    var tekst = plan.napomenaPauza != null ? plan.napomenaPauza : WS.pauzaDefault;
+    return '<div class="note">' +
+      '<span class="lbl">Pauza između serija</span>' +
+      ta('napomenaPauza', tekst, { ph: 'Pravilo o pauzi između serija…' }) +
+    '</div>';
+  }
+
   function render() {
     var h = '<div class="paper">';
+    h += '<div id="intro-block">';
     h += zaglavlje();
     h += sekcijaKlijent();
     h += sekcijaParametri();
     h += sekcijaRaspored();
     h += sekcijaVolumen();
     h += sekcijaZagrevanje();
+    h += napomenaPauza();
+    h += '</div>';
     plan.treninzi.forEach(function (t, i) { h += sekcijaTrening(t, i); });
+    h += '<div id="rep-block">';
     h += sekcijaProgresija();
     h += sekcijaLegenda();
+    h += '</div>';
     h += podnozje();
     h += '</div>';
     root.innerHTML = h;

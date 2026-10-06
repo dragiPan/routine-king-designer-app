@@ -1,7 +1,9 @@
 # Stanje projekta
 
-Poslednje ažuriranje: 17.08.2026. (menstrualni ciklus, dnevna/nedeljna
-merenja, napredak po vežbi u Grafikonima, BOT-PROMPT.md za oba dizajnera)
+Poslednje ažuriranje: 19.08.2026. (Status logika doterana na 6 kategorija,
+Feedback posle treninga se seli u Google tabelu, KG/Odrađeno uklonjeni iz
+PDF-a, ispravljen bug sa preklapanjem podnožja pri štampi, pravilo o pauzi,
+štampa po delovima, deblje/primetnije linije u nedeljnoj tabeli)
 
 ---
 
@@ -27,15 +29,39 @@ Oba dizajnera rade, otvaraju se duplim klikom, prave PDF.
 
 ### Specifično za WORKOUTS
 - Tabela nedeljnog volumena - računa se sama iz vežbi i serija
-- Kalkulator duple progresije (trenerski, **ne štampa se**)
+- **19.08.2026 - kalkulator duple progresije uklonjen** (dugme `progresija`,
+  dnevnik istorije po klijentu/vežbi) - redundantan otkad Status u Google
+  tabeli radi isti posao uživo ("vidi celokupni kod, skloni šta je
+  redundantno", korisnikove reči)
 - Deload (seče serije **i** kilažu) i devolume (samo serije)
-- KG i Odrađeno su **prava polja** - kucaju se u dizajneru; ako ostanu
-  prazna, u PDF-u izlaze kao linija za ruku
+- **19.08.2026 - KG i Odrađeno su uklonjeni iz dizajnera i PDF-a.** Otkad
+  postoji Google tabela (vidi niže), nema smisla da se te dve kolone i
+  dalje nude na fiksnom dokumentu - klijentkinja ih upisuje uživo tamo.
+  Polje i dalje postoji u state-u (koristi ga trenerski kalkulator
+  progresije), samo se više nigde ne renderuje kao input.
+- **19.08.2026 - Feedback posle treninga se više ne štampa.** Pitanja se i
+  dalje uređuju u dizajneru, ali cela sekcija ide pod `no-print` - odgovori
+  se sad pišu u Google tabeli, ispod odgovarajućeg treninga (vidi niže).
+- **19.08.2026 - pravilo o pauzi je sad JEDNO mesto, ne po vežbi svuda.**
+  Fiksna napomena u dizajneru: pauza je uvek minimum 2 minuta (i pri
+  unilateralnim vežbama, i između strana), u praksi onoliko koliko treba
+  da umor ne utiče na radnu seriju. Polje `pauza` po vežbi je sad opciono
+  (kao Tempo/Zamena) - koristi se SAMO kad vežba odstupa od pravila.
+- **19.08.2026 - štampa po delovima.** Pored postojećeg "Sačuvaj kao PDF"
+  (ceo dokument, nepromenjen), nova dugmad "Uvod (PDF)" i "PDF" po treningu
+  privremeno sakriju ostatak dokumenta i pozovu `window.print()` - i dalje
+  ručno biraš gde snimaš, ali fajl ostaje pravi tekst (ista kvaliteta).
+- **19.08.2026 - ispravljen bug pri štampi:** podnožje (`print-footer`) je
+  koristilo `position:fixed; bottom:-10mm` - negativna vrednost gura
+  fiksni element ISPOD fizičke ivice papira, pa ga Chromium umesto da ga
+  odseče, prelije na sledeću stranu i tamo se preklopi sa sadržajem.
+  Popravljeno na `bottom: 4mm` (unutar donje `@page` margine od 16mm).
 - **Tabela za klijenta** (Google Sheets) - vidi odeljak niže
 - **`WORKOUTS/BOT-PROMPT.md`** - samostalan fajl za lepljenje u DRUGOG bota
   (onaj koji piše sadržaj planova), da zna u kom obliku da izveze gotov
   plan za uvoz ovde. Proveren realnim primerom drugog klijenta - vidi
-  `_REFERENCA/test-bot-prompt.js` (29/0)
+  `_REFERENCA/test-bot-prompt.js` (30/0). Ažuriran 19.08.2026 da odražava
+  uklanjanje KG/Odrađeno i novo pravilo o pauzi.
 
 ### Specifično za DIETS
 - Makroi po sastojku, varijanti, obroku i danu
@@ -54,22 +80,172 @@ Oba dizajnera rade, otvaraju se duplim klikom, prave PDF.
   `test-spec-ishrana.js` (34/0, nov - SPEC.md nikad ranije nije imao svoj
   test) i `test-bot-prompt-ishrana.js` (32/0).
 
+**19.08.2026, drugi krug - DIETS dizajner dobio biblioteku namirnica
+(analognu biblioteci vežbi iz WORKOUTS-a) i ručni unos makroa.** Sastojak
+koji nije prepoznat u bazi (padajuća lista "(ručno, bez baze)") sad ima tri
+editabilna polja **P/100g M/100g UH/100g** direktno u redu (pišu u
+`s.per100`, polje je već postojalo u modelu - samo mu je falila UI). Dugme
+**`↓ baza`** takav sastojak trajno snima u novu biblioteku (`IO.mojeNamirnice`,
+localStorage `dpx_diet_moje_namirnice`), i dodeljuje mu `foodId` - sledeći
+put ga `pogodiNamirnicu` prepoznaje po nazivu, kao i JSON uvoz. Nova stavka
+alatne trake **Biblioteka namirnica** (pretraga/filter + ručno dodavanje +
+brisanje). **Biblioteka jela** dobila pretragu/filter (isti `data-pretraga`
+obrazac kao WORKOUTS), i `sacuvajUBiblioteku` sad dedupe-uje po nazivu -
+ponovno "↓ sačuvaj" AŽURIRA postojeće jelo umesto da pravi duplikat (WORKOUTS-ova
+biblioteka vežbi je ovo već radila, DIETS-ova nije).
+
+**JSON uvoz sad auto-čuva u obe biblioteke** - svaka uvezena varijanta ide u
+Biblioteku jela, a svaki uvezeni sastojak sa gotovim `per100` a bez poznatog
+`foodId` ide u Biblioteku namirnica (korisnikova ideja, verujući da WORKOUTS
+uvoz JSON-a već radi isto za vežbe - **provereno da NE radi**, WORKOUTS
+`izJson`/`uvoziVezbu` ne poziva `sacuvajVezbu` nigde, samo čita iz biblioteke
+da popuni praznine. Ostavljeno tako u WORKOUTS-u za sada, DIETS je dobio
+novo ponašanje po eksplicitnom zahtevu - ako se traži i za WORKOUTS, dodati
+isti obrazac tamo).
+
+**19.08.2026, treći krug - pogrešno pogađanje namirnice (sardine u paradajz
+sosu su se izračunale kao Paradajz).** Uzrok: `pogodiNamirnicu`/`sadrziFrazu`
+davao je veliki fiksni bonus čim se CELO ime neke namirnice pojavi kao cela
+reč bilo gde u upitu, bez obzira gde - "paradajz" kao sporedna reč u opisu
+sosa je tako "otela" pogađanje iako "sardine" (glavni sastojak) uopšte ne
+postoji u bazi. Dodata sigurnosna provera u `pogodiNamirnicu`: prva sadržajna
+reč upita mora da se poklapa sa nazivom/sinonimima pogođene namirnice, inače
+se vraća `null` (ide u ručni unos) umesto pogrešnog spoja. Popravka je prvo
+smanjila prepoznavanje u `test-primer.js` sa 99% na 90% (odbacila i neke
+ranije "slabe ali bezazlene" pogotke tipa suncokretovo ulje -> maslinovo
+ulje) - deo je bio stvarna false-negative (boranija je sinonim za mahune,
+nedostajao u `sin`), deo prava nepoznata namirnica (suncokretovo/susamovo
+ulje nisu ni postojali u bazi) - oba popravljena dodavanjem u `foods.js`,
+vratilo se na 95% (108/114). Preostalih 5% su namerno nejasni "X ili Y"
+opisi u samom tekstu recepta (npr. "spanać ili karfiol") gde ni čovek ne bi
+znao koju namirnicu da izabere bez daljeg konteksta - ispravno ostaju
+neupareni, trener bira ručno.
+
+**Isti krug - tekst se sekao dok se uređuje (ali je ispravno izlazio u PDF).**
+Naslovi varijante/jela/vežbe/treninga i kolone koje umeju da nose duži tekst
+(sastojak naziv, sastojak napomena, obrok napomena u tabeli rasporeda) su
+bili `<input>` polja - ne prelamaju tekst, pa se dugačak naziv vizuelno seče
+kad ga stisnu dugmići pored (npr. "Lateral raise (bocna glava ra…" u
+WORKOUTS-u, "Sardine u paradajz sosu sa p…" u DIETS-u). PDF je uvek bio OK
+jer print koristi "ogledalo" (`.fp` span, `white-space:pre-wrap`), ne sâmo
+polje. Rešenje: ta polja prebačena sa `inp()` na `ta()` (auto-rastuća
+textarea, isti mehanizam koji već rade pauza/tempo/zamena/izvedba) - sad se
+i na ekranu prelama i raste kao što će izgledati u PDF-u. Zahvaćeno u OBA
+dizajnera: `vezbaBlok`/`sekcijaTrening` naziv (WORKOUTS), `varijanta`/
+`sekcijaObrok` naziv, sastojak naziv/napomena, obrok napomena (DIETS).
+
+**19.08.2026, četvrti krug - sastojci tabela u DIETS-u imala previše kolona
+(12), pa se na širini papira sve stiskalo - `rowtools` (dugme za brisanje ×)
+se gurao van vidljivog dela, delovalo je kao da brisanje/menjanje sastojaka
+uopšte ne postoji.** Spojeno: 3 ručna P/M/UH polja u jednu kolonu
+(`.tri` - tri uska polja jedno pored drugog), 3 izračunata P/M/UH u jednu
+kolonu (tri `<span data-calc>` razdvojena kosom crtom, ista logika
+`osveziRacun()`-a, samo sad na `<span>` umesto na `<td>`). Tabela sad ima
+8 kolona umesto 12, plus `.tbl-wrap{overflow-x:auto}` kao sigurnosna mreža
+ako se i dalje ne stigne. Usput nađeno i da je "Obrok N" naziv u tabeli
+**Raspored obroka** (gornji pregled, ne kartica ispod) i dalje bio `inp()`
+umesto `ta()` - propušteno u prošlom krugu, sad ispravljeno.
+
+**Isti krug - Biblioteka namirnica dobila pravo inline uređivanje** za
+sopstvene (moja:true) stavke - naziv/grupa/P/M/UH na 100g su sad direktno
+editabilna polja u samoj listi (ne treba insert-u-plan-pa-presnimi obilazak).
+Nova `IO.azurirajNamirnicu(id, polja)` menja postojeću stavku PO ID-U (ne
+pravi novu, ne dedupe-uje po nazivu - za razliku od `sacuvajNamirnicu`).
+Ugrađene (iz `foods.js`) namirnice ostaju read-only prikaz, namerno - menjaju
+se samo kroz sam `foods.js` fajl. Biblioteka jela i biblioteka vežbi
+(WORKOUTS) i dalje nemaju ovaj inline-edit obrazac - editovanje im i dalje
+ide kroz "ubaci u plan → izmeni → ponovo sačuvaj pod istim nazivom"
+(dedupe-po-nazivu to već ažurira, ne pravi duplikat) - korisnik je rekao da
+mu ni to trenutno "nije korisno", ali pošto obe biblioteke nose ugnježdene
+nizove (sastojci/koraci izvedbe) nije jasno da li bi želeo isti tip
+inline-edita samo za osnovna polja (naziv/oznaka za jela, naziv/pauza/tempo/
+zamena za vežbe) ili nešto drugo - vraćeno mu pitanje umesto nagađanja.
+
+**19.08.2026, peti krug.** `--paper-w` u DIETS-u sa ekranom sa 210mm (prava
+A4 širina) na `min(94vw, 1400px)` - print.css već resetuje `.paper` u
+`@media print`, pa ovo ne menja PDF, samo daje sastojci tabeli više prostora
+na ekranu. Namirnica-iz-baze `<select>` zamenjen `<input list="dl-namirnice">`
++ jedan zajednički `<datalist>` (renderovan jednom u `render()`, ne po
+sastojku) - isto ponašanje dropdown-a (klik pokaže ceo spisak), ali kucanje
+sad filtrira kao brzi search bar, u istom polju. Rešavanje u `naUnos()`:
+tačno poklapanje po nazivu odmah postavlja `foodId`; na `change` (blur) uz
+to i fazi-pogađanje (`IO.pogodiNamirnicu`) kao rezerva, pa se polje "zalepi"
+na tačan naziv. **Biblioteka namirnica - ugrađene stavke (iz `foods.js`)
+sad su i one editabilne**, ne samo ručno dodate - `foods.js` ne može da se
+prepisuje iz browsera, pa se izmena čuva kao "zakrpa" po id-u
+(`dpx_diet_namirnice_override`) koju `IO.sveNamirnice()` prelije preko
+originala; dugme "vrati original" briše zakrpu. `+ varijanta` dugme dodato
+i na dno liste varijanti unutar obroka (ne samo na vrhu kartice), da ne
+treba skrolovati nazad.
+
+**19.08.2026, šesti krug.** `--paper-w` primenjen i na WORKOUTS (bio je
+identičan problem, samo tabele tamo nisu bile toliko zagušene da se
+primeti). **WORKOUTS "Pauza između serija" je sad izmenjivo polje**
+(`plan.napomenaPauza`, podrazumevani tekst u `WS.pauzaDefault`) - i dalje
+JEDNO fiksno mesto po planu, ne po vežbi, ali sad se može prilagoditi
+konkretnom klijentu. Stari planovi bez ovog polja prikazuju podrazumevani
+tekst dok se prvi put ne izmeni (bez migracije). **DIETS "Ciljevi obroka"
+blok - Okvirno vreme i napomena su sad editabilni direktno tu** (isti
+podaci kao gornja tabela Raspored obroka, samo bez skrolovanja do vrha), i
+dodato novo polje `o.napomeneDodatne` (niz) sa dugmetom "+ napomena" za
+dodavanje dodatnih slobodnih napomena po obroku, po istom obrascu kao
+koraci/pitanja svuda drugde u kodu. Provereno da stari sačuvani planovi
+(bez `napomenaPauza`/`napomeneDodatne`) i dalje rendaju bez greške.
+
+Proverio i "↓ baza" dugme kod ručno dodate namirnice (sastojak bez
+foodId-a sa popunjenim P/100g M/100g UH/100g) - kod je ispravan i dugme se
+renderuje (potvrđeno direktnim testom renderovanja), ako se korisniku ne
+vidi najverovatnije je keš stranice pre poslednje runde izmena.
+
+Ostale sitnije stavke istog kruga: red "ZBIR ... poklapa se sa dnevnim
+ciljem" u tabeli rasporeda obroka je sad `no-print` (samo za trenera, ne
+ide u PDF klijentu). Popravljen identičan bug `print-footer` preklapanja
+kao u WORKOUTS-u (`bottom:-10mm` → `bottom:4mm`, ista fizička-ivica-papira
+zamka). Dodato pravilo **lice/obraćanje** u `BOT-PROMPT.md`/`SPEC.md` OBA
+dizajnera - prvo lice za trenera ("javi mi"), drugo lice direktno za
+klijentkinju; usput nađena i ispravljena stvarna nesuslednost u
+`WORKOUTS/BOT-PROMPT.md` ("javi treneru odmah" - trebalo "javi mi odmah",
+`SPEC.md` je već imao ispravnu verziju).
+
 ### Google tabela za klijenta (samo WORKOUTS, za sada)
 
 `_REFERENCA/google/Kod.gs` - Apps Script koji ide u nalog trenera
 (dpxfitnes@gmail.com), pravi tabelu po klijentu sa:
 - karticom **Uputstvo** (sadržajno odvojeno od izgleda - menja se
-  `sadrzajUputstva()`, izgled ostaje netaknut), objašnjava RPE 6-10, sve tri
-  vrednosti kolone Status i kolonu Ciklus
+  `sadrzajUputstva()`, izgled ostaje netaknut), objašnjava RPE 6-10, svih
+  **šest** vrednosti kolone Status, kolonu Ciklus i Feedback posle treninga
 - karticom po **nedelji** bloka, 11 kolona (dodata **Ciklus** kućica pre
   Statusa) - kolona **Status** se računa iz **prve serije** svake vežbe
   (dogovor 16.08.2026, ne iz svih serija)
+- **Status - 19.08.2026, doterana logika (6 kategorija umesto 3).** Stara
+  verzija je davala pogrešan savet u dva stvarna slučaja koje je trener
+  prijavio: RPE preko 8 dok klijentkinja nije stigla ni do donje granice
+  ponavljanja (sad **Spusti kilažu**, ne "ponovi istu"), i serije "do
+  otkaza" gde cilj nije "još jedno ponavljanje" nego da otkaz padne u
+  raspon (sad **Kilaža je dobra**). Dodata i **Smanji intenzitet** - RPE je
+  prešao CILJANI RPE te vežbe (ne fiksnih 8) a nije blizu otkaza. Cilj
+  "do otkaza" se prepoznaje iz PLANA (`v.serije[0].rpe`, npr. `"10, do
+  otkaza"` - radi i kad je pomešano sa brojem), ne traži se u živoj ćeliji.
+- **Feedback posle treninga - 19.08.2026, seli se ovamo iz PDF-a.** Ispod
+  poslednje vežbe svakog treninga (pre nego što počne sledeći) ide blok
+  pitanja iz `treninzi[].feedback` - kolona B nosi pitanje (kurzivom),
+  kolona I (Napomena, već u opsegu koji klijentkinja sme da menja) je gde
+  upisuje odgovor. `analitika()` ove redove svesno preskače (razlikuje ih
+  od vežbi preko prazne kolone D - "Cilj ponavljanja"), da se ne pojave
+  kao lažne "vežbe" u Podaci/Grafikonima.
 - **Ciklus** - kućica po vežbi (17.08.2026); kad je čekirana, ceo red menja
   boju (ljubičasta `#8B5CF6` / `#F7F4FE`), preko uslovnog formata po grupi.
   Status ćelija zadržava svoju boju jer njena pravila idu prva u listi.
+- **Linije - 19.08.2026, deblje i primetnije** ("teško se videla razlika").
+  Debela linija u brend boji na početku svakog NOVOG treninga, srednja
+  siva linija između vežbi/feedback bloka u istom treningu (bilo tanko
+  `#C9CED6` SOLID za sve, sad `#9AA2AF` SOLID_MEDIUM / brend SOLID_THICK).
 - karticom **Merenja** - **težina/koraci/san svaki dan**, **struk/kukovi
-  jednom nedeljno** (17.08.2026, ranije je sve bilo dnevno) - nedeljne kolone
-  se zasivljuju van dana merenja preko `MOD(ROW()-2,7)<>0` uslovnog formata
+  jednom nedeljno** (17.08.2026, ranije je sve bilo dnevno). **19.08.2026 -
+  Struk/Kukovi se više NE zasivljuju van dana merenja** ("ne ograničavaj
+  kad može da popuni, možda zaboravi") - kolone ostaju isto upisive svaki
+  dan, samo se dan merenja ISTIČE (brend boja, podebljano) preko
+  `MOD(ROW()-2,7)=0` uslovnog formata.
 - skrivenom karticom **Podaci** - sažima sve nedelje po vežbi (KG po nedelji,
   prosek van/u ciklusu); **osvežava se pri SVAKOM pozivu** `napraviTabelu`
   (za razliku od ostalih kartica koje se prave samo jednom), jer je to jedini
@@ -81,27 +257,37 @@ Oba dizajnera rade, otvaraju se duplim klikom, prave PDF.
   ciklusu. Vezuje se preko `INDEX/MATCH` staging formula, ne preko
   QUERY/array-stacking uživo formula (razmatrano, odbačeno kao previše
   rizično bez mogućnosti live testiranja - vidi commit `Ciklus tracking...`).
+  **19.08.2026** - Struk/Kukovi grafikoni dobili `interpolateNulls: true`
+  (6 od 7 ćelija je prazno jer je merenje nedeljno, pa linija bez ovoga
+  nije spajala tačke preko praznina).
 
 Postavljanje: `_REFERENCA/google/UPUTSTVO.md`. **Napomena:** kod je proveren
-kroz `test-kod-gs.js` (72 provere), koji ga stvarno izvršava protiv lažnog
+kroz `test-kod-gs.js` (100 provera), koji ga stvarno izvršava protiv lažnog
 Google Sheets/Drive API-ja (`lazni-apps-script.js`) - uključujući stvarnu
-agregaciju KG/Ciklus podataka kroz više nedelja - ali **nikad nije pokrenut
-na pravom Google nalogu**, jer ja nemam pristup korisnikovom nalogu. Prva
-prava probna izrada tabele treba da se odradi ručno; najrizičniji deo je
-padajuća lista + INDEX/MATCH u Grafikonima (najsloženiji, nikad live-testiran).
+agregaciju KG/Ciklus podataka kroz više nedelja i celu novu Status logiku -
+ali **nikad nije pokrenut na pravom Google nalogu do kraja**, jer ja nemam
+pristup korisnikovom nalogu. Najrizičniji deo je padajuća lista + INDEX/MATCH
+u Grafikonima (najsloženiji, nikad live-testiran).
 
 **17.08.2026:** korisnik je slučajno prvi put pokrenuo skript na
 `dtm.pantovic@gmail.com` (nalog povezan sa Claude sesijom) umesto na
-`dpxfitnes@gmail.com`. Sledeći pokušaj ide na pravi nalog - ništa iz ovog
-projekta to ne zahteva da se menja, samo je vredelo zabeležiti.
+`dpxfitnes@gmail.com`. Radilo je tamo.
+
+**19.08.2026:** prvi pokušaj na pravom nalogu (`dpxfitnes@gmail.com`) je
+zapeo na Google Disk grešci "ne možemo da otvorimo datoteku" na
+`.../macros/u/1/s/.../exec` adresi - najverovatnije mešanje naloga u istom
+Chrome prozoru (`/u/1/` je redni broj naloga u pregledaču, ne mora da se
+poklapa sa nalogom pod kojim je skript objavljen). Rešenje i objašnjenje
+dodati u `UPUTSTVO.md` → "Ako nešto zapne". Da li je stvarno to bio uzrok
+još nije potvrđeno - čeka se sledeći pokušaj.
 
 ---
 
 ## Provere
 
 ```
-node _REFERENCA/test-trening.js     91    motor treninga
-node _REFERENCA/test-render.js      28    prikaz i ispis
+node _REFERENCA/test-trening.js     77    motor treninga
+node _REFERENCA/test-render.js      26    prikaz i ispis
 node _REFERENCA/test-spec.js        76    primeri iz WORKOUTS/SPEC.md stvarno rade
 node _REFERENCA/test-spec-ishrana.js 34   primeri iz DIETS/SPEC.md stvarno rade
 node _REFERENCA/test-seed.js        33    ugrađeni početni šablon
@@ -109,12 +295,12 @@ node _REFERENCA/test-provera.js     23    dugme Provera u oba dizajnera
 node _REFERENCA/test-kvacice.js     12    srpska latinica sa kvačicama svuda
 node _REFERENCA/test-bez-crte.js     1    nigde nema em dash karaktera
 node _REFERENCA/test-diet.js        53    motor ishrane
-node _REFERENCA/test-sheets.js      49    slanje plana u Google tabelu
-node _REFERENCA/test-kod-gs.js      72    Kod.gs stvarno izvršen protiv lažnog Sheets/Drive API-ja
+node _REFERENCA/test-sheets.js      38    slanje plana u Google tabelu
+node _REFERENCA/test-kod-gs.js     100    Kod.gs stvarno izvršen protiv lažnog Sheets/Drive API-ja
 node _REFERENCA/test-bot-prompt.js  30    WORKOUTS/BOT-PROMPT.md primer se stvarno uveze
 node _REFERENCA/test-bot-prompt-ishrana.js 32  DIETS/BOT-PROMPT.md primer se stvarno uveze
                                    ---
-                                    534   prolazi, 0 pada
+                                    535   prolazi, 0 pada
 ```
 
 Vizuelna provera ispisa (traži Edge, Brave ili Chrome - na ovoj mašini je Edge):
@@ -124,7 +310,8 @@ node _REFERENCA/napravi-pdf.js      pravi PDF oba dizajnera u _REFERENCA/pdf/
 node _REFERENCA/slike-strana.js     seče ih na slike po stranama u _REFERENCA/slike/
 ```
 
-Trenutno: plan treninga 18 strana, plan ishrane 17 strana (A4).
+Trenutno: plan treninga 16 strana (bilo 18 - kraće otkad su KG/Odrađeno i
+Feedback uklonjeni iz PDF-a), plan ishrane 17 strana (A4).
 
 ---
 

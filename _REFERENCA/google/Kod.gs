@@ -128,12 +128,16 @@ function napraviTabelu(plan) {
 function napraviNedelju(ss, plan, naslov) {
   var sh = ss.insertSheet(naslov);
   var redovi = [];
-  var grupe = [];     // {prvi, zadnji, maxPon} po vezbi - za formulu statusa i ciklus
+  var grupe = [];             // {prvi, zadnji, min, max, otkaza, ciljBroj} po vezbi
+  var treninziGranice = [];   // prvi red svakog NOVOG treninga - za debelu liniju
+  var feedbackRedovi = [];    // {prvi, zadnji} - blokovi feedback pitanja
 
   redovi.push(['Trening', 'Vežba', 'Serija', 'Cilj ponavljanja', 'Cilj RPE',
                'KG', 'Odrađeno', 'RPE', 'Napomena', 'Ciklus', 'Status']);
 
   (plan.treninzi || []).forEach(function (t) {
+    treninziGranice.push(redovi.length + 1);
+
     (t.vezbe || []).forEach(function (v) {
       var prvi = redovi.length + 1;
       (v.serije || []).forEach(function (s, k) {
@@ -148,9 +152,32 @@ function napraviNedelju(ss, plan, naslov) {
       });
       var zadnji = redovi.length;
       if (zadnji >= prvi) {
-        grupe.push({ prvi: prvi, zadnji: zadnji, maxPon: gornjaGranica(v), naziv: v.naziv });
+        var raspon = granice(v);
+        var cilj = ciljRpeInfo(v);
+        grupe.push({
+          prvi: prvi, zadnji: zadnji,
+          min: raspon.min, max: raspon.max,
+          otkaza: cilj.otkaza, ciljBroj: cilj.broj,
+          naziv: v.naziv
+        });
       }
     });
+
+    /* Feedback posle treninga (19.08.2026): odgovori se vise ne
+       upisuju u fiksni PDF (nema smisla popunjavati fiksan dokument
+       naknadno) - sele se ovamo, kao blok ispod poslednje vezbe tog
+       treninga, pre nego sto pocne sledeci trening. Kolona B nosi
+       pitanje, kolona I (Napomena) je gde klijentkinja upisuje
+       odgovor - vec je u opsegu koji nije zasticen (PRVA_UPIS..ZADNJA_UPIS). */
+    if ((t.feedback || []).length) {
+      var fPrvi = redovi.length + 1;
+      t.feedback.forEach(function (pitanje, fi) {
+        redovi.push([
+          fi === 0 ? 'Feedback' : '', pitanje, '', '', '', '', '', '', '', '', ''
+        ]);
+      });
+      feedbackRedovi.push({ prvi: fPrvi, zadnji: redovi.length });
+    }
   });
 
   if (redovi.length < 2) redovi.push(['', '', '', '', '', '', '', '', '', '', '']);
@@ -168,27 +195,71 @@ function napraviNedelju(ss, plan, naslov) {
 
     /* Status se racuna SAMO iz prve serije svake vezbe (dogovor
        16.08.2026) - ne iz najslabije ili poslednje. */
-    var f = '=IF(F' + g.prvi + '="","",' +
-            'IF(H' + g.prvi + '>8,"Ponovi istu kilažu",' +
-            'IF(G' + g.prvi + '>=' + g.maxPon + ',"Diži kilažu",' +
-            '"Cilj "&(G' + g.prvi + '+1)&" ponavljanja")))';
-    sh.getRange(g.prvi, KOL_STATUS).setFormula(f);
+    sh.getRange(g.prvi, KOL_STATUS).setFormula(formulaStatus(g));
   });
 
-  stilizujNedelju(sh, redovi.length, grupe);
+  stilizujNedelju(sh, redovi.length, grupe, treninziGranice, feedbackRedovi);
   return sh;
 }
 
-/* gornja granica raspona ponavljanja, npr. "8-12" -> 12 */
-function gornjaGranica(v) {
+/* donja/gornja granica raspona ponavljanja, npr. "8-12" -> {min:8,max:12}.
+   Jedan broj bez opsega (npr. "12") tretira se kao min=max=12. */
+function granice(v) {
   var s = ((v.serije || [])[0] || {}).ponavljanja || '8-12';
   var m = String(s).match(/(\d+)\s*[-–]\s*(\d+)/);
-  if (m) return Number(m[2]);
+  if (m) return { min: Number(m[1]), max: Number(m[2]) };
   var j = String(s).match(/(\d+)/);
-  return j ? Number(j[1]) : 12;
+  var n = j ? Number(j[1]) : 12;
+  return { min: n, max: n };
 }
 
-function stilizujNedelju(sh, brRedova, grupe) {
+/* Cilj RPE prve serije - "otkaza" ako pominje "do otkaza" makar i uz
+   broj ispred (npr. "10, do otkaza"), inace ciljani broj ako postoji.
+   Ovo se cita iz PLANA (trenerski unos), ne iz zive celije - klijentkinja
+   ne menja kolonu Cilj RPE, pa nema potrebe da se to trazi u samoj tabeli. */
+function ciljRpeInfo(v) {
+  var s = String(((v.serije || [])[0] || {}).rpe || '');
+  var otkaza = /do\s*otkaza/i.test(s);
+  var m = s.match(/(\d+)/);
+  return { otkaza: otkaza, broj: m ? Number(m[1]) : null };
+}
+
+/* Gradi formulu za kolonu Status, na osnovu prve serije vezbe (g.prvi).
+   Kategorije (dogovor 19.08.2026):
+   - "do otkaza" cilj: ispod raspona -> Spusti kilažu, iznad -> Diži
+     kilažu, u raspona -> Kilaža je dobra (nema "jos jedno ponavljanje"
+     smisla kod seta do otkaza).
+   - obican broj cilj: RPE>8 i ispod raspona -> Spusti kilažu (definitivno
+     preteska); RPE>8 -> Ponovi istu kilažu; RPE preko CILJANOG RPE (ne
+     preko 8) -> Smanji intenzitet (blaze upozorenje, precenila je tempo
+     tog seta iako nije blizu otkaza); na vrhu raspona -> Diži kilažu;
+     inace -> Cilj o+1 ponavljanja. */
+function formulaStatus(g) {
+  var r = g.prvi;
+  var F = 'F' + r, G = 'G' + r, H = 'H' + r;
+
+  if (g.otkaza) {
+    return '=IF(' + F + '="","",' +
+      'IF(' + G + '<' + g.min + ',"Spusti kilažu",' +
+      'IF(' + G + '>' + g.max + ',"Diži kilažu",' +
+      '"Kilaža je dobra")))';
+  }
+
+  var precenio = g.ciljBroj != null
+    ? 'IF(' + H + '>' + g.ciljBroj + ',"Smanji intenzitet",'
+    : '';
+  var zatvori = g.ciljBroj != null ? ')' : '';
+
+  return '=IF(' + F + '="","",' +
+    'IF(AND(' + H + '>8,' + G + '<' + g.min + '),"Spusti kilažu",' +
+    'IF(' + H + '>8,"Ponovi istu kilažu",' +
+    precenio +
+    'IF(' + G + '>=' + g.max + ',"Diži kilažu",' +
+    '"Cilj "&(' + G + '+1)&" ponavljanja")' +
+    zatvori + ')))';
+}
+
+function stilizujNedelju(sh, brRedova, grupe, treninziGranice, feedbackRedovi) {
   var brDatihRedova = Math.max(1, brRedova - 1);
 
   /* zaglavlje */
@@ -212,11 +283,31 @@ function stilizujNedelju(sh, brRedova, grupe) {
   /* status */
   sh.getRange(2, KOL_STATUS, brDatihRedova, 1).setFontWeight('bold');
 
-  /* razdvoji vezbe linijom */
-  grupe.forEach(function (g) {
-    sh.getRange(g.prvi, 1, 1, KOL_STATUS)
-      .setBorder(true, null, null, null, null, null, '#C9CED6',
-                 SpreadsheetApp.BorderStyle.SOLID);
+  /* feedback blokovi - pitanje kurzivom, drugacije od vezbi da se
+     odmah vidi da nije deo trenirnog plana */
+  feedbackRedovi.forEach(function (f) {
+    sh.getRange(f.prvi, 2, f.zadnji - f.prvi + 1, 1)
+      .setFontStyle('italic').setFontColor(SIVA_TEKST);
+    sh.getRange(f.prvi, 1).setFontWeight('bold').setFontColor(BOJA);
+  });
+
+  /* razdvajanje linijama (18.08.2026 - "malo tesko da se vidi razlika"):
+     DEBLJA linija na pocetku SVAKOG NOVOG treninga (u brend boji), tanja
+     ali primetnija linija izmedju vezbi/feedback bloka u istom treningu. */
+  var treningSet = {};
+  treninziGranice.forEach(function (r) { treningSet[r] = true; });
+
+  var svePocetne = grupe.map(function (g) { return g.prvi; })
+    .concat(feedbackRedovi.map(function (f) { return f.prvi; }))
+    .sort(function (a, b) { return a - b; });
+
+  svePocetne.forEach(function (r) {
+    var debela = !!treningSet[r];
+    sh.getRange(r, 1, 1, KOL_STATUS)
+      .setBorder(true, null, null, null, null, null,
+                 debela ? BOJA : '#9AA2AF',
+                 debela ? SpreadsheetApp.BorderStyle.SOLID_THICK
+                        : SpreadsheetApp.BorderStyle.SOLID_MEDIUM);
   });
 
   /* sirine */
@@ -306,9 +397,12 @@ function napraviMerenja(ss, plan) {
   sh.getRange(2, 1, brDana, 1).setNumberFormat('dd.MM.yyyy.')
     .setBackground('#FFFFFF').setFontColor('#3D434D');
 
-  /* sve popunjive kolone dobijaju bazni ton - Struk/Kukovi se
-     posle preklapaju uslovnim formatom na dane koji nisu pocetak
-     nedelje (jeftinije za skript nego red-po-red petlja) */
+  /* sve popunjive kolone dobijaju isti bazni ton - namerno JEDNAK za
+     sve dane. Struk/Kukovi su nedeljni, ali polje ne sme da izgleda
+     "zakljucano" na ostale dane (klijentkinja moze da zaboravi i
+     upise koji drugi dan - treba da ostane citljivo i upisivo).
+     Umesto da ostatak nedelje zatamnimo/zasivimo, SAMO dan merenja
+     dobija jaci naglasak preko uslovnog formata ispod. */
   [2, 3, 4, 5, 6, 7].forEach(function (kol) {
     sh.getRange(2, kol, brDana, 1).setBackground(BOJA_SOFT)
       .setBorder(true, true, true, true, true, true, BOJA_LINE,
@@ -317,8 +411,8 @@ function napraviMerenja(ss, plan) {
 
   var opsegNedeljni = [sh.getRange(2, 3, brDana, 1), sh.getRange(2, 4, brDana, 1)];
   var praviloNedeljno = SpreadsheetApp.newConditionalFormatRule()
-    .whenFormulaSatisfied('=MOD(ROW()-2,7)<>0')
-    .setBackground('#F1F2F4').setFontColor('#C7CCD3')
+    .whenFormulaSatisfied('=MOD(ROW()-2,7)=0')
+    .setBackground(BOJA).setFontColor('#FFFFFF').setBold(true)
     .setRanges(opsegNedeljni)
     .build();
   sh.setConditionalFormatRules([praviloNedeljno]);
@@ -349,7 +443,10 @@ function analitika(ss, brNedelja) {
     for (var i = 0; i < vals.length; i++) {
       var red = vals[i];
       var naziv = red[1];              // B: Vezba (samo prvi red grupe ga ima)
-      if (!naziv) continue;
+      var ciljPon = red[3];            // D: Cilj ponavljanja - prazno kod feedback redova,
+                                        // pa ovo razlikuje pravu vezbu od feedback pitanja
+                                        // (kolona B kod feedback reda nosi TEKST PITANJA, ne naziv vezbe)
+      if (!naziv || !ciljPon) continue;
 
       var kg = red[5];                 // F: KG
       var ciklus = red[KOL_CIKLUS - 1] === true;
@@ -473,6 +570,9 @@ function napraviGrafikone(ss, plan) {
       .setOption('colors', [BOJA])
       .setOption('curveType', 'function')
       .setOption('pointSize', 3)
+      /* Struk/Kukovi su nedeljni - 6 od 7 celija je prazno, pa bez
+         ovoga linija ne spaja tacke preko praznina (18.08.2026). */
+      .setOption('interpolateNulls', true)
       .setOption('hAxis', { format: 'dd.MM', slantedText: true })
       .setOption('width', 780)
       .setOption('height', 260)
@@ -655,11 +755,17 @@ function sadrzajUputstva(ime) {
   blokovi.push({ tip: 'odeljak', tekst: 'Kolona Status' });
   blokovi.push({ tip: 'tekst', tekst: 'Popunjava se sama, čim upišeš prvu seriju vežbe:' });
   blokovi.push({ tip: 'status', bg: '#E8F5EE', boja: '#1A7F4B', tekst: 'Diži kilažu',
-    opis: 'prva serija je na vrhu raspona - sledeći put ide teža kilaža' });
+    opis: 'prva serija je na vrhu raspona uz podnošljiv napor - sledeći put ide teža kilaža' });
   blokovi.push({ tip: 'status', bg: BOJA_SOFT, boja: BOJA, tekst: 'Cilj X ponavljanja',
     opis: 'ista kilaža, cilj je jedno ponavljanje više' });
+  blokovi.push({ tip: 'status', bg: '#FFF9E6', boja: '#8A6D00', tekst: 'Smanji intenzitet',
+    opis: 'serija je bila teža nego što je trebalo za tu vežbu - sledeći put malo manja kilaža ili malo manje ponavljanja' });
   blokovi.push({ tip: 'status', bg: '#FFF4E6', boja: '#B25000', tekst: 'Ponovi istu kilažu',
-    opis: 'bilo je preteško, ostajemo isto još jedan trening' });
+    opis: 'bilo je skoro do otkaza, ostajemo isto još jedan trening' });
+  blokovi.push({ tip: 'status', bg: '#FDEAEA', boja: '#B3261E', tekst: 'Spusti kilažu',
+    opis: 'skoro do otkaza, a nisi stigla ni do donje granice ponavljanja - kilaža je definitivno preteška' });
+  blokovi.push({ tip: 'status', bg: '#E8F0FE', boja: '#1A56DB', tekst: 'Kilaža je dobra',
+    opis: 'kod serija "do otkaza" - otkaz je stigao baš u okviru cilja, ostaje ista kilaža' });
   blokovi.push({ tip: 'razmak' });
 
   blokovi.push({ tip: 'odeljak', tekst: 'Kolona Ciklus' });
@@ -676,11 +782,19 @@ function sadrzajUputstva(ime) {
   blokovi.push({ tip: 'tekst', tekst:
     'Koraci i san se takođe upisuju svaki dan.' });
   blokovi.push({ tip: 'tekst', tekst:
-    'Struk i kukovi se mere JEDNOM NEDELJNO - te dve kolone su zasivljene na dane ' +
-    'kad ne treba da ih menjaš, i osvetle se na dan kad treba.' });
+    'Struk i kukovi se mere JEDNOM NEDELJNO - taj dan je istaknut u brend boji da ga lakše ' +
+    'nađeš, ali kolone su otvorene svaki dan. Ako zaboraviš i upišeš neki drugi dan, ' +
+    'slobodno - nije zaključano, samo pokušaj da ostaneš na istom danu iz nedelje u nedelju.' });
   blokovi.push({ tip: 'tekst', tekst:
     'Kartica Grafikoni prikazuje sva merenja kroz vreme, i napredak po vežbi ako izabereš ' +
     'vežbu iz padajuće liste. Sve se ažurira automatski.' });
+  blokovi.push({ tip: 'razmak' });
+
+  blokovi.push({ tip: 'odeljak', tekst: 'Feedback posle treninga' });
+  blokovi.push({ tip: 'tekst', tekst:
+    'Na dnu svakog treninga (ispod poslednje vežbe, pre nego što počne sledeći trening) ' +
+    'stoji nekoliko pitanja, kurzivom. Odgovor upisuješ pored pitanja, u istoj koloni gde ' +
+    'i Napomenu. Ne moraš da čekaš kraj nedelje - piši odmah dok je sveže.' });
   blokovi.push({ tip: 'razmak' });
 
   blokovi.push({ tip: 'tekst', bold: true, tekst:

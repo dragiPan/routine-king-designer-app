@@ -1,9 +1,7 @@
 /* ============================================================
-   Provera veze sa Google Sheets.
-
-   Najvažnije što ovde stoji: status koji tabela računa sama mora
-   da se slaže sa kalkulatorom progresije u dizajneru. Ako se ta
-   dva raziđu, ti i klijentkinja gledate različite preporuke.
+   Provera veze sa Google Sheets: šta se šalje formom, i da je
+   Kod.gs/UPUTSTVO.md na mestu i celovito (stvarno IZVRŠAVANJE
+   Kod.gs je pokriveno u test-kod-gs.js).
 
    Pokretanje:  node _REFERENCA/test-sheets.js
    ============================================================ */
@@ -95,50 +93,7 @@ t('ne šalje se prazan KG', v0.serije[0].kg === undefined, JSON.stringify(v0.ser
 t('poruka nije prevelika za jedan zahtev', sirovo.length < 60000, sirovo.length + ' znakova');
 
 /* ============================================================ */
-console.log('\n3 · Status u tabeli gleda SAMO prvu seriju (dogovor 16.08.2026)');
-
-/* Kod.gs formula od 16.08.2026. referencira samo prvi red svake
-   vežbe (prvu seriju) - ostale serije se namerno ne broje, čak i
-   ako su lošije. To se ovde ogleda tako što se i WS.sledeciKorak
-   poziva samo sa prvom serijom, pa oba moraju da se slože. Stvarno
-   izvršavanje Kod.gs formule je pokriveno u test-kod-gs.js. */
-function statusIzTabele(maxPon, prvoPon, prviRpe) {
-  if (prvoPon == null || prvoPon === '') return '';
-  if (prviRpe > 8) return 'Ponovi istu kilažu';
-  if (prvoPon >= maxPon) return 'Diži kilažu';
-  return 'Cilj ' + (prvoPon + 1) + ' ponavljanja';
-}
-
-const vezba = { serije: [{ ponavljanja: '8-12' }, { ponavljanja: '8-12' }], skok: 2.5, slozena: true };
-
-const slucajevi = [
-  { opis: 'prva serija 12, RPE 8',  prviPon: 12, prviRpe: 7, ocek: 'dizi' },
-  { opis: 'prva serija 12, RPE 9',  prviPon: 12, prviRpe: 9, ocek: 'ponovi' },
-  { opis: 'prva serija 8, RPE 7',   prviPon: 8,  prviRpe: 7, ocek: 'dodaj' },
-  { opis: 'prva serija 11, RPE 7',  prviPon: 11, prviRpe: 7, ocek: 'dodaj' },
-  { opis: 'prva serija 12, RPE 8.5', prviPon: 12, prviRpe: 8.5, ocek: 'ponovi' }
-];
-
-slucajevi.forEach(s => {
-  const korak = WS.sledeciKorak(vezba, { kg: 40, ponavljanja: [s.prviPon], rpe: s.prviRpe });
-  const izTabele = statusIzTabele(12, s.prviPon, s.prviRpe);
-
-  t('dizajner (prva serija): ' + s.opis + ' -> ' + s.ocek, korak.akcija === s.ocek, korak.akcija);
-
-  const slaze =
-    (korak.akcija === 'dizi'   && izTabele === 'Diži kilažu') ||
-    (korak.akcija === 'ponovi' && izTabele === 'Ponovi istu kilažu') ||
-    (korak.akcija === 'dodaj'  && izTabele === 'Cilj ' + korak.ciljPonavljanja + ' ponavljanja');
-  t('tabela se slaže: ' + s.opis, slaze, izTabele + '  vs  ' + korak.akcija + '/' + korak.ciljPonavljanja);
-});
-
-/* druga (loša) serija ne sme da promeni status - to je poenta izmene */
-const losaDruga = statusIzTabele(12, 12, 7);   // prva serija odlicna
-t('loša druga serija se ignoriše (proverava je stvarna formula u test-kod-gs.js)',
-  losaDruga === 'Diži kilažu', losaDruga);
-
-/* ============================================================ */
-console.log('\n4 · Apps Script kod je na mestu i celovit');
+console.log('\n3 · Apps Script kod je na mestu i celovit');
 
 const gs = fs.readFileSync(path.join(KOREN, '_REFERENCA', 'google', 'Kod.gs'), 'utf8');
 t('Kod.gs postoji', gs.length > 3000, gs.length + ' znakova');

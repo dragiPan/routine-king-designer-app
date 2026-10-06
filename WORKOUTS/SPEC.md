@@ -127,16 +127,14 @@ koliko ima.
 Tabela volumena se **računa sama** iz vežbi i serija. Ne šalje se u JSON-u i ne
 može ručno da se pregazi - upravo zato ne može da se raziđe sa stvarnim planom.
 
-### `kg` i `odrađeno` - namerno ostaju prazni
+### `kg` i `odrađeno` - namerno se nikad ne šalju
 
 **Ne popunjavaj `serije[].kg` ni `serije[].odradjeno`.**
 
-Te dve kolone u gotovom PDF-u ostaju kao prazne linije sa oznakom
-*(upisuješ ti)* - klijentkinja ih popunjava rukom u teretani. To je deo
-metodologije, nije propust.
-
-Kilaža za sledeći trening se računa u samom dizajneru, dugmetom **progresija**
-na svakoj vežbi. To je trenerski alat i **ne štampa se**.
+Te vrednosti klijentkinja upisuje uživo u Google tabeli koju dizajner sam
+generiše iz istog JSON-a (19.08.2026) - u samom PDF-u tih kolona nema. Kolona
+**Status** u toj tabeli sama računa šta ide sledeće, iz prve serije svake
+vežbe - nema posebnog trenerskog kalkulatora u dizajneru za to.
 
 ---
 
@@ -252,8 +250,12 @@ Pravila:
   dosadašnja praksa ih ne koristi, može i bez njih.
 - Nikad ne koristi em dash (Unicode U+2014, dugačku crtu) - koristi
   običnu crtu "-".
-- NIKAD ne popunjavaj "kg" ni "odradjeno" u serijama. Te kolone klijent
-  popunjava rukom u teretani (ili u Google tabeli, ako je dobije).
+- NIKAD ne popunjavaj "kg" ni "odradjeno" u serijama. Te vrednosti klijent
+  upisuje uživo u Google tabeli - u PDF-u tih kolona više nema.
+- "pauza" izostavi po pravilu - dizajner sam ubacuje opšte pravilo (uvek
+  minimum 2 minuta, i pri unilateralnim vežbama, u praksi onoliko koliko
+  treba da umor ne utiče na radnu seriju, može biti i 5+ min). Popuni je
+  SAMO kad ta vežba treba nešto drugačije, i napiši i zašto.
 - "udeo" je 1 kad vežba puni grupu u celosti, 0.5 kad je puni upola
   (npr. rumunsko mrtvo: gluteus 1, zadnja loža 0.5).
 - Ne šalji tabelu volumena, ona se računa automatski.
@@ -268,10 +270,13 @@ Pravila:
   pitanje baš o tome) - ne šalji uvek ista 2 generička pitanja.
 - NE stavljaj u "legenda" objašnjenja tipa "ŽUTA POLJA" / "SIVA POLJA" -
   to je iz starog Excel šablona sa obojenim ćelijama. Dizajner nema
-  obojena polja; kolone za ručni upis već imaju oznaku "(upisuješ ti)"
-  u samom zaglavlju, ne treba dodatna legenda za to.
+  obojena polja, a KG/Odrađeno ni ne postoje u PDF-u - ne treba legenda.
 - Ne pravi posebnu nedeljnu tabelu za upis kilaže po nedeljama (stari
   Excel list "Progresija") - tu funkciju sad radi Google tabela koju
   dizajner sam generiše.
+- Lice/obraćanje: kad rečenica pominje trenera, piši u prvom licu
+  ("javi mi", ne "javi treneru"). Kad se obraća klijentkinji, obraćaj
+  joj se direktno u drugom licu ("uradi", "javi", ne bezlično/treće
+  lice). Važi za "napomene", "zamena", "komentar" i slična polja.
 - Vrati SAMO JSON, bez objašnjenja oko njega.
 ```
