@@ -54,11 +54,14 @@ function pripremi(folder, kljuc, planFajl, ime) {
 }
 
 function uPdf(htmlPut, pdfPut) {
+  try { fs.unlinkSync(pdfPut); } catch (e) {}
   const url = 'file:///' + htmlPut.replace(/\\/g, '/').replace(/ /g, '%20');
   execFileSync(BROWSER, [
     '--headless=new',
     '--disable-gpu',
     '--no-sandbox',
+    '--user-data-dir=' + path.join(require('os').tmpdir(), 'dpx-pdf-' + Date.now()),
+    '--disk-cache-size=1',
     '--no-pdf-header-footer',
     '--print-to-pdf-no-header',
     '--virtual-time-budget=6000',
@@ -66,6 +69,8 @@ function uPdf(htmlPut, pdfPut) {
     '--print-to-pdf=' + pdfPut,
     url
   ], { stdio: 'pipe', timeout: 90000 });
+  for (let i = 0; i < 40; i++) { if (fs.existsSync(pdfPut) && Date.now() - fs.statSync(pdfPut).mtimeMs < 60000) return; Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 500); }
+  throw new Error('PDF nije napisan (stari fajl)');
 }
 
 const poslovi = [

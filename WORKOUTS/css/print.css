@@ -8,7 +8,29 @@
 
 @page {
   size: A4;
-  margin: 13mm 13mm 16mm;
+  margin: 13mm 13mm 22mm;
+
+  /* Podnozje na svakoj strani: @page margin box, u donjoj margini
+     DOKUMENTA - van dosega sadrzaja, pa ga crvena leva ivica velike
+     kartice (koja se lomi preko strana) nikad ne preseca. Tekst dolazi
+     iz CSS promenljivih --pf-l / --pf-r koje podesava podnozje() u ui.js. */
+  @bottom-left {
+    content: var(--pf-l, "");
+    font: 7.5pt/1 sans-serif;
+    letter-spacing: .04em;
+    color: #8a93a0;
+    vertical-align: middle;
+    border-top: 1px solid #dfe3e8;
+    padding-top: 0;
+  }
+  @bottom-right {
+    content: var(--pf-r, "");
+    font: 7.5pt/1 sans-serif;
+    letter-spacing: .04em;
+    color: #8a93a0;
+    vertical-align: middle;
+    border-top: 1px solid #dfe3e8;
+  }
 }
 
 @media print {
@@ -92,26 +114,7 @@
 
   .doc-title { font-size: 24pt; }
 
-  /* --- podnozje koje se ponavlja na svakoj strani ---
-     position:fixed u stampi racuna bottom od FIZICKE ivice papira,
-     ne od @page margine - negativna vrednost (bilo je -10mm) gura
-     podnozje ISPOD papira, pa ga Chromium umesto da ga jednostavno
-     odseca, ubaci na sledecu stranu i preklopi njen sadrzaj. Zato
-     mora pozitivna vrednost, unutar donje @page margine (16mm). */
-  .print-footer {
-    display: flex !important;
-    position: fixed;
-    bottom: 4mm;
-    left: 0;
-    right: 0;
-    font-size: 7.5pt;
-    letter-spacing: .04em;
-    color: var(--ink-3);
-    border-top: 1px solid var(--line);
-    padding-top: 2.5mm;
-    justify-content: space-between;
-  }
 }
 
 /* na ekranu podnozje ne postoji */
-.print-footer { display: none; }
+.print-footer { display: none !important; }

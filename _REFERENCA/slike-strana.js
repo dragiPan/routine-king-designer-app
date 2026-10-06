@@ -16,10 +16,10 @@ const { execFileSync } = require('child_process');
 const KOREN = path.join(__dirname, '..');
 const IZLAZ = path.join(__dirname, 'slike');
 
-/* A4 pri 96 dpi, minus margine iz @page (13mm gore/strane, 16mm dole) */
+/* A4 pri 96 dpi, minus margine iz @page (13mm gore/strane, 22mm dole) */
 const MM = 96 / 25.4;
 const SIRINA = Math.round((210 - 13 - 13) * MM);   // 696
-const VISINA = Math.round((297 - 13 - 16) * MM);   // 1013
+const VISINA = Math.round((297 - 13 - 22) * MM);   // 1013 (stara vrednost, sad ~ 940)
 
 const KANDIDATI = [
   'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',

@@ -458,7 +458,12 @@ window.UI = (function () {
     return h;
   }
 
+  /* Podnozje stampe ide kroz @page margin box (vidi print.css), a tekst mu
+     stize preko CSS promenljivih na <html>. Ostaje i skriven element. */
   function podnozje() {
+    var rs = typeof document !== 'undefined' ? document.documentElement.style : { setProperty: function () {} };
+    rs.setProperty('--pf-l', JSON.stringify((plan.klijent.ime || '') + '  ·  Plan treninga'));
+    rs.setProperty('--pf-r', JSON.stringify(plan.klijent.datum || ''));
     return '<div class="print-footer">' +
       '<span>' + esc(plan.klijent.ime || '') + ' &nbsp;·&nbsp; Plan treninga</span>' +
       '<span>' + esc(plan.klijent.datum || '') + '</span>' +
