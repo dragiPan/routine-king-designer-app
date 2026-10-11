@@ -125,7 +125,22 @@
     /* drzi "ogledalo" za stampu u koraku sa poljem, inace bi PDF
        pokazao staru vrednost onoga sto je upravo otkucano */
     var og = el.nextElementSibling;
-    if (og && og.className.indexOf('fp') === 0) og.textContent = el.value;
+    if (og && og.className.indexOf('fp') === 0) {
+      if (og.tagName === 'A') {           /* polje za video link */
+        var u = UI.bezbedanLink(el.value);
+        if (u) { og.setAttribute('href', u); og.textContent = '▶ Pogledaj izvedbu (YouTube)'; }
+        else   { og.removeAttribute('href'); og.textContent = ''; }
+      } else og.textContent = el.value;
+    }
+
+    /* neobavezan red (.opt) postaje obican cim dobije sadrzaj, da se ne
+       sakrije u PDF-u dok je red na ekranu vec popunjen */
+    var dd = el.closest && el.closest('dd');
+    if (dd && dd.previousElementSibling && dd.previousElementSibling.tagName === 'DT') {
+      var prazno = !String(el.value).trim();
+      dd.classList.toggle('opt', prazno);
+      dd.previousElementSibling.classList.toggle('opt', prazno);
+    }
 
     if (el.tagName === 'TEXTAREA') UI.grow(el);
     UI.osveziRacun();

@@ -128,6 +128,7 @@ Ne treba ti pristup nijednom drugom fajlu - ovaj dokument je samodovoljan.
 | `vezbe[].serije` | ne | ako izostane, dobijaju se 2 serije 8-12 (RPE 7 i 8) |
 | `vezbe[].izvedba` | preporučeno | bar 3 puna koraka, ne telegrafski stil |
 | `vezbe[].zamena` | preporučeno | trener dobija upozorenje ako fali |
+| `vezbe[].video` | **ne šalji** | link ka snimku izvedbe trener upisuje sam, ne izmišljaj linkove |
 | `serije[].kg`, `serije[].odradjeno` | **NIKAD ne šalji** | vidi pravilo ispod |
 | `vezbe[].pauza` | ne | **izostavi po pravilu** - popuni je SAMO ako se ta vežba razlikuje od opšteg pravila o pauzi (vidi pravilo ispod) |
 

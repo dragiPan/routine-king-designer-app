@@ -55,6 +55,28 @@ window.UI = (function () {
     '</span>';
   }
 
+  /* Link ka snimku izvedbe. Samo http(s) - nista drugo ne sme da postane
+     href (javascript: i slicno). Bez protokola dopisuje https://. */
+  function bezbedanLink(s) {
+    s = String(s == null ? '' : s).trim();
+    if (!s) return '';
+    if (!/^[a-z][a-z0-9+.-]*:/i.test(s)) s = 'https://' + s;
+    return /^https?:\/\//i.test(s) ? s : '';
+  }
+
+  /* Polje za link: na ekranu je input, na papiru "ogledalo" je pravi
+     <a href> - Chromium ga u PDF-u pretvara u klikabilan link. */
+  function linkPolje(path, val) {
+    var u = bezbedanLink(val);
+    return '<span class="fw">' +
+      '<input class="f" type="text" data-bind="' + path + '"' +
+        ' value="' + esc(val) + '"' +
+        ' placeholder="npr. https://youtu.be/…  (u PDF-u postaje klikabilan link)">' +
+      '<a class="fp vid"' + (u ? ' href="' + esc(u) + '"' : '') + '>' +
+        (u ? '▶ Pogledaj izvedbu (YouTube)' : '') + '</a>' +
+    '</span>';
+  }
+
   function btn(act, label, opts) {
     opts = opts || {};
     return '<button class="mini' + (opts.cls ? ' ' + opts.cls : '') + '"' +
@@ -360,6 +382,8 @@ window.UI = (function () {
         '<dd' + opt(v.tempo) + '>' + ta(base + '.tempo', v.tempo, { ph: 'npr. 2-0-1-0' }) + '</dd>' +
       '<dt' + opt(v.zamena) + '>Zamena vežbe</dt>' +
         '<dd' + opt(v.zamena) + '>' + ta(base + '.zamena', v.zamena, { ph: 'ako je mašina zauzeta…' }) + '</dd>' +
+      '<dt' + opt(v.video) + '>Video izvedbe</dt>' +
+        '<dd' + opt(v.video) + '>' + linkPolje(base + '.video', v.video) + '</dd>' +
       '<dt' + opt(v.komentar) + '>Napomena trenera</dt>' +
         '<dd' + opt(v.komentar) + '>' + ta(base + '.komentar', v.komentar, { ph: 'na šta da pazi…' }) + '</dd>' +
     '</dl>';
@@ -547,6 +571,7 @@ window.UI = (function () {
     render: render,
     osveziRacun: osveziRacun,
     grow: grow,
+    bezbedanLink: bezbedanLink,
     esc: esc,
     fmt: fmt
   };

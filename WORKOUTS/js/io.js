@@ -59,6 +59,7 @@ window.IO = (function () {
       pauza: vezba.pauza || '',
       tempo: vezba.tempo || '',
       zamena: vezba.zamena || '',
+      video: vezba.video || '',
       izvedba: (vezba.izvedba || []).slice(),
       moja: true
     };
@@ -172,6 +173,7 @@ window.IO = (function () {
       komentar: String(v.komentar || v.napomena || ''),
       tempo:   String(v.tempo || (bib ? bib.tempo : '') || ''),
       zamena:  String(v.zamena || (bib ? bib.zamena : '') || ''),
+      video:   String(v.video || v.link || (bib ? bib.video : '') || '').trim(),
       izvedba: izvedba.length ? izvedba : [''],
       serije:  serije.map(function (s, j) { return uvoziSeriju(s, j, serije.length); })
     };
@@ -385,6 +387,7 @@ window.IO = (function () {
           komentar: dv[2] || '',
           tempo: bib ? bib.tempo : '',
           zamena: bib ? bib.zamena : '',
+          video: bib ? (bib.video || '') : '',
           izvedba: [],
           serije: []
         };
@@ -452,6 +455,7 @@ window.IO = (function () {
         }
         if (/^tempo\s*:/i.test(red))  { vezba.tempo  = red.replace(/^tempo\s*:\s*/i, ''); continue; }
         if (/^zamena\s*:/i.test(red)) { vezba.zamena = red.replace(/^zamena[^:]*:\s*/i, ''); continue; }
+        if (/^(video|link)\s*:/i.test(red)) { vezba.video = red.replace(/^(video|link)\s*:\s*/i, '').trim(); continue; }
         if (/^pauza\s*:/i.test(red))  { vezba.pauza  = red.replace(/^pauza\s*:\s*/i, ''); continue; }
         if (/^grupe?\s*:/i.test(red)) {
           vezba.grupe = red.replace(/^grupe?\s*:\s*/i, '').split(',').map(function (g) {

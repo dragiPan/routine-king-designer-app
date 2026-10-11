@@ -56,6 +56,7 @@ window.WS = (function () {
       komentar: '',
       tempo: '',
       zamena: '',
+      video: '',
       izvedba: [''],
       serije: [prazanaSerija('7'), prazanaSerija('8')]
     };
@@ -126,6 +127,7 @@ window.WS = (function () {
       komentar: '',
       tempo: bib.tempo || '',
       zamena: bib.zamena || '',
+      video: bib.video || '',
       izvedba: (bib.izvedba || ['']).slice(),
       serije: []
     };

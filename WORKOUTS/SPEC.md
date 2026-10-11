@@ -111,6 +111,7 @@ da se menja** u dokumentu - uvoz je polazna tačka, nije konačna reč.
 | `vezbe[].serije` | ne | ako izostane, dobiješ 2 serije 8-12 (RPE 7 i 8) |
 | `vezbe[].izvedba` | preporučeno | ako izostane, uzima se iz biblioteke ako vežba postoji |
 | `vezbe[].zamena` | preporučeno | dizajner te upozori ako fali |
+| `vezbe[].video` | **ne šalji** | link ka snimku izvedbe (YouTube) - trener ga upisuje ručno u dizajneru, u PDF-u je klikabilan. Ne izmišljaj linkove. Ako ga ipak uvoziš: `"video": "https://youtu.be/..."`, a u tekstu `Video: https://...` |
 | `serije[].kg` | **ne šalji** | vidi dole |
 
 ### `grupe` i `udeo` - zašto postoji

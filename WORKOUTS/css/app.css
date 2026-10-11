@@ -717,3 +717,6 @@ td.upis .f {
 }
 td.upis .f:hover  { background: var(--soft); border-bottom-color: var(--ink-3); }
 td.upis .f:focus  { border-bottom-color: var(--accent); }
+
+/* Link ka snimku izvedbe: na papiru klikabilan <a> (PDF cuva link) */
+.fp.vid { color: var(--accent); font-weight: 600; text-decoration: underline; }
