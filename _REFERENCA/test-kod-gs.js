@@ -294,26 +294,21 @@ t('prvi datum merenja = datum plana (01.09.2026)',
   jeDatum(datum1) && datum1.getFullYear() === 2026 && datum1.getMonth() === 8 && datum1.getDate() === 1,
   datum1);
 
-/* Struk/Kukovi: i dalje se ističe nedeljni dan preko uslovnog formata,
-   ali (18.08.2026) više se ne ZASIVLJUJU ostali dani - samo se dan
-   merenja ISTIČE u brend boji. Ostatak nedelje ostaje isti baseline
-   ton kao i sve ostale kolone (nije zaseban rule koji ga zamračuje). */
+/* Struk/Kukovi: NEMA vise "dana merenja" (13.10.2026) - klijentkinja sama
+   bira dan, svi dani su jednako otvoreni. Nedelje se razlikuju
+   naizmenicnim tonom pozadine (blokovi od po 7 dana). */
 const pravilaMer = merenja._pravila || [];
-const praviloNedeljno = pravilaMer.find(p => p.formula && p.formula.includes('MOD('));
-t('postoji pravilo koje IZDVAJA dan merenja Struk/Kukovi', !!praviloNedeljno,
+t('nema uslovnog formata koji izdvaja jedan dan merenja (nema MOD pravila)',
+  !pravilaMer.some(p => p.formula && p.formula.includes('MOD(')),
   JSON.stringify(pravilaMer.map(p => p.formula)));
-t('pravilo pokriva TAČNO kolone Struk(3) i Kukovi(4), ne Težinu/Koraci/San',
-  !!praviloNedeljno && praviloNedeljno.rasponi.length === 2 &&
-  praviloNedeljno.rasponi.every(r => r.c === 3 || r.c === 4),
-  praviloNedeljno && JSON.stringify(praviloNedeljno.rasponi.map(r => r.c)));
-t('pravilo naglašava (bold/brend boja), ne zatamnjuje - nema svetlosive boje teksta iz stare verzije',
-  !!praviloNedeljno && praviloNedeljno.boja !== '#C7CCD3');
-
-/* formula MOD(ROW()-2,7)=0 : red 2 (dan 1) JESTE dan merenja */
-function jeDanMerenja(red) { return (red - 2) % 7 === 0; }
-t('dan 1 (red 2) je nedeljni dan merenja', jeDanMerenja(2) === true);
-t('dan 2 (red 3) NIJE dan merenja (ali ostaje popunjivo, samo bez isticanja)', jeDanMerenja(3) === false);
-t('dan 8 (red 9, tačno nedelju dana kasnije) je opet dan merenja', jeDanMerenja(9) === true);
+const bg = (red, kol) => merenja._mreza[red + ',' + kol] && merenja._mreza[red + ',' + kol].background;
+t('nedelja 1 i nedelja 2 imaju RAZLIČIT ton (naizmenično svetlije/tamnije)',
+  bg(2, 3) && bg(9, 3) && bg(2, 3) !== bg(9, 3), bg(2, 3) + ' vs ' + bg(9, 3));
+t('nedelja 3 ima isti ton kao nedelja 1 (naizmenično)', bg(16, 3) === bg(2, 3), bg(16, 3) + ' vs ' + bg(2, 3));
+t('svih 7 dana jedne nedelje ima isti ton (nijedan dan nije zasivljen/izdvojen)',
+  [2, 3, 4, 5, 6, 7, 8].every(r => bg(r, 3) === bg(2, 3) && bg(r, 4) === bg(2, 4)));
+t('ton važi za sve kolone unosa (Težina..Napomena), ne samo Struk/Kukovi',
+  [2, 3, 4, 5, 6, 7].every(k => bg(2, k) === bg(2, 3)));
 
 /* ============================================================ */
 console.log('\n7 · Grafikoni: 5 merenja (sa interpolateNulls) + 1 napredak po vežbi sa 2 nezavisne linije');
@@ -374,6 +369,11 @@ t('objašnjava kolonu Ciklus', /kolona ciklus|ciklus.{0,80}kućicu|kućicu.{0,80
   spojeno.includes('U ciklusu'));
 t('kaže da ciklus ne menja plan', /ne menja u planu|ništa ne menja/i.test(spojeno));
 t('kaže da su struk i kukovi jednom nedeljno', /JEDNOM NEDELJNO/.test(spojeno));
+t('traži da klijentkinja izabere jedan dan i trudi se da ostane na njemu, ali dozvoljava drugi dan',
+  /Izaberi jedan dan/.test(spojeno) && /nije problem/.test(spojeno) && /bar\s+jedno merenje/.test(spojeno));
+t('NE tvrdi više da je dan merenja istaknut u brend boji', !/istaknut u brend boji/.test(spojeno));
+t('kaže da su feedback pitanja NEOBAVEZNA i da trener sam pregleda kraj nedelje',
+  /NEOBAVEZNO/.test(spojeno) && /Na kraju nedelje ja svakako pregledam/.test(spojeno));
 t('kaže da se koraci i san takođe upisuju svaki dan', /koraci i san.{0,20}svaki dan/i.test(spojeno));
 t('NE tvrdi da su Struk/Kukovi zaključani van dana merenja (sad je samo isticanje)',
   !/zasivljene na dane|osvetle se na dan/i.test(spojeno), spojeno.match(/zasivljene.{0,40}/i));

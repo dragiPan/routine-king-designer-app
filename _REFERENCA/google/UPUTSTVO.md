@@ -91,8 +91,8 @@ Kartice u tabeli:
 | Kartica | Šta je |
 |---|---|
 | **Uputstvo** | objašnjenje za klijentkinju, na srpskom - RPE, Status, Ciklus |
-| **Nedelja 1…N** | jedna kartica po nedelji bloka; ispod poslednje vežbe svakog treninga ide i **Feedback posle treninga** (19.08.2026 - odgovori se više ne pišu u fiksni PDF, upisuju se ovde, kurzivom su izdvojena pitanja) |
-| **Merenja** | težina/koraci/san svaki dan; struk/kukovi jednom nedeljno |
+| **Nedelja 1…N** | jedna kartica po nedelji bloka; ispod poslednje vežbe svakog treninga ide i **Feedback posle treninga** (19.08.2026 - odgovori se više ne pišu u fiksni PDF, upisuju se ovde, kurzivom su izdvojena pitanja; odgovaranje je neobavezno) |
+| **Merenja** | težina/koraci/san svaki dan; struk/kukovi jednom nedeljno, a dan bira klijentkinja (svi dani su otvoreni, nedelje se razlikuju naizmeničnim tonom) |
 | **Grafikoni** | merenja kroz vreme + napredak po vežbi (vidi niže) |
 | **Podaci** | skrivena, radna kartica - ne treba da je diraš |
 

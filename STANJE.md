@@ -254,7 +254,17 @@ klijentkinju; usput nađena i ispravljena stvarna nesuslednost u
   san) + odeljak **Napredak po vežbi**: padajuća lista (validacija na
   `Podaci!A`), grafikon kilaže po nedeljama za izabranu vežbu, i - ako je
   Ciklus ikad obeležen za tu vežbu - grafikon poređenja proseka van/u
-  ciklusu. **13.10.2026 - Ciklus: dve NEZAVISNE linije.** Ranije je grafikon mešao
+  ciklusu. **13.10.2026 - Merenja: klijentkinja sama bira dan za Struk/Kukovi.**
+Uklonjeno isticanje jednog dana (`MOD(ROW()-2,7)=0` pravilo); svi dani su
+jednako otvoreni, a blokovi od po 7 dana naizmenično menjaju ton
+(`BOJA_SOFT` / `MERENJA_TAMNIJE`) uz deblju liniju na prvom danu nedelje.
+Uputstvo: izaberi jedan dan, trudi se da ostaneš na njemu, drugi dan je
+dozvoljen, bar jedno merenje nedeljno. **Feedback posle treninga** je u
+Uputstvu označen kao neobavezan (trener svakako pregleda kraj nedelje).
+Napomena: izmene u `Kod.gs` ne menjaju VEĆ napravljene tabele - treba novi
+Deploy (New version) i nova tabela.
+
+**13.10.2026 - Ciklus: dve NEZAVISNE linije.** Ranije je grafikon mešao
 nedelje u ciklusu i van njega u jednu liniju i poredio samo proseke. Sad
 `Podaci` ima V1..Vn (van ciklusa) i U1..Un (u ciklusu) po vežbi, a Grafikoni
 jedan linijski grafikon sa dve serije (crvena/ljubičasta, `interpolateNulls`).

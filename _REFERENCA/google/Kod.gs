@@ -12,6 +12,7 @@
 var BOJA        = '#E11D48';   // brend boja
 var BOJA_SOFT   = '#FDEFF2';
 var BOJA_LINE   = '#F5B1C0';
+var MERENJA_TAMNIJE = '#F9DAE2';   // naizmenicni ton nedelja u Merenjima
 var SIVA_TEKST  = '#767E8B';
 var KORENI_FOLDER = 'DPX Klijenti';
 
@@ -368,9 +369,9 @@ function stilizujNedelju(sh, brRedova, grupe, treninziGranice, feedbackRedovi) {
 
 /* ============================================================
    MERENJA
-   Tezina, koraci i san su svakodnevni. Struk i kukovi su
-   nedeljni (samo prvi dan svake nedelje od datuma plana) - ostali
-   dani za te dve kolone su namerno zasivljeni.
+   Tezina, koraci i san su svakodnevni. Struk i kukovi se mere
+   jednom nedeljno, ali klijentkinja SAMA bira koji dan - zato su
+   svi dani otvoreni, a nedelje se razlikuju naizmenicnim tonom.
    ============================================================ */
 
 function napraviMerenja(ss, plan) {
@@ -397,25 +398,24 @@ function napraviMerenja(ss, plan) {
   sh.getRange(2, 1, brDana, 1).setNumberFormat('dd.MM.yyyy.')
     .setBackground('#FFFFFF').setFontColor('#3D434D');
 
-  /* sve popunjive kolone dobijaju isti bazni ton - namerno JEDNAK za
-     sve dane. Struk/Kukovi su nedeljni, ali polje ne sme da izgleda
-     "zakljucano" na ostale dane (klijentkinja moze da zaboravi i
-     upise koji drugi dan - treba da ostane citljivo i upisivo).
-     Umesto da ostatak nedelje zatamnimo/zasivimo, SAMO dan merenja
-     dobija jaci naglasak preko uslovnog formata ispod. */
-  [2, 3, 4, 5, 6, 7].forEach(function (kol) {
-    sh.getRange(2, kol, brDana, 1).setBackground(BOJA_SOFT)
+  /* Svih 7 dana je jednako upisivo za SVE kolone (i Struk/Kukovi) - nema
+     "dana merenja" ni zakljucavanja. Klijentkinja sama bira koji dan u
+     nedelji meri, a ako zaboravi moze koji drugi dan. Da se nedelje lakse
+     razlikuju, blokovi od po 7 dana naizmenicno menjaju ton (svetlije /
+     tamnije), uz nesto deblju liniju na prvom danu svake nedelje. */
+  for (var n = 0; n < Math.ceil(brDana / 7); n++) {
+    var prvi = 2 + n * 7;
+    var broj = Math.min(7, brDana - n * 7);
+    var ton = (n % 2 === 0) ? BOJA_SOFT : MERENJA_TAMNIJE;
+    var blok = sh.getRange(prvi, 2, broj, 6);
+    blok.setBackground(ton)
       .setBorder(true, true, true, true, true, true, BOJA_LINE,
                  SpreadsheetApp.BorderStyle.SOLID);
-  });
-
-  var opsegNedeljni = [sh.getRange(2, 3, brDana, 1), sh.getRange(2, 4, brDana, 1)];
-  var praviloNedeljno = SpreadsheetApp.newConditionalFormatRule()
-    .whenFormulaSatisfied('=MOD(ROW()-2,7)=0')
-    .setBackground(BOJA).setFontColor('#FFFFFF').setBold(true)
-    .setRanges(opsegNedeljni)
-    .build();
-  sh.setConditionalFormatRules([praviloNedeljno]);
+    sh.getRange(prvi, 1, 1, 7)
+      .setBorder(true, null, null, null, null, null, BOJA,
+                 SpreadsheetApp.BorderStyle.SOLID_MEDIUM);
+  }
+  sh.setConditionalFormatRules([]);
 
   sh.setColumnWidth(1, 110); sh.setColumnWidth(2, 110); sh.setColumnWidth(3, 100);
   sh.setColumnWidth(4, 110); sh.setColumnWidth(5, 90); sh.setColumnWidth(6, 90);
@@ -773,9 +773,12 @@ function sadrzajUputstva(ime) {
   blokovi.push({ tip: 'tekst', tekst:
     'Koraci i san se takođe upisuju svaki dan.' });
   blokovi.push({ tip: 'tekst', tekst:
-    'Struk i kukovi se mere JEDNOM NEDELJNO - taj dan je istaknut u brend boji da ga lakše ' +
-    'nađeš, ali kolone su otvorene svaki dan. Ako zaboraviš i upišeš neki drugi dan, ' +
-    'slobodno - nije zaključano, samo pokušaj da ostaneš na istom danu iz nedelje u nedelju.' });
+    'Struk i kukovi se mere JEDNOM NEDELJNO. Izaberi jedan dan u nedelji koji ti najbolje ' +
+    'odgovara i trudi se da meriš baš tog dana, iz nedelje u nedelju (npr. svake nedelje ' +
+    'u subotu ujutru). Ako taj dan zaboraviš, nije problem - upiši merenje bilo kog drugog ' +
+    'dana te nedelje, kolone su otvorene svaki dan. Bitno je da u svakoj nedelji imaš bar ' +
+    'jedno merenje. Svaka nedelja je u tabeli drugačije osenčena (svetlije / tamnije) da ih ' +
+    'lakše razlikuješ.' });
   blokovi.push({ tip: 'tekst', tekst:
     'Kartica Grafikoni prikazuje sva merenja kroz vreme, i napredak po vežbi ako izabereš ' +
     'vežbu iz padajuće liste. Sve se ažurira automatski.' });
@@ -785,7 +788,10 @@ function sadrzajUputstva(ime) {
   blokovi.push({ tip: 'tekst', tekst:
     'Na dnu svakog treninga (ispod poslednje vežbe, pre nego što počne sledeći trening) ' +
     'stoji nekoliko pitanja, kurzivom. Odgovor upisuješ pored pitanja, u istoj koloni gde ' +
-    'i Napomenu. Ne moraš da čekaš kraj nedelje - piši odmah dok je sveže.' });
+    'i Napomenu. Odgovaranje je NEOBAVEZNO - upiši samo ako želiš nešto da mi javiš ' +
+    'dok je sveže. Na kraju nedelje ja svakako pregledam celu nedelju (treninge, merenja ' +
+    'i odgovore), a ako mi za neku vežbu, trening ili nedelju posebno kažem da nešto ' +
+    'popuniš, tada to popuni.' });
   blokovi.push({ tip: 'razmak' });
 
   blokovi.push({ tip: 'tekst', bold: true, tekst:
