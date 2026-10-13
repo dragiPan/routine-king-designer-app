@@ -67,6 +67,15 @@ function doGet(e) {
    GLAVNI POSAO
    ============================================================ */
 
+/* Pol klijenta se cita iz polja "Pol / godine" u dizajneru (npr. "Z / 38",
+   "M / 30", "Zenski", "Muski"). Sve sto pocinje sa M / Muski je musko;
+   ostalo (Z, Z sa kvacicom, Zenski, prazno) je zensko - podrazumevano. */
+function jeMusko(plan) {
+  var k = (plan && plan.klijent) || {};
+  var tekst = String(k.pol || k.polGodine || '').trim().toLowerCase();
+  return /^(m(\s|\/|,|\.|$)|mu[sš]k|male|man\b)/.test(tekst);
+}
+
 function napraviTabelu(plan) {
   var ime = (plan.klijent && plan.klijent.ime ? plan.klijent.ime : 'Bez imena').trim();
   var oznaka = plan.oznakaBloka || mesecOznaka(plan);
@@ -127,6 +136,7 @@ function napraviTabelu(plan) {
    ============================================================ */
 
 function napraviNedelju(ss, plan, naslov) {
+  var musko = jeMusko(plan);
   var sh = ss.insertSheet(naslov);
   var redovi = [];
   var grupe = [];             // {prvi, zadnji, min, max, otkaza, ciljBroj} po vezbi
@@ -191,15 +201,17 @@ function napraviNedelju(ss, plan, naslov) {
        je vec dobila prazan string '' iz masovnog setValues() poziva
        gore, a prazan string nije isto sto i FALSE, pa bi bez ovoga
        pocetno stanje kucice bilo neodredjeno. */
-    sh.getRange(g.prvi, KOL_CIKLUS).insertCheckboxes();
-    sh.getRange(g.prvi, KOL_CIKLUS).setValue(false);
+    if (!musko) {   /* muskarci nemaju kolonu Ciklus - nema kucica */
+      sh.getRange(g.prvi, KOL_CIKLUS).insertCheckboxes();
+      sh.getRange(g.prvi, KOL_CIKLUS).setValue(false);
+    }
 
     /* Status se racuna SAMO iz prve serije svake vezbe (dogovor
        16.08.2026) - ne iz najslabije ili poslednje. */
     sh.getRange(g.prvi, KOL_STATUS).setFormula(formulaStatus(g));
   });
 
-  stilizujNedelju(sh, redovi.length, grupe, treninziGranice, feedbackRedovi);
+  stilizujNedelju(sh, redovi.length, grupe, treninziGranice, feedbackRedovi, musko);
   return sh;
 }
 
@@ -260,7 +272,7 @@ function formulaStatus(g) {
     zatvori + ')))';
 }
 
-function stilizujNedelju(sh, brRedova, grupe, treninziGranice, feedbackRedovi) {
+function stilizujNedelju(sh, brRedova, grupe, treninziGranice, feedbackRedovi, musko) {
   var brDatihRedova = Math.max(1, brRedova - 1);
 
   /* zaglavlje */
@@ -344,7 +356,7 @@ function stilizujNedelju(sh, brRedova, grupe, treninziGranice, feedbackRedovi) {
   ];
 
   /* ceo red vezbe menja boju kad je kucica "Ciklus" cekirana */
-  grupe.forEach(function (g) {
+  (musko ? [] : grupe).forEach(function (g) {
     var opsegReda = sh.getRange(g.prvi, 1, g.zadnji - g.prvi + 1, KOL_STATUS);
     pravila.push(
       SpreadsheetApp.newConditionalFormatRule()
@@ -356,6 +368,12 @@ function stilizujNedelju(sh, brRedova, grupe, treninziGranice, feedbackRedovi) {
   });
 
   sh.setConditionalFormatRules(pravila);
+
+  /* muskarci nemaju Ciklus - kolona se sakrije (raspored ostalih kolona
+     ostaje isti, pa Status/Podaci/formule rade identicno) */
+  if (musko) {
+    try { sh.hideColumns(KOL_CIKLUS); } catch (err) { /* nije bitno */ }
+  }
 
   /* upozorenje ako dira zadate kolone (ne blokira, samo pita) */
   try {
@@ -543,6 +561,7 @@ function napraviGrafikone(ss, plan) {
   var podaciSheet = ss.getSheetByName('Podaci');
   if (!merenja || !podaciSheet) return null;
 
+  var musko = jeMusko(plan);
   var brNedelja = plan.nedelja ? Number(plan.nedelja) : 8;
   if (!(brNedelja > 0) || brNedelja > 20) brNedelja = 8;
 
@@ -594,10 +613,12 @@ function napraviGrafikone(ss, plan) {
   r++;
 
   sh.getRange(r, 1, 1, 6).merge().setWrap(true).setFontColor(SIVA_TEKST).setFontSize(10.5)
-    .setValue('Izaberi vežbu - grafikon prikazuje kilažu prve serije kroz nedelje, ' +
-      'u DVE NEZAVISNE LINIJE: van ciklusa i u ciklusu. Dani u ciklusu se porede samo ' +
-      'sa ranijim danima u ciklusu, a ostali dani samo sa ranijim danima van ciklusa - ' +
-      'dve linije se nikad ne mešaju niti porede jedna sa drugom.');
+    .setValue(musko
+      ? 'Izaberi vežbu - grafikon prikazuje kilažu prve serije kroz nedelje.'
+      : 'Izaberi vežbu - grafikon prikazuje kilažu prve serije kroz nedelje, ' +
+        'u DVE NEZAVISNE LINIJE: van ciklusa i u ciklusu. Dani u ciklusu se porede samo ' +
+        'sa ranijim danima u ciklusu, a ostali dani samo sa ranijim danima van ciklusa - ' +
+        'dve linije se nikad ne mešaju niti porede jedna sa drugom.');
   r += 2;
 
   sh.getRange(r, 1).setValue('Vežba:').setFontWeight('bold');
@@ -631,7 +652,7 @@ function napraviGrafikone(ss, plan) {
      (kolone Podaci: V1..Vn su 2..n+1, U1..Un su n+2..2n+1) */
   sh.getRange(r, 1).setValue('Nedelja').setFontWeight('bold');
   sh.getRange(r, 2).setValue('Van ciklusa').setFontWeight('bold');
-  sh.getRange(r, 3).setValue('U ciklusu').setFontWeight('bold').setFontColor(CIKLUS_BOJA);
+  if (!musko) sh.getRange(r, 3).setValue('U ciklusu').setFontWeight('bold').setFontColor(CIKLUS_BOJA);
   r++;
   var redNedeljaOd = r;
   for (var w = 1; w <= brNedelja; w++) {
@@ -640,10 +661,12 @@ function napraviGrafikone(ss, plan) {
       '=IFERROR(INDEX(Podaci!$B$2:$' + slovoZadnjeU + '$' + zadnjiPodaciRed + ',' +
       formulaMatch() + ',' + w + '),"")'
     );
-    sh.getRange(r, 3).setFormula(
-      '=IFERROR(INDEX(Podaci!$B$2:$' + slovoZadnjeU + '$' + zadnjiPodaciRed + ',' +
-      formulaMatch() + ',' + (brNedelja + w) + '),"")'
-    );
+    if (!musko) {
+      sh.getRange(r, 3).setFormula(
+        '=IFERROR(INDEX(Podaci!$B$2:$' + slovoZadnjeU + '$' + zadnjiPodaciRed + ',' +
+        formulaMatch() + ',' + (brNedelja + w) + '),"")'
+      );
+    }
     r++;
   }
   r++;
@@ -653,11 +676,13 @@ function napraviGrafikone(ss, plan) {
      unosa u tom kontekstu se preskacu, ne crtaju kao pad na nulu. */
   var gTrend = sh.newChart()
     .asLineChart()
-    .addRange(sh.getRange(redNedeljaOd - 1, 1, brNedelja + 1, 3))
+    .addRange(sh.getRange(redNedeljaOd - 1, 1, brNedelja + 1, musko ? 2 : 3))
     .setNumHeaders(1)
-    .setOption('title', 'Kilaža po nedeljama: van ciklusa i u ciklusu (svaka linija sama sa sobom)')
-    .setOption('legend', { position: 'bottom' })
-    .setOption('colors', [BOJA, CIKLUS_BOJA])
+    .setOption('title', musko
+      ? 'Kilaža po nedeljama (izabrana vežba)'
+      : 'Kilaža po nedeljama: van ciklusa i u ciklusu (svaka linija sama sa sobom)')
+    .setOption('legend', { position: musko ? 'none' : 'bottom' })
+    .setOption('colors', musko ? [BOJA] : [BOJA, CIKLUS_BOJA])
     .setOption('curveType', 'function')
     .setOption('pointSize', 4)
     .setOption('interpolateNulls', true)
@@ -668,10 +693,12 @@ function napraviGrafikone(ss, plan) {
   sh.insertChart(gTrend.build());
   r += 16;
 
-  sh.getRange(r, 1, 1, 6).merge().setWrap(true).setFontColor(SIVA_TEKST).setFontSize(10)
-    .setValue('Ako za izabranu vežbu Ciklus nikad nije obeležen, ljubičasta linija ostaje ' +
-      'prazna - to je normalno, ne znači grešku. Nedelja u kojoj je vežba rađena samo u jednom ' +
-      'kontekstu ima tačku samo na toj liniji.');
+  if (!musko) {
+    sh.getRange(r, 1, 1, 6).merge().setWrap(true).setFontColor(SIVA_TEKST).setFontSize(10)
+      .setValue('Ako za izabranu vežbu Ciklus nikad nije obeležen, ljubičasta linija ostaje ' +
+        'prazna - to je normalno, ne znači grešku. Nedelja u kojoj je vežba rađena samo u jednom ' +
+        'kontekstu ima tačku samo na toj liniji.');
+  }
 
   return sh;
 }
@@ -695,14 +722,16 @@ function napraviUputstvo(ss, plan) {
   sh.setHiddenGridlines(true);
 
   var r = 1;
-  sadrzajUputstva(ime).forEach(function (blok) {
+  sadrzajUputstva(ime, jeMusko(plan)).forEach(function (blok) {
     r = iscrtajBlok(sh, r, blok);
   });
 
   return sh;
 }
 
-function sadrzajUputstva(ime) {
+function sadrzajUputstva(ime, musko) {
+  /* g(muski, zenski) - oblik reci prema polu klijenta */
+  function g(m, z) { return musko ? m : z; }
   var blokovi = [
     { tip: 'naslov', tekst: 'DPXFITNESS', pod: 'Kako se popunjava ova tabela' }
   ];
@@ -713,25 +742,27 @@ function sadrzajUputstva(ime) {
   blokovi.push({ tip: 'tekst', tekst:
     'Otvori karticu za nedelju u kojoj si - dole na traci kartica: Nedelja 1, Nedelja 2...' });
   blokovi.push({ tip: 'tekst', tekst:
-    'Popunjavaš samo obojene kolone: KG, Odrađeno, RPE, Napomena i Ciklus.' });
-  blokovi.push({ tip: 'tekst', tekst: 'KG - kilaža koju si stvarno koristila u toj seriji.' });
+    'Popunjavaš samo obojene kolone: ' +
+    (musko ? 'KG, Odrađeno, RPE i Napomena.' : 'KG, Odrađeno, RPE, Napomena i Ciklus.') });
+  blokovi.push({ tip: 'tekst', tekst: 'KG - kilaža koju si stvarno ' + g('koristio', 'koristila') + ' u toj seriji.' });
   blokovi.push({ tip: 'tekst', tekst:
-    'Odrađeno - koliko si ponavljanja stvarno uradila u toj seriji.' });
+    'Odrađeno - koliko si ponavljanja stvarno ' + g('uradio', 'uradila') + ' u toj seriji.' });
   blokovi.push({ tip: 'razmak' });
 
   blokovi.push({ tip: 'odeljak', tekst: 'Šta znači RPE' });
   blokovi.push({ tip: 'tekst', tekst:
-    'RPE govori koliko ti je serija bila teška - koliko ponavljanja si još mogla ' +
-    'da uradiš posle poslednjeg koje si stvarno odradila.' });
+    'RPE govori koliko ti je serija bila teška - koliko ponavljanja si još ' +
+    g('mogao', 'mogla') + ' da uradiš posle poslednjeg koje si stvarno ' +
+    g('odradio', 'odradila') + '.' });
   blokovi.push({
     tip: 'tabela',
     naslov: ['RPE', 'Šta znači'],
     redovi: [
       ['10', 'Do otkaza. Nijedno ponavljanje više.'],
-      ['9',  'Mogla si tačno još 1 ponavljanje.'],
-      ['8',  'Mogla si još 2 ponavljanja.'],
-      ['7',  'Mogla si još 3 ponavljanja.'],
-      ['6',  'Lagano. Mogla si još 4 ili više.']
+      ['9',  g('Mogao', 'Mogla') + ' si tačno još 1 ponavljanje.'],
+      ['8',  g('Mogao', 'Mogla') + ' si još 2 ponavljanja.'],
+      ['7',  g('Mogao', 'Mogla') + ' si još 3 ponavljanja.'],
+      ['6',  'Lagano. ' + g('Mogao', 'Mogla') + ' si još 4 ili više.']
     ]
   });
   blokovi.push({ tip: 'razmak' });
@@ -747,11 +778,12 @@ function sadrzajUputstva(ime) {
   blokovi.push({ tip: 'status', bg: '#FFF4E6', boja: '#B25000', tekst: 'Ponovi istu kilažu',
     opis: 'bilo je skoro do otkaza, ostajemo isto još jedan trening' });
   blokovi.push({ tip: 'status', bg: '#FDEAEA', boja: '#B3261E', tekst: 'Spusti kilažu',
-    opis: 'skoro do otkaza, a nisi stigla ni do donje granice ponavljanja - kilaža je definitivno preteška' });
+    opis: 'skoro do otkaza, a nisi ' + g('stigao', 'stigla') + ' ni do donje granice ponavljanja - kilaža je definitivno preteška' });
   blokovi.push({ tip: 'status', bg: '#E8F0FE', boja: '#1A56DB', tekst: 'Kilaža je dobra',
     opis: 'kod serija "do otkaza" - otkaz je stigao baš u okviru cilja, ostaje ista kilaža' });
   blokovi.push({ tip: 'razmak' });
 
+  if (!musko) {   /* kolona Ciklus postoji samo kod zena */
   blokovi.push({ tip: 'odeljak', tekst: 'Kolona Ciklus' });
   blokovi.push({ tip: 'tekst', tekst:
     'Ako si tog dana trenirala u menstrualnom ciklusu, čekiraj kućicu u koloni Ciklus ' +
@@ -766,6 +798,7 @@ function sadrzajUputstva(ime) {
     'prethodnim danima van ciklusa. Tako napredak uvek merimo u istim uslovima. Zato je ' +
     'važno da kućicu čekiraš svaki put kad treniraš u ciklusu, a da je ne čekiraš kad nisi.' });
   blokovi.push({ tip: 'razmak' });
+  }
 
   blokovi.push({ tip: 'odeljak', tekst: 'Merenja' });
   blokovi.push({ tip: 'tekst', tekst:
@@ -941,7 +974,7 @@ function stranica(ime, url, folderUrl, greska) {
   return HtmlService.createHtmlOutput(omot(
     '<h1>Tabela je napravljena</h1>' +
     '<p class="p"><b>' + ime + '</b></p>' +
-    '<p class="p">Pošalji klijentkinji ovaj link - može da upisuje odmah, ' +
+    '<p class="p">Pošalji ovaj link klijentu - upis je moguć odmah, ' +
     'bez naloga i bez prijave:</p>' +
     '<a class="link" href="' + url + '">' + url + '</a>' +
     '<a class="b" href="' + url + '" target="_blank">Otvori tabelu</a>' +

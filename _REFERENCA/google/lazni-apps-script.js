@@ -88,6 +88,7 @@ function napraviLazniAppsScript() {
   LazniList.prototype.clearConditionalFormatRules = function () { this._pravila = []; return this; };
   LazniList.prototype.clear = function () { this._mreza = {}; return this; };
   LazniList.prototype.hideSheet = function () { this._skriven = true; return this; };
+  LazniList.prototype.hideColumns = function (kol) { (this._skriveneKolone = this._skriveneKolone || []).push(kol); return this; };
   LazniList.prototype.getLastRow = function () {
     var max = 0;
     var mreza = this._mreza;

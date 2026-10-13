@@ -38,7 +38,7 @@ function ucitajKodGs() {
   const kod = fs.readFileSync(path.join(KOREN, '_REFERENCA', 'google', 'Kod.gs'), 'utf8');
   vm.runInThisContext(kod, { filename: 'Kod.gs' });
   return {
-    doGet: global.doGet, doPost: global.doPost, napraviTabelu: global.napraviTabelu,
+    doGet: global.doGet, doPost: global.doPost, napraviTabelu: global.napraviTabelu, jeMusko: global.jeMusko,
     granice: global.granice, ciljRpeInfo: global.ciljRpeInfo, formulaStatus: global.formulaStatus,
     SpreadsheetApp: usluge.SpreadsheetApp, DriveApp: usluge.DriveApp
   };
@@ -476,6 +476,56 @@ Object.keys(grafPoZadnjemPozivu._mreza).forEach(k => {
   if (f && f.includes('INDEX(Podaci!') && f.includes('MATCH(')) ima_index_match = true;
 });
 t('postoje INDEX/MATCH formule koje povlače podatke iz Podaci', ima_index_match);
+
+/* ============================================================ */
+console.log('\n13 · Pol klijenta: muškarac nema Ciklus, tekst je u muškom rodu (izbor iz polja "Pol / godine")');
+
+const jm = tekst => sb.jeMusko({ klijent: { polGodine: tekst } });
+const MUSKI = ['M / 31', 'M', 'Muški', 'muski', 'm', 'm/30'];
+const ZENSKI = ['Ž / 28', 'Z', 'Ženski', 'zenski', '', 'Mirjana / 30'];
+t('"M / 31", "M", "Muški", "muski", "m", "m/30" su MUŠKO', MUSKI.every(jm), JSON.stringify(MUSKI.map(jm)));
+t('"Ž / 28", "Z", "Ženski", "zenski", prazno, "Mirjana" su ŽENSKO (podrazumevano)',
+  ZENSKI.every(x => !jm(x)), JSON.stringify(ZENSKI.map(jm)));
+
+const planM = JSON.parse(JSON.stringify(plan));
+planM.klijent.ime = 'Marko Marković';
+planM.klijent.polGodine = 'M / 31';
+sb.napraviTabelu(planM);
+const ssM = sb.SpreadsheetApp.open(sb.DriveApp.getFileById(
+  Object.values(sb.DriveApp.getRootFolder()._podfolderi['DPX Klijenti']._podfolderi['Marko Marković']._fajlovi)[0]._tabela.getId()
+));
+const nM1 = ssM.getSheetByName('Nedelja 1');
+let kucicaM = 0, kucicaZ = 0;
+Object.keys(nM1._mreza).forEach(k => { if (nM1._mreza[k].checkbox) kucicaM++; });
+Object.keys(n1._mreza).forEach(k => { if (n1._mreza[k].checkbox) kucicaZ++; });
+t('žena: ima kućice Ciklus (kontrola)', kucicaZ > 0, kucicaZ);
+t('MUŠKARAC: NEMA nijednu kućicu Ciklus', kucicaM === 0, kucicaM);
+t('MUŠKARAC: kolona Ciklus (10) je sakrivena', (nM1._skriveneKolone || []).includes(10), JSON.stringify(nM1._skriveneKolone));
+t('žena: kolona Ciklus NIJE sakrivena', !(n1._skriveneKolone || []).includes(10));
+const jeCiklusPravilo = p => p.formula && p.formula.indexOf('$J$') !== -1;
+t('MUŠKARAC: nema uslovnog bojenja reda ciklusom', !(nM1._pravila || []).some(jeCiklusPravilo));
+t('žena: ima bojenje reda ciklusom (kontrola)', (n1._pravila || []).some(jeCiklusPravilo));
+t('Status kolona (K) i formula rade isto kod muškarca (raspored kolona nepromenjen)',
+  !!(nM1._mreza['2,11'] && nM1._mreza['2,11'].formula));
+
+const upM = ssM.getSheetByName('Uputstvo');
+const tekstM = Object.keys(upM._mreza).map(k => upM._mreza[k].value).filter(v => typeof v === 'string').join(' | ');
+t('Uputstvo (M) nema "Kolona Ciklus" ni ciklus uopšte', !/Kolona Ciklus|menstrual|U ciklusu/i.test(tekstM));
+t('Uputstvo (M) je u muškom rodu: "koristio", "uradio", "Mogao si", "nisi stigao"',
+  /koristio/.test(tekstM) && /uradio/.test(tekstM) && /Mogao si/.test(tekstM) && /nisi stigao/.test(tekstM));
+const zenskiOblici = /koristila|uradila|Mogla si|nisi stigla|odradila/;
+t('Uputstvo (M) NEMA ženske oblike (koristila, uradila, Mogla si, stigla, odradila)',
+  !zenskiOblici.test(tekstM), (tekstM.match(zenskiOblici) || [''])[0]);
+t('Uputstvo (M) kaže samo KG, Odrađeno, RPE i Napomena (bez Ciklus)', /KG, Odrađeno, RPE i Napomena\./.test(tekstM));
+t('Uputstvo (Ž) i dalje ima Kolona Ciklus, "Mogla si", "koristila" (kontrola)',
+  /Kolona Ciklus/.test(spojeno) && /Mogla si/.test(spojeno) && /koristila/.test(spojeno));
+
+const grM = ssM.getSheetByName('Grafikoni');
+const grafProgM = grM._grafikoni[grM._grafikoni.length - 1];
+t('Grafikon napretka (M): jedna linija, bez "u ciklusu"',
+  grafProgM._opcije.colors.length === 1 && !/ciklus/i.test(grafProgM._opcije.title), JSON.stringify(grafProgM._opcije));
+t('Grafikoni (M): nema pomoćne kolone "U ciklusu"',
+  !Object.keys(grM._mreza).some(k => grM._mreza[k].value === 'U ciklusu'));
 
 /* ============================================================ */
 console.log('\n12 · doGet / doPost rade');

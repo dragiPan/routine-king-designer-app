@@ -120,7 +120,7 @@ window.UI = (function () {
       '<dl class="kv">' +
         '<dt>Ime i prezime</dt><dd>' + inp('klijent.ime', k.ime, { ph: 'Ime i prezime' }) + '</dd>' +
         '<dt>Datum plana</dt><dd>' + inp('klijent.datum', k.datum, { ph: 'dd.mm.gggg' }) + '</dd>' +
-        '<dt>Pol / godine</dt><dd>' + inp('klijent.polGodine', k.polGodine, { ph: 'Ž / 28' }) + '</dd>' +
+        '<dt>Pol / godine</dt><dd>' + inp('klijent.polGodine', k.polGodine, { ph: 'Ž / 28  ili  M / 30' }) + '</dd>' +
         '<dt>Visina / težina</dt><dd>' + inp('klijent.visinaTezina', k.visinaTezina, { ph: '168 cm / 64 kg' }) + '</dd>' +
         '<dt>Cilj</dt><dd>' + ta('klijent.cilj', k.cilj, { ph: 'Rekompozicija / snaga / hipertrofija…' }) + '</dd>' +
         '<dt>Trenažni staž</dt><dd>' + ta('klijent.staz', k.staz, { ph: 'npr. 6 meseci sa pauzama' }) + '</dd>' +

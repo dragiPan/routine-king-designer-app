@@ -157,6 +157,17 @@ Otvoriš tabelu i odmah vidiš na kojim vežbama ide teža kilaža, bez računan
 
 ---
 
+## Pol klijenta: muška i ženska tabela
+
+Jedna skripta pravi obe verzije. Koja će biti, određuje se iz polja
+**Pol / godine** u dizajneru: `M / 31` (ili `Muški`) daje mušku tabelu, a
+`Ž / 28`, `Z`, `Ženski` ili prazno polje daje žensku (podrazumevano). U dijalogu
+**Tabela za klijenta** piše za koga će se napraviti.
+
+Muška tabela je ista, samo što **nema Ciklus**: nema kućica, kolona Ciklus je
+sakrivena, nema ljubičaste linije u Grafikonima ni objašnjenja ciklusa u
+Uputstvu, a sav tekst Uputstva je u muškom rodu (koristio, uradio, mogao...).
+
 ## Kolona Ciklus
 
 Kućica pored svake vežbe - klijentkinja je čekira ako je tog dana trenirala

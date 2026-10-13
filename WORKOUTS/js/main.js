@@ -114,6 +114,12 @@
      UNOS U POLJA
      ============================================================ */
 
+  /* isto pravilo kao jeMusko() u Kod.gs: M / Muški = muško, ostalo = žensko */
+  function polMuski() {
+    var t = String((plan.klijent && plan.klijent.polGodine) || '').trim().toLowerCase();
+    return /^(m(\s|\/|,|\.|$)|mu[sš]k|male|man\b)/.test(t);
+  }
+
   function naUnos(e) {
     var el = e.target;
     var path = el.getAttribute && el.getAttribute('data-bind');
@@ -554,6 +560,8 @@
         '<b>DPX - ' + UI.esc(ime) + ' - Trening - ' + oznakaBloka() + '</b><br>' +
         plan.treninzi.length + ' treninga &nbsp;·&nbsp; ' + brV + ' vežbi &nbsp;·&nbsp; ' +
         brS + ' serija &nbsp;·&nbsp; ' + (plan.nedelja || 8) + ' nedelja<br>' +
+        'Tabela za: <b>' + (polMuski() ? 'muškarca (bez kolone Ciklus)' : 'ženu (sa kolonom Ciklus)') +
+        '</b> <span class="fine">(čita se iz polja Pol / godine: M = muško, Ž = žensko)</span><br>' +
         '<span class="fine">Ide u: Moj disk / DPX Klijenti / ' + UI.esc(ime) + ' /</span>' +
         '</div>';
     }

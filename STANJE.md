@@ -254,7 +254,16 @@ klijentkinju; usput nađena i ispravljena stvarna nesuslednost u
   san) + odeljak **Napredak po vežbi**: padajuća lista (validacija na
   `Podaci!A`), grafikon kilaže po nedeljama za izabranu vežbu, i - ako je
   Ciklus ikad obeležen za tu vežbu - grafikon poređenja proseka van/u
-  ciklusu. **13.10.2026 - Merenja: klijentkinja sama bira dan za Struk/Kukovi.**
+  ciklusu. **13.10.2026 - Pol klijenta (jedna skripta, dve verzije tabele).** `jeMusko(plan)`
+u `Kod.gs` čita polje "Pol / godine" (M / Muški = muško; Ž / Z / Ženski / prazno
+= žensko). Muška tabela: bez kućica Ciklus (kolona J sakrivena, raspored kolona
+nepromenjen pa Status/Podaci rade isto), bez bojenja reda, jedna linija u
+grafikonu napretka, Uputstvo bez ciklusa i u muškom rodu (`g(muški, ženski)`
+pomoćnik u `sadrzajUputstva`). Dijalog "Tabela za klijenta" pokazuje za koga se
+pravi. 120 provera u `test-kod-gs.js`. Tekst koji dolazi iz PLANA (npr. feedback
+pitanja, napomene) piše bot/trener i nije obuhvaćen ovim.
+
+**13.10.2026 - Merenja: klijentkinja sama bira dan za Struk/Kukovi.**
 Uklonjeno isticanje jednog dana (`MOD(ROW()-2,7)=0` pravilo); svi dani su
 jednako otvoreni, a blokovi od po 7 dana naizmenično menjaju ton
 (`BOJA_SOFT` / `MERENJA_TAMNIJE`) uz deblju liniju na prvom danu nedelje.
