@@ -101,36 +101,18 @@ t('ne šalje se prazan KG', v0.serije[0].kg === undefined, JSON.stringify(v0.ser
 t('poruka nije prevelika za jedan zahtev', sirovo.length < 60000, sirovo.length + ' znakova');
 
 /* ============================================================ */
-console.log('\n2b · Posebna adresa za muškarce (neobavezna)');
+console.log('\n2b · Jedna adresa za oba pola, pol se prepoznaje iz polja');
 
-const OPSTA = 'https://script.google.com/macros/s/TEST123/exec';
-const MUSKA = 'https://script.google.com/macros/s/MUSKA456/exec';
 const planZ = JSON.parse(JSON.stringify(plan)); planZ.klijent.polGodine = 'Ž / 28';
 const planM = JSON.parse(JSON.stringify(plan)); planM.klijent.polGodine = 'M / 31';
+t('prepoznaje pol iz polja Pol / godine', IO.polMuski(planM) === true && IO.polMuski(planZ) === false);
+t('nema posebne muške adrese (konfuzno - jedna skripta radi za oba pola)',
+  IO.adresaSkriptaMuska === undefined && IO.adresaZaPlan === undefined);
 
-IO.sacuvajAdresuSkriptaMuska('');
-t('bez posebne adrese: žena i muškarac koriste opštu',
-  IO.adresaZaPlan(planZ) === OPSTA && IO.adresaZaPlan(planM) === OPSTA);
-
-IO.sacuvajAdresuSkriptaMuska(MUSKA);
-t('sa posebnom adresom: muškarac ide na MUŠKU adresu', IO.adresaZaPlan(planM) === MUSKA, IO.adresaZaPlan(planM));
-t('sa posebnom adresom: žena OSTAJE na opštoj (nije pomešano)', IO.adresaZaPlan(planZ) === OPSTA, IO.adresaZaPlan(planZ));
-t('muška adresa ne briše opštu', IO.adresaSkripta() === OPSTA);
-t('prepoznaje pol iz polja', IO.polMuski(planM) === true && IO.polMuski(planZ) === false);
-
-let poslataAkcija = null;
-const origCreate = global.document.createElement;
-global.document.createElement = function (tag) {
-  const el = origCreate.call(global.document, tag);
-  if (tag === 'form') Object.defineProperty(el, 'action', { set(v) { poslataAkcija = v; }, get() { return poslataAkcija; } });
-  return el;
-};
-IO.posaljiUSheets(planM);
-t('slanje muškarca stvarno gađa mušku adresu', poslataAkcija === MUSKA, poslataAkcija);
-IO.posaljiUSheets(planZ);
-t('slanje žene stvarno gađa opštu adresu', poslataAkcija === OPSTA, poslataAkcija);
-global.document.createElement = origCreate;
-IO.sacuvajAdresuSkriptaMuska('');
+poslato = null; IO.posaljiUSheets(planM);
+t('muškarac: šalje se pol "M / 31"', JSON.parse(poslato).klijent.polGodine === 'M / 31', poslato && poslato.slice(0, 80));
+poslato = null; IO.posaljiUSheets(planZ);
+t('žena: šalje se pol "Ž / 28"', JSON.parse(poslato).klijent.polGodine === 'Ž / 28');
 
 /* ============================================================ */
 console.log('\n3 · Apps Script kod je na mestu i celovit');

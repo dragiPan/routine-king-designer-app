@@ -536,9 +536,7 @@
   /* ---------- TABELA ZA KLIJENTA (Google Sheets) ---------- */
 
   function otvoriSheets() {
-    var url = IO.adresaZaPlan(plan);          // adresa koja se STVARNO koristi za ovog klijenta
-    var urlOpsta = IO.adresaSkripta();
-    var urlMuska = IO.adresaSkriptaMuska();
+    var url = IO.adresaSkripta();
     var ime = (plan.klijent.ime || '').trim();
     var brV = plan.treninzi.reduce(function (a, t) { return a + t.vezbe.length; }, 0);
     var brS = plan.treninzi.reduce(function (a, t) { return a + WS.serijaUTreningu(t); }, 0);
@@ -562,25 +560,16 @@
         '</div>';
     }
 
-    var stil = 'border:1px solid var(--line);border-radius:6px;padding:9px 11px';
     h += '<h4 style="margin:18px 0 6px;font-size:13px">Adresa skripta</h4>';
-    h += '<p class="hint">Unosi se samo prvi put. Uputstvo kako se dobija je u ' +
-      '<code>_REFERENCA/google/UPUTSTVO.md</code>.</p>';
-    h += '<label style="font-size:11.5px;font-weight:600">Opšta adresa (žene, a i muškarci dok nema posebne)</label>';
-    h += '<input class="f" id="shUrl" style="' + stil + '" ' +
-      'placeholder="https://script.google.com/macros/s/…/exec" value="' + UI.esc(urlOpsta) + '">';
-    h += '<label style="font-size:11.5px;font-weight:600;display:block;margin-top:10px">' +
-      'Posebna adresa za muškarce <span class="fine">(neobavezno)</span></label>';
-    h += '<input class="f" id="shUrlM" style="' + stil + '" ' +
-      'placeholder="ostavi prazno ako koristiš istu skriptu za oba pola" value="' + UI.esc(urlMuska) + '">';
+    h += '<p class="hint">Unosi se samo prvi put, jedna adresa za oba pola. Uputstvo kako se ' +
+      'dobija je u <code>_REFERENCA/google/UPUTSTVO.md</code>.</p>';
+    h += '<input class="f" id="shUrl" style="border:1px solid var(--line);' +
+      'border-radius:6px;padding:9px 11px" placeholder="https://script.google.com/macros/s/…/exec" ' +
+      'value="' + UI.esc(url) + '">';
     h += '<div style="margin-top:8px">' +
-      '<button class="mini add" data-sh-sacuvaj>Sačuvaj adrese</button>' +
+      '<button class="mini add" data-sh-sacuvaj>Sačuvaj adresu</button>' +
       (url ? ' <button class="mini" data-sh-proveri>Proveri vezu</button>' : '') +
       '</div>';
-    if (url) {
-      h += '<p class="hint" style="margin-top:8px">Za ovog klijenta koristi se: <b>' +
-        (IO.polMuski(plan) && urlMuska ? 'posebna adresa za muškarce' : 'opšta adresa') + '</b></p>';
-    }
 
     if (!url) {
       h += '<div class="note warn" style="margin-top:14px">' +
@@ -743,20 +732,17 @@
     /* --- tabela za klijenta --- */
     if (t.hasAttribute('data-sh-sacuvaj')) {
       var nova = modalBox.querySelector('#shUrl').value.trim();
-      var novaM = modalBox.querySelector('#shUrlM').value.trim();
-      var jeScript = /^https:\/\/script\.google\.com\//;
-      if ((nova && !jeScript.test(nova)) || (novaM && !jeScript.test(novaM))) {
+      if (nova && !/^https:\/\/script\.google\.com\//.test(nova)) {
         return toast('Adresa mora da počinje sa https://script.google.com/', true);
       }
       IO.sacuvajAdresuSkripta(nova);
-      IO.sacuvajAdresuSkriptaMuska(novaM);
-      toast('Adrese sačuvane');
+      toast(nova ? 'Adresa sačuvana' : 'Adresa obrisana');
       otvoriSheets();
       return;
     }
 
     if (t.hasAttribute('data-sh-proveri')) {
-      window.open(IO.adresaZaPlan(plan), '_blank');
+      window.open(IO.adresaSkripta(), '_blank');
       toast('Ako u novom tabu piše „DPX veza radi", sve je u redu');
       return;
     }
