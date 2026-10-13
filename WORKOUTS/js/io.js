@@ -516,24 +516,50 @@ window.IO = (function () {
 
   var K_SKRIPT = 'dpx_trening_apps_script';
 
+  var K_SKRIPT_M = 'dpx_trening_apps_script_m';
+
+  /* Pol klijenta iz polja "Pol / godine": M / Muski = musko, ostalo = zensko.
+     Isto pravilo kao jeMusko() u Kod.gs. */
+  function polMuski(plan) {
+    var t = String((plan && plan.klijent && plan.klijent.polGodine) || '').trim().toLowerCase();
+    return /^(m(\s|\/|,|\.|$)|mu[sš]k|male|man\b)/.test(t);
+  }
+
+  /* Opsta adresa (ona koja se koristi za zene, a i za muskarce dok nema
+     posebne). Neobavezna posebna adresa za muskarce ima prednost kad je
+     klijent musko. */
   function adresaSkripta() { return get(K_SKRIPT, ''); }
+  function adresaSkriptaMuska() { return get(K_SKRIPT_M, ''); }
+
+  function adresaZaPlan(plan) {
+    return (polMuski(plan) && adresaSkriptaMuska()) || adresaSkripta();
+  }
 
   function sacuvajAdresuSkripta(url) {
     url = String(url || '').trim();
     return set(K_SKRIPT, url);
   }
 
+  function sacuvajAdresuSkriptaMuska(url) {
+    url = String(url || '').trim();
+    return set(K_SKRIPT_M, url);
+  }
+
   /* Salje samo ono sto tabeli treba - ne ceo plan.
      Bez izvedbe, napomena i legende: to je u PDF-u. */
   function saziPlan(plan) {
     return {
+      /* polGodine ide da bi skripta znala da li je tabela muska ili zenska */
       klijent: { ime: (plan.klijent && plan.klijent.ime) || '',
-                 datum: (plan.klijent && plan.klijent.datum) || '' },
+                 datum: (plan.klijent && plan.klijent.datum) || '',
+                 polGodine: (plan.klijent && plan.klijent.polGodine) || '' },
       nedelja: plan.nedelja || 8,
       oznakaBloka: plan.oznakaBloka || '',
       treninzi: (plan.treninzi || []).map(function (t) {
         return {
           naziv: t.naziv || '',
+          /* feedback pitanja idu u tabelu, ispod poslednje vezbe treninga */
+          feedback: (t.feedback || []).filter(function (x) { return String(x || '').trim(); }),
           vezbe: (t.vezbe || []).map(function (v) {
             return {
               naziv: v.naziv || '',
@@ -548,7 +574,7 @@ window.IO = (function () {
   }
 
   function posaljiUSheets(plan) {
-    var url = adresaSkripta();
+    var url = adresaZaPlan(plan);
     if (!url) return { ok: false, greska: 'Nije uneta adresa skripta.' };
     if (!/^https:\/\/script\.google\.com\//.test(url)) {
       return { ok: false, greska: 'Adresa mora da počinje sa https://script.google.com/' };
@@ -581,6 +607,8 @@ window.IO = (function () {
     klijenti: klijenti, sacuvajKlijenta: sacuvajKlijenta, obrisiKlijenta: obrisiKlijenta,
     izvoziPlan: izvoziPlan, preuzmi: preuzmi,
     adresaSkripta: adresaSkripta, sacuvajAdresuSkripta: sacuvajAdresuSkripta,
+    adresaSkriptaMuska: adresaSkriptaMuska, sacuvajAdresuSkriptaMuska: sacuvajAdresuSkriptaMuska,
+    adresaZaPlan: adresaZaPlan, polMuski: polMuski, saziPlan: saziPlan,
     posaljiUSheets: posaljiUSheets,
     izJson: izJson, izTeksta: izTeksta,
     danas: danas

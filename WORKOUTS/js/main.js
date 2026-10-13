@@ -114,12 +114,6 @@
      UNOS U POLJA
      ============================================================ */
 
-  /* isto pravilo kao jeMusko() u Kod.gs: M / Muški = muško, ostalo = žensko */
-  function polMuski() {
-    var t = String((plan.klijent && plan.klijent.polGodine) || '').trim().toLowerCase();
-    return /^(m(\s|\/|,|\.|$)|mu[sš]k|male|man\b)/.test(t);
-  }
-
   function naUnos(e) {
     var el = e.target;
     var path = el.getAttribute && el.getAttribute('data-bind');
@@ -542,7 +536,9 @@
   /* ---------- TABELA ZA KLIJENTA (Google Sheets) ---------- */
 
   function otvoriSheets() {
-    var url = IO.adresaSkripta();
+    var url = IO.adresaZaPlan(plan);          // adresa koja se STVARNO koristi za ovog klijenta
+    var urlOpsta = IO.adresaSkripta();
+    var urlMuska = IO.adresaSkriptaMuska();
     var ime = (plan.klijent.ime || '').trim();
     var brV = plan.treninzi.reduce(function (a, t) { return a + t.vezbe.length; }, 0);
     var brS = plan.treninzi.reduce(function (a, t) { return a + WS.serijaUTreningu(t); }, 0);
@@ -560,22 +556,31 @@
         '<b>DPX - ' + UI.esc(ime) + ' - Trening - ' + oznakaBloka() + '</b><br>' +
         plan.treninzi.length + ' treninga &nbsp;·&nbsp; ' + brV + ' vežbi &nbsp;·&nbsp; ' +
         brS + ' serija &nbsp;·&nbsp; ' + (plan.nedelja || 8) + ' nedelja<br>' +
-        'Tabela za: <b>' + (polMuski() ? 'muškarca (bez kolone Ciklus)' : 'ženu (sa kolonom Ciklus)') +
+        'Tabela za: <b>' + (IO.polMuski(plan) ? 'muškarca (bez kolone Ciklus)' : 'ženu (sa kolonom Ciklus)') +
         '</b> <span class="fine">(čita se iz polja Pol / godine: M = muško, Ž = žensko)</span><br>' +
         '<span class="fine">Ide u: Moj disk / DPX Klijenti / ' + UI.esc(ime) + ' /</span>' +
         '</div>';
     }
 
+    var stil = 'border:1px solid var(--line);border-radius:6px;padding:9px 11px';
     h += '<h4 style="margin:18px 0 6px;font-size:13px">Adresa skripta</h4>';
     h += '<p class="hint">Unosi se samo prvi put. Uputstvo kako se dobija je u ' +
       '<code>_REFERENCA/google/UPUTSTVO.md</code>.</p>';
-    h += '<input class="f" id="shUrl" style="border:1px solid var(--line);' +
-      'border-radius:6px;padding:9px 11px" placeholder="https://script.google.com/macros/s/…/exec" ' +
-      'value="' + UI.esc(url) + '">';
+    h += '<label style="font-size:11.5px;font-weight:600">Opšta adresa (žene, a i muškarci dok nema posebne)</label>';
+    h += '<input class="f" id="shUrl" style="' + stil + '" ' +
+      'placeholder="https://script.google.com/macros/s/…/exec" value="' + UI.esc(urlOpsta) + '">';
+    h += '<label style="font-size:11.5px;font-weight:600;display:block;margin-top:10px">' +
+      'Posebna adresa za muškarce <span class="fine">(neobavezno)</span></label>';
+    h += '<input class="f" id="shUrlM" style="' + stil + '" ' +
+      'placeholder="ostavi prazno ako koristiš istu skriptu za oba pola" value="' + UI.esc(urlMuska) + '">';
     h += '<div style="margin-top:8px">' +
-      '<button class="mini add" data-sh-sacuvaj>Sačuvaj adresu</button>' +
+      '<button class="mini add" data-sh-sacuvaj>Sačuvaj adrese</button>' +
       (url ? ' <button class="mini" data-sh-proveri>Proveri vezu</button>' : '') +
       '</div>';
+    if (url) {
+      h += '<p class="hint" style="margin-top:8px">Za ovog klijenta koristi se: <b>' +
+        (IO.polMuski(plan) && urlMuska ? 'posebna adresa za muškarce' : 'opšta adresa') + '</b></p>';
+    }
 
     if (!url) {
       h += '<div class="note warn" style="margin-top:14px">' +
@@ -738,17 +743,20 @@
     /* --- tabela za klijenta --- */
     if (t.hasAttribute('data-sh-sacuvaj')) {
       var nova = modalBox.querySelector('#shUrl').value.trim();
-      if (nova && !/^https:\/\/script\.google\.com\//.test(nova)) {
+      var novaM = modalBox.querySelector('#shUrlM').value.trim();
+      var jeScript = /^https:\/\/script\.google\.com\//;
+      if ((nova && !jeScript.test(nova)) || (novaM && !jeScript.test(novaM))) {
         return toast('Adresa mora da počinje sa https://script.google.com/', true);
       }
       IO.sacuvajAdresuSkripta(nova);
-      toast(nova ? 'Adresa sačuvana' : 'Adresa obrisana');
+      IO.sacuvajAdresuSkriptaMuska(novaM);
+      toast('Adrese sačuvane');
       otvoriSheets();
       return;
     }
 
     if (t.hasAttribute('data-sh-proveri')) {
-      window.open(IO.adresaSkripta(), '_blank');
+      window.open(IO.adresaZaPlan(plan), '_blank');
       toast('Ako u novom tabu piše „DPX veza radi", sve je u redu');
       return;
     }

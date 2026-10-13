@@ -47,7 +47,7 @@ function ucitajKodGs() {
 /* ---------- plan iz IO.izJson, isto sto salje forma iz dizajnera ---------- */
 function saziPlan(plan) {
   return {
-    klijent: { ime: (plan.klijent && plan.klijent.ime) || '', datum: (plan.klijent && plan.klijent.datum) || '' },
+    klijent: { ime: (plan.klijent && plan.klijent.ime) || '', datum: (plan.klijent && plan.klijent.datum) || '', polGodine: (plan.klijent && plan.klijent.polGodine) || '' },
     nedelja: plan.nedelja || 8,
     treninzi: (plan.treninzi || []).map(t => ({
       naziv: t.naziv || '',

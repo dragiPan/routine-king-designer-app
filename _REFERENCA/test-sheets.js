@@ -69,6 +69,14 @@ t('forma je poslata', !!poslato);
 
 const p = JSON.parse(poslato);
 t('ime klijenta je poslato', p.klijent.ime === 'Marija Petrović', p.klijent.ime);
+t('POL klijenta se šalje (polGodine) - bez toga skripta ne zna da li je tabela muška',
+  typeof p.klijent.polGodine === 'string' && p.klijent.polGodine === (plan.klijent.polGodine || ''),
+  JSON.stringify(p.klijent));
+t('FEEDBACK pitanja se šalju za svaki trening koji ih ima',
+  plan.treninzi.every((tr, i) => JSON.stringify(p.treninzi[i].feedback) ===
+    JSON.stringify((tr.feedback || []).filter(x => String(x || '').trim()))) &&
+  p.treninzi.some(tr => tr.feedback.length > 0),
+  JSON.stringify(p.treninzi.map(tr => tr.feedback.length)));
 t('svi treninzi su poslati', p.treninzi.length === plan.treninzi.length, p.treninzi.length);
 
 const posV = p.treninzi.reduce((a, x) => a + x.vezbe.length, 0);
@@ -91,6 +99,38 @@ t('vežba nosi ciljni RPE', !!v0.serije[0].rpe, JSON.stringify(v0.serije[0]));
 t('ne šalje se prazan KG', v0.serije[0].kg === undefined, JSON.stringify(v0.serije[0]));
 
 t('poruka nije prevelika za jedan zahtev', sirovo.length < 60000, sirovo.length + ' znakova');
+
+/* ============================================================ */
+console.log('\n2b · Posebna adresa za muškarce (neobavezna)');
+
+const OPSTA = 'https://script.google.com/macros/s/TEST123/exec';
+const MUSKA = 'https://script.google.com/macros/s/MUSKA456/exec';
+const planZ = JSON.parse(JSON.stringify(plan)); planZ.klijent.polGodine = 'Ž / 28';
+const planM = JSON.parse(JSON.stringify(plan)); planM.klijent.polGodine = 'M / 31';
+
+IO.sacuvajAdresuSkriptaMuska('');
+t('bez posebne adrese: žena i muškarac koriste opštu',
+  IO.adresaZaPlan(planZ) === OPSTA && IO.adresaZaPlan(planM) === OPSTA);
+
+IO.sacuvajAdresuSkriptaMuska(MUSKA);
+t('sa posebnom adresom: muškarac ide na MUŠKU adresu', IO.adresaZaPlan(planM) === MUSKA, IO.adresaZaPlan(planM));
+t('sa posebnom adresom: žena OSTAJE na opštoj (nije pomešano)', IO.adresaZaPlan(planZ) === OPSTA, IO.adresaZaPlan(planZ));
+t('muška adresa ne briše opštu', IO.adresaSkripta() === OPSTA);
+t('prepoznaje pol iz polja', IO.polMuski(planM) === true && IO.polMuski(planZ) === false);
+
+let poslataAkcija = null;
+const origCreate = global.document.createElement;
+global.document.createElement = function (tag) {
+  const el = origCreate.call(global.document, tag);
+  if (tag === 'form') Object.defineProperty(el, 'action', { set(v) { poslataAkcija = v; }, get() { return poslataAkcija; } });
+  return el;
+};
+IO.posaljiUSheets(planM);
+t('slanje muškarca stvarno gađa mušku adresu', poslataAkcija === MUSKA, poslataAkcija);
+IO.posaljiUSheets(planZ);
+t('slanje žene stvarno gađa opštu adresu', poslataAkcija === OPSTA, poslataAkcija);
+global.document.createElement = origCreate;
+IO.sacuvajAdresuSkriptaMuska('');
 
 /* ============================================================ */
 console.log('\n3 · Apps Script kod je na mestu i celovit');
