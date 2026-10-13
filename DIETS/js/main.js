@@ -119,6 +119,7 @@
 
     /* drzi "ogledalo" za stampu u koraku sa poljem, inace bi PDF
        pokazao staru vrednost onoga sto je upravo otkucano */
+    if (path === 'klijent.ime') UI.naslovDokumenta();
     var og = el.nextElementSibling;
     if (og && og.className.indexOf('fp') === 0) og.textContent = el.value;
 

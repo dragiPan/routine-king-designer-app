@@ -108,7 +108,7 @@ window.UI = (function () {
     var k = plan.klijent;
     var d = esc(k.datum).trim();
     return '' +
-      '<h1 class="doc-title">PLAN TRENINGA</h1>' +
+      '<h1 class="doc-title logo">DP<i>X</i><span>·</span>PLAN TRENINGA</h1>' +
       '<p class="doc-sub"><b>' + (esc(k.ime) || 'Klijent') + '</b>' +
       (d ? ' &nbsp;·&nbsp; ' + d : '') + '</p>';
   }
@@ -484,6 +484,14 @@ window.UI = (function () {
 
   /* Podnozje stampe ide kroz @page margin box (vidi print.css), a tekst mu
      stize preko CSS promenljivih na <html>. Ostaje i skriven element. */
+  /* Chromium nudi document.title kao ime fajla pri štampi u PDF.
+     Drzimo ga u koraku sa imenom klijenta: "DPX - Plan Treninga <ime>". */
+  function naslovDokumenta() {
+    if (typeof document === 'undefined') return;
+    var ime = String((plan.klijent && plan.klijent.ime) || '').trim();
+    document.title = 'DPX - Plan Treninga' + (ime ? ' ' + ime : '');
+  }
+
   function podnozje() {
     var rs = typeof document !== 'undefined' ? document.documentElement.style : { setProperty: function () {} };
     rs.setProperty('--pf-l', JSON.stringify((plan.klijent.ime || '') + '  ·  Plan treninga'));
@@ -530,6 +538,7 @@ window.UI = (function () {
     h += podnozje();
     h += '</div>';
     root.innerHTML = h;
+    naslovDokumenta();
     autoGrow();
   }
 
@@ -571,6 +580,7 @@ window.UI = (function () {
     render: render,
     osveziRacun: osveziRacun,
     grow: grow,
+    naslovDokumenta: naslovDokumenta,
     bezbedanLink: bezbedanLink,
     esc: esc,
     fmt: fmt

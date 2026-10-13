@@ -665,3 +665,7 @@ textarea.paste:focus { outline: 2px solid var(--accent); border-color: var(--acc
 /* lista upozorenja u modalu (Provera) */
 .bul { margin: 8px 0 0; padding-left: 18px; font-size: 12.5px; line-height: 1.6; }
 .bul li { margin-bottom: 4px; color: var(--ink-2); }
+
+
+/* Logo u naslovu dokumenta: DPX crno, X akcent, tacka crna */
+.doc-title.logo i { font-style: normal; color: var(--accent); }
