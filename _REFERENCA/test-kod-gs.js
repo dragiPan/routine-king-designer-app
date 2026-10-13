@@ -543,6 +543,21 @@ t('doGet bez parametara vraća proveru veze', provera.getContent().includes('DPX
 const post = sb2.doPost({ parameter: { data: JSON.stringify(saziPlan(punPlan)) } });
 t('doPost vraća stranicu sa linkom', post.getContent().includes('Tabela je napravljena'));
 
+t('doPost (žena) javlja: ŽENSKA tabela + primljeni pol + verzija koda',
+  /ŽENSKA tabela/.test(post.getContent()) && /Verzija koda/.test(post.getContent()), post.getContent().slice(-300));
+const punPlanM = saziPlan(punPlan); punPlanM.klijent.ime = 'Pera Peric'; punPlanM.klijent.polGodine = 'M / 38';
+const postM = sb2.doPost({ parameter: { data: JSON.stringify(punPlanM) } });
+t('doPost (muškarac "M / 38") javlja: MUŠKA tabela i primljeni pol "M / 38"',
+  /MUŠKA tabela/.test(postM.getContent()) && /M \/ 38/.test(postM.getContent()), postM.getContent().slice(-300));
+t('doGet ("Proveri vezu") prikazuje verziju koda', /Verzija koda/.test(sb2.doGet({}).getContent()));
+
+const postM2 = sb2.doPost({ parameter: { data: JSON.stringify(punPlanM) } });
+t('drugi poziv za ISTU tabelu: upozorava da je tabela VEĆ POSTOJALA i da kartice nisu menjane',
+  /VEĆ POSTOJALA/.test(postM2.getContent()) && /obriši staru tabelu/.test(postM2.getContent()),
+  postM2.getContent().slice(-400));
+t('drugi poziv NE tvrdi lažno "Napravljena je MUŠKA tabela"', !/Napravljena je <b>MUŠKA/.test(postM2.getContent()));
+t('prvi poziv (nova tabela) NEMA upozorenje', !/VEĆ POSTOJALA/.test(postM.getContent()));
+
 const losRezultat = sb2.doPost({ parameter: { data: 'nije json' } });
 t('doPost sa neispravnim JSON-om vraća stranicu greške, ne puca', losRezultat.getContent().includes('Nije uspelo'));
 

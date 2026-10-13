@@ -9,6 +9,10 @@
    Postavljanje: vidi UPUTSTVO.md u istom folderu.
    ============================================================ */
 
+/* oznaka verzije koda - vidi se na stranici posle pravljenja i na "Proveri vezu",
+   da se odmah zna da li je Google objavio NAJNOVIJI kod */
+var VERZIJA     = '2026-10-13 · pol M/Ž';
+
 var BOJA        = '#E11D48';   // brend boja
 var BOJA_SOFT   = '#FDEFF2';
 var BOJA_LINE   = '#F5B1C0';
@@ -46,9 +50,9 @@ function doPost(e) {
   try {
     var plan = JSON.parse(e.parameter.data);
     var rez = napraviTabelu(plan);
-    return stranica(rez.ime, rez.url, rez.folder, null);
+    return stranica(rez.ime, rez.url, rez.folder, null, rez.pol, rez.vecPostojala);
   } catch (err) {
-    return stranica(null, null, null, err.message + '\n' + (err.stack || ''));
+    return stranica(null, null, null, err.message + '\n' + (err.stack || ''), null);
   }
 }
 
@@ -57,6 +61,7 @@ function doGet(e) {
   if (e && e.parameter && e.parameter.data) return doPost(e);
   return HtmlService.createHtmlOutput(
     omot('<h1>DPX veza radi</h1>' +
+         '<p class="p"><b>Verzija koda: ' + VERZIJA + '</b></p>' +
          '<p class="p">Skript je ispravno objavljen. Sada u dizajneru treninga ' +
          'zalepi ovu istu adresu u polje <b>Adresa skripta</b> i moći ćeš da ' +
          'praviš tabele za klijente.</p>')
@@ -88,7 +93,8 @@ function napraviTabelu(plan) {
   /* ako tabela za taj blok vec postoji, koristi nju (ne pravi duplikat) */
   var postoji = folder.getFilesByName(naziv);
   var ss;
-  if (postoji.hasNext()) {
+  var vecPostojala = postoji.hasNext();
+  if (vecPostojala) {
     ss = SpreadsheetApp.open(postoji.next());
   } else {
     ss = SpreadsheetApp.create(naziv);
@@ -128,7 +134,12 @@ function napraviTabelu(plan) {
   DriveApp.getFileById(ss.getId())
     .setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.EDIT);
 
-  return { ime: naziv, url: ss.getUrl(), folder: folder.getUrl() };
+  var pol = {
+    primljeno: String((plan.klijent && plan.klijent.polGodine) || ''),
+    musko: jeMusko(plan)
+  };
+  return { ime: naziv, url: ss.getUrl(), folder: folder.getUrl(), pol: pol,
+           vecPostojala: vecPostojala };
 }
 
 /* ============================================================
@@ -961,7 +972,7 @@ function omot(telo) {
     '</style><div class="k">' + telo + '</div>';
 }
 
-function stranica(ime, url, folderUrl, greska) {
+function stranica(ime, url, folderUrl, greska, pol, vecPostojala) {
   if (greska) {
     return HtmlService.createHtmlOutput(omot(
       '<h1>Nije uspelo</h1>' +
@@ -974,6 +985,15 @@ function stranica(ime, url, folderUrl, greska) {
   return HtmlService.createHtmlOutput(omot(
     '<h1>Tabela je napravljena</h1>' +
     '<p class="p"><b>' + ime + '</b></p>' +
+    (vecPostojala ? '<pre>PAŽNJA: tabela sa ovim imenom je VEĆ POSTOJALA i nije pravljena ispočetka.\n' +
+      'Postojeće kartice (Uputstvo, Nedelje, Merenja) su ostale kakve su bile -\n' +
+      'namerno, da se ne obriše ono što je klijent već upisao. Osveženi su samo Podaci/Grafikoni.\n\n' +
+      'Ako si menjao pol ili plan: obriši staru tabelu u folderu klijenta,\n' +
+      'pa klikni Napravi tabelu ponovo.</pre>' : '') +
+    (pol && !vecPostojala ? '<p class="p">Napravljena je <b>' +
+      (pol.musko ? 'MUŠKA tabela (bez Ciklusa)' : 'ŽENSKA tabela (sa Ciklusom)') +
+      '</b>. Skripta je primila pol: „' + String(pol.primljeno || '(prazno)').replace(/</g, '&lt;') +
+      '“. <span class="s">Verzija koda: ' + VERZIJA + '</span></p>' : '') +
     '<p class="p">Pošalji ovaj link klijentu - upis je moguć odmah, ' +
     'bez naloga i bez prijave:</p>' +
     '<a class="link" href="' + url + '">' + url + '</a>' +
