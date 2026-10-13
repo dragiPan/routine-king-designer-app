@@ -254,7 +254,14 @@ klijentkinju; usput nađena i ispravljena stvarna nesuslednost u
   san) + odeljak **Napredak po vežbi**: padajuća lista (validacija na
   `Podaci!A`), grafikon kilaže po nedeljama za izabranu vežbu, i - ako je
   Ciklus ikad obeležen za tu vežbu - grafikon poređenja proseka van/u
-  ciklusu. Vezuje se preko `INDEX/MATCH` staging formula, ne preko
+  ciklusu. **13.10.2026 - Ciklus: dve NEZAVISNE linije.** Ranije je grafikon mešao
+nedelje u ciklusu i van njega u jednu liniju i poredio samo proseke. Sad
+`Podaci` ima V1..Vn (van ciklusa) i U1..Un (u ciklusu) po vežbi, a Grafikoni
+jedan linijski grafikon sa dve serije (crvena/ljubičasta, `interpolateNulls`).
+Dan u ciklusu se poredi samo sa ranijim danima u ciklusu i obrnuto; Uputstvo
+to objašnjava klijentkinji. Status kolona nikad nije poredila nedelje (računa
+se samo iz tekućeg reda), pa nju ovo ne dotiče. 102 provere u `test-kod-gs.js`.
+Vezuje se preko `INDEX/MATCH` staging formula, ne preko
   QUERY/array-stacking uživo formula (razmatrano, odbačeno kao previše
   rizično bez mogućnosti live testiranja - vidi commit `Ciklus tracking...`).
   **19.08.2026** - Struk/Kukovi grafikoni dobili `interpolateNulls: true`

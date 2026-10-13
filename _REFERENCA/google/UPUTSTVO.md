@@ -165,21 +165,32 @@ ljubičastu (`#8B5CF6`), da se vizuelno izdvoji od ostatka nedelje. Status
 ćelija u tom redu i dalje pokazuje svoju boju (zeleno/žuto/roze) - ljubičasta
 prekriva samo ostatak reda, ne gasi informaciju o statusu.
 
-Ništa u planu se time ne menja - ovo je samo obeležavanje, radi kasnijeg
-poređenja u Grafikonima.
+Ništa u planu se time ne menja - ovo je samo obeležavanje, da bi se napredak
+pratio u istom kontekstu.
+
+**Logika praćenja (bitno):** performanse u ciklusu i van njega se prate kao
+**dve potpuno nezavisne linije**, kao da pratimo dve različite osobe - u
+ciklusu je normalno da je kilaža vidno slabija i to se ne računa kao
+nazadovanje. Dan u ciklusu se poredi **samo** sa ranijim danima u ciklusu, a
+dan van ciklusa **samo** sa ranijim danima van ciklusa. Nikad se ne mešaju,
+ni u grafikonu ni u prosecima.
 
 ## Grafikoni → Napredak po vežbi
 
 Ispod pet grafikona merenja je padajuća lista sa nazivima vežbi. Kad izabereš
-vežbu:
+vežbu, dobijaš **jedan grafikon sa dve linije** - kilaža prve serije te vežbe
+kroz nedelje bloka:
 
-- **Prvi grafikon** - kilaža prve serije te vežbe kroz nedelje bloka.
-- **Drugi grafikon** - ako je za tu vežbu Ciklus ikad obeležen, pojavljuje se
-  poređenje **proseka van ciklusa** naspram **proseka u ciklusu**. Ako
-  nikad nije obeležen (npr. klijent je muškarac), ovaj grafikon jednostavno
-  ostaje prazan - nije greška, tako je zamišljeno.
+- **Crvena linija: van ciklusa** - samo nedelje kad kućica Ciklus nije bila
+  čekirana.
+- **Ljubičasta linija: u ciklusu** - samo nedelje kad je kućica bila čekirana.
 
-Padajuća lista i oba grafikona vuku podatke iz skrivene kartice **Podaci**,
+Svaka linija spaja samo svoje sopstvene tačke: nedelja koju vežba nije imala
+u tom kontekstu se preskače (ne pada na nulu). Ako Ciklus nikad nije obeležen
+(npr. klijent je muškarac), ljubičasta linija jednostavno ostaje prazna - nije
+greška, tako je zamišljeno.
+
+Padajuća lista i grafikon vuku podatke iz skrivene kartice **Podaci**,
 koja se osvežava kad klikneš **Napravi tabelu** (vidi napomenu o osvežavanju
 gore). Ne moraš da otvaraš Podaci - ali ako je ikad otvoriš iz radoznalosti,
 desni klik na karticu "Nedelja 1" dole → **Prikaži skrivene listove**.

@@ -316,10 +316,10 @@ t('dan 2 (red 3) NIJE dan merenja (ali ostaje popunjivo, samo bez isticanja)', j
 t('dan 8 (red 9, tačno nedelju dana kasnije) je opet dan merenja', jeDanMerenja(9) === true);
 
 /* ============================================================ */
-console.log('\n7 · Grafikoni: 5 merenja (sa interpolateNulls) + 2 za napredak po vežbi');
+console.log('\n7 · Grafikoni: 5 merenja (sa interpolateNulls) + 1 napredak po vežbi sa 2 nezavisne linije');
 
 const graf = ss.getSheetByName('Grafikoni');
-t('napravljeno je tačno 7 grafikona', graf._grafikoni.length === 7, graf._grafikoni.length);
+t('napravljeno je tačno 6 grafikona', graf._grafikoni.length === 6, graf._grafikoni.length);
 
 const naslovi = graf._grafikoni.map(g => g._opcije.title);
 t('prvih 5 su merenja (težina, struk, kukovi, koraci, san)',
@@ -333,11 +333,17 @@ t('Struk/Kukovi grafikoni imaju interpolateNulls (linija spaja nedeljne tačke p
   graf._grafikoni[2]._opcije.interpolateNulls === true,
   JSON.stringify([graf._grafikoni[1]._opcije.interpolateNulls, graf._grafikoni[2]._opcije.interpolateNulls]));
 
-t('6. grafikon je napredak po vežbi (trend)', /Kilaža po nedeljama/.test(naslovi[5]), naslovi[5]);
-t('7. grafikon je poređenje po ciklusu', /van ciklusa naspram u ciklusu/.test(naslovi[6]), naslovi[6]);
-t('poslednja 2 grafikona referenciraju SVOJ list (Grafikoni), ne Merenja',
+t('6. grafikon je napredak po vežbi: van ciklusa i u ciklusu, svaki sam sa sobom',
+  /Kilaža po nedeljama/.test(naslovi[5]) && /van ciklusa i u ciklusu/.test(naslovi[5]), naslovi[5]);
+t('poslednji grafikon referencira SVOJ list (Grafikoni), ne Merenja',
   graf._grafikoni.slice(5).every(g => g._range.every(r => r.sheet.ime === 'Grafikoni')));
-t('grafikon poređenja je stubičasti (asColumnChart)', graf._grafikoni[6]._tip === 'column', graf._grafikoni[6]._tip);
+t('grafikon napretka je linijski sa DVE serije (van / u ciklusu)',
+  graf._grafikoni[5]._tip === 'line' && graf._grafikoni[5]._opcije.colors.length === 2,
+  graf._grafikoni[5]._tip + ' colors=' + JSON.stringify(graf._grafikoni[5]._opcije.colors));
+t('grafikon napretka ima interpolateNulls (svaka linija preskače nedelje bez unosa)',
+  graf._grafikoni[5]._opcije.interpolateNulls === true);
+t('nema više stubičastog "van naspram u" poređenja proseka',
+  !graf._grafikoni.some(g => g._tip === 'column'));
 
 /* ============================================================ */
 console.log('\n8 · Uputstvo: sadržaj je tačan (uključujući nove Status kategorije)');
@@ -385,7 +391,7 @@ t('prazan plan ne ruši napraviTabelu', !pukao2, pukao2 && pukao2.message);
 t('ime "Bez imena" kad klijent nema ime', rez3 && rez3.ime.includes('Bez imena'), rez3 && rez3.ime);
 
 /* ============================================================ */
-console.log('\n10 · Podaci: agregacija po vežbi, prosek van/u ciklusu (feedback redovi se NE mešaju)');
+console.log('\n10 · Podaci: dva nezavisna niza po vežbi (van ciklusa / u ciklusu) (feedback redovi se NE mešaju)');
 
 /* poziv #3 - simulira trenera koji klikne "Napravi tabelu" ponovo
    da OSVEŽI analitiku posle onoga sto je klijentkinja upisala */
@@ -396,11 +402,10 @@ t('treći poziv (osvežavanje) ne ruši ništa', !pukao3, pukao3 && pukao3.messa
 const podaci = ss.getSheetByName('Podaci');
 t('Podaci postoji i skriven je', !!podaci && podaci._skriven === true);
 
-const zaglPodaci = podaci.getRange(1, 1, 1, 1 + 4 + 3).getValues()[0];
-t('zaglavlje Podaci: Vežba, N1..N4, prosek van/u, ima ciklus',
-  zaglPodaci[0] === 'Vežba' && zaglPodaci[1] === 'N1' && zaglPodaci[4] === 'N4' &&
-  zaglPodaci[5] === 'Prosek van ciklusa' && zaglPodaci[6] === 'Prosek u ciklusu' &&
-  zaglPodaci[7] === 'Ima ciklus',
+const zaglPodaci = podaci.getRange(1, 1, 1, 1 + 4 + 4 + 1).getValues()[0];
+t('zaglavlje Podaci: Vežba, V1..V4 (van ciklusa), U1..U4 (u ciklusu), ima ciklus',
+  zaglPodaci[0] === 'Vežba' && zaglPodaci[1] === 'V1' && zaglPodaci[4] === 'V4' &&
+  zaglPodaci[5] === 'U1' && zaglPodaci[8] === 'U4' && zaglPodaci[9] === 'Ima ciklus',
   zaglPodaci.join(' | '));
 
 /* nadji red nase test-vezbe u Podaci */
@@ -418,16 +423,14 @@ t('feedback pitanja se NE pojavljuju kao lažne "vežbe" u Podaci',
   naziviUPodaci.filter(n => t1Feedback.includes(n)).join(', '));
 
 if (redVezbe !== -1) {
-  const n1kg = podaci.getRange(redVezbe, 2).getValue();   // N1
-  const n2kg = podaci.getRange(redVezbe, 3).getValue();   // N2
-  t('N1 (van ciklusa) = 40', n1kg === 40, n1kg);
-  t('N2 (u ciklusu) = 42', n2kg === 42, n2kg);
-
-  const prosekVan = podaci.getRange(redVezbe, 6).getValue();
-  const prosekU = podaci.getRange(redVezbe, 7).getValue();
-  t('prosek van ciklusa = 40 (samo nedelja 1)', prosekVan === 40, prosekVan);
-  t('prosek u ciklusu = 42 (samo nedelja 2)', prosekU === 42, prosekU);
-  t('ima ciklus = true', podaci.getRange(redVezbe, 8).getValue() === true);
+  const v = n => podaci.getRange(redVezbe, 1 + n).getValue();            // V<n>
+  const u = n => podaci.getRange(redVezbe, 1 + 4 + n).getValue();        // U<n>
+  t('nedelja 1 (van ciklusa): V1 = 40, U1 prazno', v(1) === 40 && u(1) === '', v(1) + ' / ' + u(1));
+  t('nedelja 2 (u ciklusu): U2 = 42, V2 prazno - 42 NE ulazi u niz van ciklusa',
+    u(2) === 42 && v(2) === '', v(2) + ' / ' + u(2));
+  t('nedelje 3-4 bez unosa su prazne u OBA niza',
+    v(3) === '' && v(4) === '' && u(3) === '' && u(4) === '');
+  t('ima ciklus = true', podaci.getRange(redVezbe, 10).getValue() === true);
 }
 
 /* ============================================================ */
@@ -450,6 +453,21 @@ t('padajuća lista dozvoljava samo vrednosti iz opsega (setAllowInvalid(false))'
   !!celijaIzboraNadjena && celijaIzboraNadjena.cel.validation._dozvoliNevazece === false);
 t('padajuća lista ima podrazumevanu vrednost (nije prazna)',
   !!celijaIzboraNadjena && !!celijaIzboraNadjena.cel.value, celijaIzboraNadjena && celijaIzboraNadjena.cel.value);
+
+/* staging: kolona "van ciklusa" vuca V1..V4, kolona "u ciklusu" vuca U1..U4 */
+const formuleVan = [], formuleU = [];
+Object.keys(grafPoZadnjemPozivu._mreza).forEach(k => {
+  const f = grafPoZadnjemPozivu._mreza[k].formula;
+  if (!f || !f.includes('INDEX(Podaci!')) return;
+  const [rd, kol] = k.split(',').map(Number);
+  if (kol === 2) formuleVan.push(f); else if (kol === 3) formuleU.push(f);
+});
+t('4 formule za van ciklusa (po nedelji) i 4 za u ciklusu',
+  formuleVan.length === 4 && formuleU.length === 4, formuleVan.length + ' / ' + formuleU.length);
+t('"van ciklusa" formule traže kolone 1..4 (V1..V4), "u ciklusu" kolone 5..8 (U1..U4)',
+  formuleVan.every((f, i) => f.endsWith(',' + (i + 1) + '),"")')) &&
+  formuleU.every((f, i) => f.endsWith(',' + (4 + i + 1) + '),"")')),
+  formuleVan[0] + '  ||  ' + formuleU[0]);
 
 /* staging formule: bar jedna sadrži INDEX(Podaci! i MATCH( */
 let ima_index_match = false;

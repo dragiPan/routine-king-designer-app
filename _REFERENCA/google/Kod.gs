@@ -431,7 +431,19 @@ function napraviMerenja(ss, plan) {
    ============================================================ */
 
 function analitika(ss, brNedelja) {
+  /* Svaka vezba se prati u DVA NEZAVISNA NIZA: van ciklusa i u ciklusu.
+     Za svaku nedelju se pamti kilaza posebno za jedan i drugi kontekst
+     (ako je vezba u istoj nedelji radjena vise puta u istom kontekstu,
+     vazi poslednji unos). Niz "u ciklusu" se poredi samo sa ranijim
+     ciklus-danima, a "van ciklusa" samo sa ranijim danima van ciklusa -
+     nikad jedno sa drugim. */
   var poVezbi = {};
+
+  function prazanNiz() {
+    var niz = [];
+    for (var z = 0; z < brNedelja; z++) niz.push('');
+    return niz;
+  }
 
   for (var w = 1; w <= brNedelja; w++) {
     var sh = ss.getSheetByName('Nedelja ' + w);
@@ -451,26 +463,13 @@ function analitika(ss, brNedelja) {
       var kg = red[5];                 // F: KG
       var ciklus = red[KOL_CIKLUS - 1] === true;
 
-      if (!poVezbi[naziv]) {
-        var praznoNiz = [];
-        for (var z = 0; z < brNedelja; z++) praznoNiz.push('');
-        poVezbi[naziv] = { poNedelji: praznoNiz, vanCiklusa: [], uCiklusu: [] };
-      }
+      if (!poVezbi[naziv]) poVezbi[naziv] = { van: prazanNiz(), u: prazanNiz() };
 
       var kgN = Number(kg);
       if (kg !== '' && kg != null && !isNaN(kgN) && kgN > 0) {
-        poVezbi[naziv].poNedelji[w - 1] = kgN;
-        if (ciklus) poVezbi[naziv].uCiklusu.push(kgN);
-        else poVezbi[naziv].vanCiklusa.push(kgN);
+        (ciklus ? poVezbi[naziv].u : poVezbi[naziv].van)[w - 1] = kgN;
       }
     }
-  }
-
-  function prosek(niz) {
-    if (!niz.length) return '';
-    var s = 0;
-    for (var i = 0; i < niz.length; i++) s += niz[i];
-    return s / niz.length;
   }
 
   var nazivi = Object.keys(poVezbi).sort();
@@ -478,10 +477,9 @@ function analitika(ss, brNedelja) {
     var v = poVezbi[naziv];
     return {
       naziv: naziv,
-      poNedelji: v.poNedelji,
-      prosekVan: prosek(v.vanCiklusa),
-      prosekU: prosek(v.uCiklusu),
-      imaCiklus: v.uCiklusu.length > 0
+      van: v.van,
+      u: v.u,
+      imaCiklus: v.u.some(function (x) { return x !== ''; })
     };
   });
 }
@@ -500,19 +498,21 @@ function azurirajPodaci(ss, plan) {
   sh.clear();
   try { sh.clearConditionalFormatRules(); } catch (err) { /* nema ih prvi put */ }
 
+  /* kolone: Vezba | V1..Vn (van ciklusa) | U1..Un (u ciklusu) | Ima ciklus */
   var zaglavlje = ['Vežba'];
-  for (var w = 1; w <= brNedelja; w++) zaglavlje.push('N' + w);
-  zaglavlje.push('Prosek van ciklusa', 'Prosek u ciklusu', 'Ima ciklus');
+  for (var w = 1; w <= brNedelja; w++) zaglavlje.push('V' + w);
+  for (var w1 = 1; w1 <= brNedelja; w1++) zaglavlje.push('U' + w1);
+  zaglavlje.push('Ima ciklus');
 
   var redovi = [zaglavlje];
   podaci.forEach(function (p) {
-    redovi.push([p.naziv].concat(p.poNedelji, [p.prosekVan, p.prosekU, p.imaCiklus]));
+    redovi.push([p.naziv].concat(p.van, p.u, [p.imaCiklus]));
   });
 
   if (redovi.length < 2) {
     var praznina = [''];
-    for (var w2 = 0; w2 < brNedelja; w2++) praznina.push('');
-    praznina.push('', '', false);
+    for (var w2 = 0; w2 < 2 * brNedelja; w2++) praznina.push('');
+    praznina.push(false);
     redovi.push(praznina);
   }
 
@@ -594,9 +594,10 @@ function napraviGrafikone(ss, plan) {
   r++;
 
   sh.getRange(r, 1, 1, 6).merge().setWrap(true).setFontColor(SIVA_TEKST).setFontSize(10.5)
-    .setValue('Izaberi vežbu - grafikon prikazuje kilažu prve serije kroz nedelje. ' +
-      'Ako je za tu vežbu makar jednom obeležen Ciklus, ispod se pojavljuje i poređenje ' +
-      'proseka van ciklusa naspram u ciklusu.');
+    .setValue('Izaberi vežbu - grafikon prikazuje kilažu prve serije kroz nedelje, ' +
+      'u DVE NEZAVISNE LINIJE: van ciklusa i u ciklusu. Dani u ciklusu se porede samo ' +
+      'sa ranijim danima u ciklusu, a ostali dani samo sa ranijim danima van ciklusa - ' +
+      'dve linije se nikad ne mešaju niti porede jedna sa drugom.');
   r += 2;
 
   sh.getRange(r, 1).setValue('Vežba:').setFontWeight('bold');
@@ -619,75 +620,58 @@ function napraviGrafikone(ss, plan) {
   var redIzbora = r;
   r += 2;
 
-  var kolProsekVan = 2 + brNedelja;
-  var kolProsekU   = 3 + brNedelja;
-  var slovoZadnjeNedelje = slovoKolone(1 + brNedelja);
-  var slovoProsekVan = slovoKolone(kolProsekVan);
-  var slovoProsekU = slovoKolone(kolProsekU);
+  var slovoZadnjeU = slovoKolone(1 + 2 * brNedelja);
   var zadnjiPodaciRed = 1 + PODACI_REZERVA;
 
   function formulaMatch() {
     return 'MATCH($B$' + redIzbora + ',Podaci!$A$2:$A$' + zadnjiPodaciRed + ',0)';
   }
 
-  var redSedmicaOd = r;
+  /* pomocna tabela: nedelja | van ciklusa | u ciklusu
+     (kolone Podaci: V1..Vn su 2..n+1, U1..Un su n+2..2n+1) */
+  sh.getRange(r, 1).setValue('Nedelja').setFontWeight('bold');
+  sh.getRange(r, 2).setValue('Van ciklusa').setFontWeight('bold');
+  sh.getRange(r, 3).setValue('U ciklusu').setFontWeight('bold').setFontColor(CIKLUS_BOJA);
+  r++;
+  var redNedeljaOd = r;
   for (var w = 1; w <= brNedelja; w++) {
     sh.getRange(r, 1).setValue(w);
     sh.getRange(r, 2).setFormula(
-      '=IFERROR(INDEX(Podaci!$B$2:$' + slovoZadnjeNedelje + '$' + zadnjiPodaciRed + ',' +
+      '=IFERROR(INDEX(Podaci!$B$2:$' + slovoZadnjeU + '$' + zadnjiPodaciRed + ',' +
       formulaMatch() + ',' + w + '),"")'
+    );
+    sh.getRange(r, 3).setFormula(
+      '=IFERROR(INDEX(Podaci!$B$2:$' + slovoZadnjeU + '$' + zadnjiPodaciRed + ',' +
+      formulaMatch() + ',' + (brNedelja + w) + '),"")'
     );
     r++;
   }
   r++;
 
-  var redVan = r;
-  sh.getRange(r, 1).setValue('Van ciklusa');
-  sh.getRange(r, 2).setFormula(
-    '=IFERROR(INDEX(Podaci!$' + slovoProsekVan + '$2:$' + slovoProsekVan + '$' + zadnjiPodaciRed + ',' +
-    formulaMatch() + '),"")'
-  );
-  r++;
-  sh.getRange(r, 1).setValue('U ciklusu');
-  sh.getRange(r, 2).setFormula(
-    '=IFERROR(INDEX(Podaci!$' + slovoProsekU + '$2:$' + slovoProsekU + '$' + zadnjiPodaciRed + ',' +
-    formulaMatch() + '),"")'
-  );
-  r += 2;
-
+  /* jedan grafikon, dve nezavisne linije. interpolateNulls spaja tacke
+     SVAKE linije samo sa njenim sopstvenim sledecim unosom - nedelje bez
+     unosa u tom kontekstu se preskacu, ne crtaju kao pad na nulu. */
   var gTrend = sh.newChart()
     .asLineChart()
-    .addRange(sh.getRange(redSedmicaOd, 1, brNedelja, 1))
-    .addRange(sh.getRange(redSedmicaOd, 2, brNedelja, 1))
-    .setNumHeaders(0)
-    .setOption('title', 'Kilaža po nedeljama (izabrana vežba)')
-    .setOption('legend', { position: 'none' })
-    .setOption('colors', [BOJA])
+    .addRange(sh.getRange(redNedeljaOd - 1, 1, brNedelja + 1, 3))
+    .setNumHeaders(1)
+    .setOption('title', 'Kilaža po nedeljama: van ciklusa i u ciklusu (svaka linija sama sa sobom)')
+    .setOption('legend', { position: 'bottom' })
+    .setOption('colors', [BOJA, CIKLUS_BOJA])
     .setOption('curveType', 'function')
     .setOption('pointSize', 4)
+    .setOption('interpolateNulls', true)
+    .setOption('hAxis', { title: 'Nedelja' })
     .setOption('width', 780)
-    .setOption('height', 260)
+    .setOption('height', 300)
     .setPosition(r, 1, 0, 0);
   sh.insertChart(gTrend.build());
-  r += 14;
-
-  var gCiklus = sh.newChart()
-    .asColumnChart()
-    .addRange(sh.getRange(redVan, 1, 2, 1))
-    .addRange(sh.getRange(redVan, 2, 2, 1))
-    .setNumHeaders(0)
-    .setOption('title', 'Prosečna kilaža: van ciklusa naspram u ciklusu')
-    .setOption('legend', { position: 'none' })
-    .setOption('colors', [CIKLUS_BOJA])
-    .setOption('width', 780)
-    .setOption('height', 260)
-    .setPosition(r, 1, 0, 0);
-  sh.insertChart(gCiklus.build());
-  r += 12;
+  r += 16;
 
   sh.getRange(r, 1, 1, 6).merge().setWrap(true).setFontColor(SIVA_TEKST).setFontSize(10)
-    .setValue('Ako za izabranu vežbu Ciklus nikad nije obeležen, ovaj drugi grafikon ' +
-      'ostaje prazan - to je normalno, ne znači grešku.');
+    .setValue('Ako za izabranu vežbu Ciklus nikad nije obeležen, ljubičasta linija ostaje ' +
+      'prazna - to je normalno, ne znači grešku. Nedelja u kojoj je vežba rađena samo u jednom ' +
+      'kontekstu ima tačku samo na toj liniji.');
 
   return sh;
 }
@@ -773,7 +757,14 @@ function sadrzajUputstva(ime) {
     'Ako si tog dana trenirala u menstrualnom ciklusu, čekiraj kućicu u koloni Ciklus ' +
     'pored te vežbe - ceo red će promeniti boju.' });
   blokovi.push({ tip: 'status', bg: CIKLUS_SOFT, boja: CIKLUS_BOJA, tekst: 'U ciklusu',
-    opis: 'ništa ne menja u planu - samo nam pomaže da vidimo da li ciklus utiče na učinak' });
+    opis: 'ništa ne menja u planu - samo nam omogućava da napredak pratimo u istom kontekstu' });
+  blokovi.push({ tip: 'tekst', tekst:
+    'Zašto ovo radimo: tvoje performanse u ciklusu i van njega pratimo kao dve odvojene ' +
+    'priče, kao da pratimo dve različite osobe. Kad ti je ciklus, normalno je da si ' +
+    'slabija - to nije nazadovanje i ne poredimo te sa običnim danima. Dane u ciklusu ' +
+    'poredimo SAMO sa tvojim prethodnim danima u ciklusu, a sve ostale dane SAMO sa ' +
+    'prethodnim danima van ciklusa. Tako napredak uvek merimo u istim uslovima. Zato je ' +
+    'važno da kućicu čekiraš svaki put kad treniraš u ciklusu, a da je ne čekiraš kad nisi.' });
   blokovi.push({ tip: 'razmak' });
 
   blokovi.push({ tip: 'odeljak', tekst: 'Merenja' });
