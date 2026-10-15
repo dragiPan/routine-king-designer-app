@@ -16,7 +16,11 @@ var VERZIJA     = '2026-10-13 · pol M/Ž';
 var BOJA        = '#E11D48';   // brend boja
 var BOJA_SOFT   = '#FDEFF2';
 var BOJA_LINE   = '#F5B1C0';
-var MERENJA_TAMNIJE = '#F9DAE2';   // naizmenicni ton nedelja u Merenjima
+var MERENJA_TAMNIJE = '#F9DAE2';
+var FB_ZAGLAVLJE = '#B8C2D2';  // zaglavlje feedback bloka (srednje tamno, nije crno)
+var FB_POZADINA = '#DDE3EC';  // SVA pitanja - primetno tamnija od ostalih kolona, ali svetla
+var FB_ODGOVOR  = '#F2F5FA';  // polje za odgovor u Napomeni
+var FB_LINIJA  = '#7B8798';   // okvir bloka   // naizmenicni ton nedelja u Merenjima
 var SIVA_TEKST  = '#767E8B';
 var KORENI_FOLDER = 'DPX Klijenti';
 
@@ -34,6 +38,7 @@ var CIKLUS_LINE = '#D8C8FC';
 var PRVA_UPIS = 6;
 var ZADNJA_UPIS = 10;
 var KOL_CIKLUS = 10;
+var PRVA_UPIS_FB = 9;   // kolona Napomena - tu se upisuje odgovor na feedback pitanje
 var KOL_STATUS = 11;
 
 /* Koliko redova u "Podaci" rezervisemo za razlicite nazive vezbi -
@@ -192,11 +197,13 @@ function napraviNedelju(ss, plan, naslov) {
        pitanje, kolona I (Napomena) je gde klijentkinja upisuje
        odgovor - vec je u opsegu koji nije zasticen (PRVA_UPIS..ZADNJA_UPIS). */
     if ((t.feedback || []).length) {
+      /* zaglavlje bloka (jedan red) + po jedan red za svako pitanje.
+         Kolona D ostaje prazna, pa analitika() ove redove ne meša sa vežbama. */
       var fPrvi = redovi.length + 1;
-      t.feedback.forEach(function (pitanje, fi) {
-        redovi.push([
-          fi === 0 ? 'Feedback' : '', pitanje, '', '', '', '', '', '', '', '', ''
-        ]);
+      redovi.push(['Feedback (ukoliko ih imaš, upiši u koloni Napomena)',
+                   '', '', '', '', '', '', '', '', '', '']);
+      t.feedback.forEach(function (pitanje) {
+        redovi.push(['', pitanje, '', '', '', '', '', '', '', '', '']);
       });
       feedbackRedovi.push({ prvi: fPrvi, zadnji: redovi.length });
     }
@@ -307,12 +314,49 @@ function stilizujNedelju(sh, brRedova, grupe, treninziGranice, feedbackRedovi, m
   /* status */
   sh.getRange(2, KOL_STATUS, brDatihRedova, 1).setFontWeight('bold');
 
-  /* feedback blokovi - pitanje kurzivom, drugacije od vezbi da se
-     odmah vidi da nije deo trenirnog plana */
+  /* word wrap svuda: dugacki nazivi vezbi, pitanja i odgovori u Napomeni
+     moraju da se prelome u svojoj celiji, a visina reda se sama prilagodi */
+  if (brDatihRedova > 0) {
+    sh.getRange(2, 1, brDatihRedova, KOL_STATUS)
+      .setWrap(true).setVerticalAlignment('middle');
+  }
+
+  /* FEEDBACK BLOK - druga paleta (hladno siva/plava) od roze polja za unos,
+     da se odmah vidi gde pocinje a gde se zavrsava:
+       - zaglavlje: srednje siva traka preko cele sirine
+       - SVAKI red sa pitanjem: ista hladno siva pozadina preko SVIH kolona
+       - odgovor: svetlije polje sa okvirom u koloni Napomena
+       - ceo blok: jedan okvir
+     NAPOMENA: prve 3 kolone su zamrznute, a Google ne dozvoljava spajanje
+     preko zamrznute ivice - zato se tekst zaglavlja spaja SAMO kroz A:C. */
   feedbackRedovi.forEach(function (f) {
-    sh.getRange(f.prvi, 2, f.zadnji - f.prvi + 1, 1)
-      .setFontStyle('italic').setFontColor(SIVA_TEKST);
-    sh.getRange(f.prvi, 1).setFontWeight('bold').setFontColor(BOJA);
+    var brRed = f.zadnji - f.prvi + 1;
+
+    /* zaglavlje */
+    sh.getRange(f.prvi, 1, 1, KOL_STATUS)
+      .setBackground(FB_ZAGLAVLJE).setFontColor('#1F2630').setFontWeight('bold')
+      .setFontStyle('normal');
+    sh.getRange(f.prvi, 1, 1, 3).merge().setWrap(true)
+      .setHorizontalAlignment('left').setVerticalAlignment('middle');
+    sh.setRowHeight(f.prvi, 34);
+
+    /* pitanja - svi redovi, sve kolone */
+    if (brRed > 1) {
+      sh.getRange(f.prvi + 1, 1, brRed - 1, KOL_STATUS)
+        .setBackground(FB_POZADINA).setFontStyle('italic').setFontColor('#2A2F37')
+        .setBorder(null, null, null, null, null, true, '#C0C8D4',
+                   SpreadsheetApp.BorderStyle.SOLID);
+      /* polje za odgovor: svetlije, sa okvirom */
+      sh.getRange(f.prvi + 1, PRVA_UPIS_FB, brRed - 1, 1)
+        .setBackground(FB_ODGOVOR).setFontStyle('normal').setFontColor('#14161A')
+        .setBorder(true, true, true, true, true, true, FB_LINIJA,
+                   SpreadsheetApp.BorderStyle.SOLID);
+    }
+
+    /* okvir oko celog bloka */
+    sh.getRange(f.prvi, 1, brRed, KOL_STATUS)
+      .setBorder(true, true, true, true, null, null, FB_LINIJA,
+                 SpreadsheetApp.BorderStyle.SOLID_MEDIUM);
   });
 
   /* razdvajanje linijama (18.08.2026 - "malo tesko da se vidi razlika"):
@@ -322,7 +366,6 @@ function stilizujNedelju(sh, brRedova, grupe, treninziGranice, feedbackRedovi, m
   treninziGranice.forEach(function (r) { treningSet[r] = true; });
 
   var svePocetne = grupe.map(function (g) { return g.prvi; })
-    .concat(feedbackRedovi.map(function (f) { return f.prvi; }))
     .sort(function (a, b) { return a - b; });
 
   svePocetne.forEach(function (r) {

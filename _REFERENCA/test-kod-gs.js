@@ -91,7 +91,7 @@ const ss = sb.SpreadsheetApp.open(sb.DriveApp.getFileById(
 ));
 
 const nazivi = ss.getSheets().map(s => s.ime);
-t('ima Uputstvo, Nedelja 1-4, Merenja, Grafikoni',
+t('ima Uputstvo, Nedelja 1-4, Merenja, Grafikoni (cela tabela, ne samo pocetak)',
   ['Uputstvo', 'Nedelja 1', 'Nedelja 2', 'Nedelja 3', 'Nedelja 4', 'Merenja', 'Grafikoni']
     .every(n => nazivi.includes(n)),
   nazivi.join(', '));
@@ -248,27 +248,66 @@ console.log('\n5 · Feedback posle treninga - blok u Nedelji, ne u fiksnom PDF-u
 const t1Feedback = plan.treninzi[0].feedback || [];
 t('test-plan ima feedback pitanja za prvi trening (test ima smisla)', t1Feedback.length > 0, t1Feedback.length);
 
-/* nadji feedback blok u Nedelja 1: red gde je kolona A = "Feedback" */
+/* nadji zaglavlje feedback bloka u Nedelja 1: kolona A pocinje sa "Feedback" */
 const poslednjiRedN1 = n1.getLastRow();
 let feedbackPrvi = -1;
 for (let r = 2; r <= poslednjiRedN1; r++) {
-  if (n1.getRange(r, 1).getValue() === 'Feedback') { feedbackPrvi = r; break; }
+  if (String(n1.getRange(r, 1).getValue()).startsWith('Feedback')) { feedbackPrvi = r; break; }
 }
-t('postoji red sa oznakom "Feedback" u koloni A', feedbackPrvi !== -1);
+t('postoji zaglavlje feedback bloka ("Feedback ...") u koloni A', feedbackPrvi !== -1);
 
 if (feedbackPrvi !== -1) {
+  const zaglavlje = n1.getRange(feedbackPrvi, 1).getValue();
+  t('zaglavlje kaže da se odgovor upisuje u koloni Napomena (neobavezno, "ukoliko ih imaš")',
+    /ukoliko ih imaš/.test(zaglavlje) && /Napomena/.test(zaglavlje), zaglavlje);
+  t('zaglavlje je JEDAN red bez pitanja (kolona B prazna)', n1.getRange(feedbackPrvi, 2).getValue() === '');
+
   const pitanja = [];
-  for (let r = feedbackPrvi; r < feedbackPrvi + t1Feedback.length; r++) {
+  for (let r = feedbackPrvi + 1; r <= feedbackPrvi + t1Feedback.length; r++) {
     pitanja.push(n1.getRange(r, 2).getValue());
   }
-  t('pitanja u koloni B se poklapaju sa planom, tim redom',
+  t('pitanja u koloni B (ISPOD zaglavlja) se poklapaju sa planom, tim redom',
     JSON.stringify(pitanja) === JSON.stringify(t1Feedback), pitanja.join(' | '));
 
+  t('posle poslednjeg pitanja blok se završava (sledeći red nije pitanje)',
+    !t1Feedback.includes(n1.getRange(feedbackPrvi + 1 + t1Feedback.length, 2).getValue()));
+
   t('kolona I (odgovor) je prazna - klijentkinja je popunjava, ne bot',
-    n1.getRange(feedbackPrvi, 9).getValue() === '');
+    n1.getRange(feedbackPrvi + 1, 9).getValue() === '');
   t('kolona K (status) je prazna na feedback redu - formula se ne piše tu',
-    n1.getRange(feedbackPrvi, 11).getFormula() === '' || n1.getRange(feedbackPrvi, 11).getValue() === '');
+    n1.getRange(feedbackPrvi + 1, 11).getFormula() === '' || n1.getRange(feedbackPrvi + 1, 11).getValue() === '');
+
+  /* izgled: drugačija paleta od roze polja za unos */
+  const cel = (r, k) => n1._mreza[r + ',' + k] || {};
+  t('zaglavlje bloka je srednje sivo (#B8C2D2), NE crno, sa tamnim tekstom',
+    cel(feedbackPrvi, 1).background === '#B8C2D2' && cel(feedbackPrvi, 1).fontColor === '#1F2630',
+    JSON.stringify([cel(feedbackPrvi, 1).background, cel(feedbackPrvi, 1).fontColor]));
+  t('zaglavlje je spojeno samo kroz A:C (3 kolone) - NE preko zamrznute ivice',
+    !!cel(feedbackPrvi, 1).spojeno && cel(feedbackPrvi, 1).spojeno.nc === 3, JSON.stringify(cel(feedbackPrvi, 1).spojeno));
+  /* SVAKI red sa pitanjem ima pozadinu, u SVIM kolonama (ne samo prvi red) */
+  let sviRedoviObojeni = true, kojiNije = '';
+  for (let i = 1; i <= t1Feedback.length; i++) {
+    for (let k = 1; k <= 11; k++) {
+      const bg = k === 9 ? '#F2F5FA' : '#DDE3EC';
+      if (cel(feedbackPrvi + i, k).background !== bg) { sviRedoviObojeni = false; kojiNije = (feedbackPrvi + i) + ',' + k + ' = ' + cel(feedbackPrvi + i, k).background; }
+    }
+  }
+  t('SVI redovi sa pitanjima imaju tamniju pozadinu preko SVIH kolona (ne samo prvi red)', sviRedoviObojeni, kojiNije);
+  t('pozadina pitanja se razlikuje od roze polja za unos treninga',
+    cel(feedbackPrvi + 1, 2).background !== cel(2, 6).background,
+    cel(feedbackPrvi + 1, 2).background + ' vs ' + cel(2, 6).background);
+  t('polje za odgovor (Napomena) je svetlije od pitanja, da liči na polje za unos',
+    cel(feedbackPrvi + 1, 9).background === '#F2F5FA', cel(feedbackPrvi + 1, 9).background);
+  t('širine kolona su postavljene (skripta nije pukla pre toga): B = 230',
+    n1._sirine && n1._sirine[2] === 230, JSON.stringify(n1._sirine));
+  t('pitanja su kurzivom', cel(feedbackPrvi + 1, 2).fontStyle === 'italic');
 }
+
+/* word wrap: duga pitanja / nazivi vezbi / odgovori moraju da se prelome */
+t('word wrap je uključen na redovima kartice (Napomena i ostale ćelije)',
+  n1._mreza['2,9'] && n1._mreza['2,9'].wrap !== false &&
+  Object.keys(n1._mreza).some(k => n1._mreza[k].wrap === true), 'wrap postavljen: ' +
+  Object.keys(n1._mreza).filter(k => n1._mreza[k].wrap === true).length + ' ćelija');
 
 /* ============================================================ */
 console.log('\n6 · Merenja su SVAKODNEVNA; Struk/Kukovi ostaju upisiva svaki dan');

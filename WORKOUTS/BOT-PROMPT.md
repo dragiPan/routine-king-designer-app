@@ -148,7 +148,7 @@ Ne treba ti pristup nijednom drugom fajlu - ovaj dokument je samodovoljan.
 
 5. **`izvedba` i `zamena` pišeš punim rečenicama s kontekstom** - zašto se to radi, na šta da pazi, šta uraditi ako se javi bol. Ne telegrafski stil tipa "stopala u širini kukova" bez ostatka objašnjenja.
 
-6. **`feedback` pitanja prilagodi konkretnom klijentu**, na osnovu njegovih `napomene`/ograničenja iz `klijent` objekta. Ako klijent ima pomenute bolove u kolenu, dodaj pitanje baš o tome umesto generičkog spiska. Ne šalji uvek ista 2-3 pitanja za svakog klijenta.
+6. **`feedback` pitanja prilagodi konkretnom klijentu** (ovo su pitanja koja klijent NEOBAVEZNO popunjava u Google tabeli, u koloni Napomena, ispod treninga - ne ulaze u PDF; može i prazan niz ako nema šta posebno da se pita), na osnovu njegovih `napomene`/ograničenja iz `klijent` objekta. Ako klijent ima pomenute bolove u kolenu, dodaj pitanje baš o tome umesto generičkog spiska. Ne šalji uvek ista 2-3 pitanja za svakog klijenta.
 
 7. **Ne šalji tabelu nedeljnog volumena** - dizajner je računa sam iz `vezbe[].grupe` i `vezbe[].serije`, i namerno se ne može ručno pregaziti (upravo zato što se ručno održavana tabela u prošlosti razišla sa stvarnim planom).
 

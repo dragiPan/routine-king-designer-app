@@ -266,7 +266,9 @@ Pravila:
 - Svaka vežba treba "zamena" (šta ako je mašina zauzeta) i bar 3 koraka
   u "izvedba" - pune rečenice s kontekstom (zašto, na šta da pazi), ne
   telegrafski stil.
-- "feedback" pitanja PRILAGODI konkretnom klijentu, na osnovu njegovih
+- "feedback" pitanja se NE štampaju u PDF-u; klijent ih vidi tek u Google
+  tabeli (blok ispod treninga) i neobavezno odgovara u koloni Napomena.
+  Prazan niz je dozvoljen. Pitanja PRILAGODI konkretnom klijentu, na osnovu njegovih
   napomena/ograničenja (npr. ako klijent ima bolove u kolenu, dodaj
   pitanje baš o tome) - ne šalji uvek ista 2 generička pitanja.
 - NE stavljaj u "legenda" objašnjenja tipa "ŽUTA POLJA" / "SIVA POLJA" -

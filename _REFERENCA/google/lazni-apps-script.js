@@ -49,9 +49,16 @@ function napraviLazniAppsScript() {
     };
   });
   LazniOpseg.prototype.setVerticalAlignment = function () { return this; };
-  LazniOpseg.prototype.setWrap = function () { return this; };
+  LazniOpseg.prototype.setWrap = function (v) { this._celije().forEach(function (cel) { cel.wrap = (v !== false); }); return this; };
   LazniOpseg.prototype.setBorder = function () { return this; };
   LazniOpseg.prototype.merge = function () {
+    /* pravi Google odbija spajanje preko ivice zamrznutih kolona/redova:
+       "You can't merge frozen and non-frozen columns together" */
+    var zk = this.sheet._zamrzKol, zr = this.sheet._zamrzRed;
+    if (zk && this.c <= zk && this.c + this.nc - 1 > zk)
+      throw new Error("You can't merge frozen and non-frozen columns together.");
+    if (zr && this.r <= zr && this.r + this.nr - 1 > zr)
+      throw new Error("You can't merge frozen and non-frozen rows together.");
     this.sheet._celija(this.r, this.c).spojeno = { nr: this.nr, nc: this.nc };
     return this;
   };
@@ -81,8 +88,8 @@ function napraviLazniAppsScript() {
   LazniList.prototype.getRange = function (r, c, nr, nc) { return new LazniOpseg(this, r, c, nr, nc); };
   LazniList.prototype.setColumnWidth = function (c, w) { this._sirine[c] = w; return this; };
   LazniList.prototype.setRowHeight = function (r, h) { this._visine[r] = h; return this; };
-  LazniList.prototype.setFrozenRows = function () { return this; };
-  LazniList.prototype.setFrozenColumns = function () { return this; };
+  LazniList.prototype.setFrozenRows = function (n) { this._zamrzRed = n; return this; };
+  LazniList.prototype.setFrozenColumns = function (n) { this._zamrzKol = n; return this; };
   LazniList.prototype.setHiddenGridlines = function () { return this; };
   LazniList.prototype.setConditionalFormatRules = function (arr) { this._pravila = arr; return this; };
   LazniList.prototype.clearConditionalFormatRules = function () { this._pravila = []; return this; };

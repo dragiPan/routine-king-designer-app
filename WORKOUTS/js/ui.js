@@ -308,8 +308,10 @@ window.UI = (function () {
     h += '<h2 class="sec" style="margin-top:16px">Feedback posle treninga' +
       '<span class="h-actions">' + btn('dodaj-feedback', '+ pitanje', { cls: 'add', data: d(i) }) +
       '</span></h2>';
-    h += '<p class="fine">Pitanja koja ćeš videti u Google tabeli, ispod ovog treninga - ' +
-      'odgovore klijentkinja upisuje tamo, ne ovde. Ova sekcija se ne štampa.</p>';
+    h += '<p class="fine">Samo za tebe: ova sekcija se <b>ne štampa</b> u PDF-u. Klijent vidi ' +
+      'ova pitanja tek u Google tabeli, u zasebnom bloku ispod ovog treninga, i ' +
+      '<b>neobavezno</b> odgovara upisom u kolonu Napomena. Dodaj ili izbaci pitanja ' +
+      'dugmetom; sve što ovde stoji ide u tabelu pri „Napravi tabelu".</p>';
     h += '<table class="t"><tbody>';
     t.feedback.forEach(function (f, j) {
       h += '<tr>' +
