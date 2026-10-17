@@ -395,6 +395,13 @@ onih na koje si navikao.
 
 ### 3. Preimenovanje foldera
 
+**17.10.2026 - folder je premešten** iz `D:\PLAND AND PROGRAM` u
+`D:\Personal Brand\PLAND AND PROGRAM` (kod koristi samo relativne putanje, pa
+se ništa nije lomilo; ažurirane su jedino apsolutne putanje u `graphify-out/`).
+Ako imaš otvorene prozore/prečice/oznake koje pokazuju na staru lokaciju
+(npr. `file:///D:/PLAND%20AND%20PROGRAM/WORKOUTS/index.html`), otvori ih ponovo
+sa nove putanje.
+
 Folder se zove `PLAND AND PROGRAM` (slovna greška, treba `PLAN`).
 Rekao si da ga ne diramo - prečice pokazuju na trenutno ime.
 Kod ne zavisi od imena foldera, tako da može bilo kada.
