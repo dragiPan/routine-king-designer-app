@@ -1,4 +1,4 @@
-# DPX · Format plana ishrane
+# Routine King · Format plana ishrane
 
 Ovaj dokument je **ugovor o formatu**. Daj ga botu koji piše sadržaj plana
 i njegov izlaz se uvozi u dizajner bez ijedne ručne ispravke.

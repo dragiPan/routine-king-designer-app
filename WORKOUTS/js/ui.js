@@ -104,13 +104,19 @@ window.UI = (function () {
 
   /* Datum se dopisuje samo ako postoji - bez ovoga u zaglavlju
      PDF-a stoji crta umesto datuma, sto izgleda kao greska. */
+  /* Kanonska kruna (Routine King Design.md 2.1) - putanje doslovno, boja
+     dolazi iz CSS svojstva color (fill="currentColor"). */
+  var KRUNA = '<svg class="kruna" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 91.41 91.09" ' +
+    'fill="currentColor" aria-hidden="true">' +
+    '<path d="M91.41 91.09L91.41 73.91L0 73.91L0 91.09L91.41 91.09Z"/><path d="M59.68 66.03L74.24 66.03L91.41 66.03C91.41 23.13 91.41 16.97 91.41 0L72.74 18.66C72.85 18.82 72.94 18.96 73.05 19.12C77.59 24.08 80.64 30.16 81.86 36.73C82.52 40.35 81.55 44.07 79.2 46.9C76.84 49.73 73.35 51.38 69.68 51.38L69.67 51.38C65.2 51.38 61.27 48.42 60.03 44.13C58.79 39.84 60.54 35.25 64.32 32.86C65.48 32.13 66.73 31.51 68.05 31.03L45.7 11.66L23.35 31.03C24.67 31.51 25.92 32.13 27.08 32.86C30.86 35.25 32.61 39.84 31.37 44.13C30.13 48.42 26.2 51.38 21.73 51.38L21.72 51.38C18.05 51.38 14.56 49.73 12.2 46.9C9.85 44.07 8.88 40.35 9.55 36.73C10.76 30.16 13.81 24.08 18.35 19.12C18.46 18.96 18.55 18.82 18.66 18.66L0 0C0 16.97 0 23.13 0 66.03L17.16 66.03L31.73 66.03L59.68 66.03Z"/></svg>';
+
+  /* Navy zaglavlje: zlatna kruna levo, pa naslov plana velikim slovima
+     (Inter). Ime klijenta i datum su u "Podaci o klijentu" i podnozju. */
   function zaglavlje() {
-    var k = plan.klijent;
-    var d = esc(k.datum).trim();
     return '' +
-      '<h1 class="doc-title logo">DP<i>X</i><span>·</span>PLAN TRENINGA</h1>' +
-      '<p class="doc-sub"><b>' + (esc(k.ime) || 'Klijent') + '</b>' +
-      (d ? ' &nbsp;·&nbsp; ' + d : '') + '</p>';
+      '<header class="doc-hero">' + KRUNA +
+        '<h1 class="doc-title">Plan treninga</h1>' +
+      '</header>';
   }
 
   function sekcijaKlijent() {
@@ -301,17 +307,18 @@ window.UI = (function () {
     t.vezbe.forEach(function (v, j) { h += vezbaBlok(v, i, j); });
 
     /* --- feedback ---
-       Ova sekcija se vise ne stampa (klasa no-print) - odgovori se
-       sad upisuju uzivo u Google tabeli, ispod istog treninga. Pitanja
-       i dalje uredjujes ovde, samo se PDF vise ne koristi za odgovore. */
+       Ova sekcija se ne stampa (klasa no-print). Pitanja odavde se u
+       Google tabeli dodaju ispod fiksnih pitanja na kartici Feedback
+       (jedna grupa po treningu). */
     h += '<div class="no-print">';
     h += '<h2 class="sec" style="margin-top:16px">Feedback posle treninga' +
       '<span class="h-actions">' + btn('dodaj-feedback', '+ pitanje', { cls: 'add', data: d(i) }) +
       '</span></h2>';
-    h += '<p class="fine">Samo za tebe: ova sekcija se <b>ne štampa</b> u PDF-u. Klijent vidi ' +
-      'ova pitanja tek u Google tabeli, u zasebnom bloku ispod ovog treninga, i ' +
-      '<b>neobavezno</b> odgovara upisom u kolonu Napomena. Dodaj ili izbaci pitanja ' +
-      'dugmetom; sve što ovde stoji ide u tabelu pri „Napravi tabelu".</p>';
+    h += '<p class="fine">Samo za tebe: ova sekcija se <b>ne štampa</b> u PDF-u. Kartica ' +
+      'Feedback u Google tabeli već ima fiksna pitanja (trening, ishrana, saradnja); ' +
+      'pitanja odavde se <b>dodaju ispod njih</b>, kao grupa za ovaj trening, i klijent ' +
+      'na njih neobavezno odgovara (upisuje najnoviji odgovor). Ovde stavi samo ono što je specifično ' +
+      'za ovog klijenta; sve što ovde stoji ide u tabelu pri „Napravi tabelu".</p>';
     h += '<table class="t"><tbody>';
     t.feedback.forEach(function (f, j) {
       h += '<tr>' +
@@ -416,11 +423,18 @@ window.UI = (function () {
      ============================================================ */
 
   function sekcijaProgresija() {
-    if (!plan.pravilaProgresije.length && !plan.primerProgresije.length) return '';
-    var h = '<section class="card pb">';
+    /* Prazna sekcija se i dalje vidi na ekranu (da pravila mogu da se
+       dodaju i u novom planu), ali ne ide u PDF dok je prazna. */
+    var prazno = !plan.pravilaProgresije.length && !plan.primerProgresije.length;
+    var h = '<section class="card pb' + (prazno ? ' no-print' : '') + '">';
     h += '<div class="card-head"><div class="grow"><h3 class="blk">' +
          esc(plan.parametri.model || 'Model progresije') + '</h3></div>' +
          '<div class="tools">' + btn('dodaj-pravilo', '+ pravilo', { cls: 'add' }) + '</div></div>';
+    if (prazno) {
+      h += '<p class="fine">Ovde objasni klijentu kako napreduje: kada dodaje ponavljanje, ' +
+        'kada diže kilažu, za koliko, i šta radi kad serija bude preteška. ' +
+        'Ne štampa se dok je prazno.</p>';
+    }
 
     h += '<div class="steps">';
     plan.pravilaProgresije.forEach(function (x, i) {
@@ -487,17 +501,19 @@ window.UI = (function () {
   /* Podnozje stampe ide kroz @page margin box (vidi print.css), a tekst mu
      stize preko CSS promenljivih na <html>. Ostaje i skriven element. */
   /* Chromium nudi document.title kao ime fajla pri štampi u PDF.
-     Drzimo ga u koraku sa imenom klijenta: "DPX - Plan Treninga <ime>". */
+     Drzimo ga u koraku sa imenom klijenta: "Routine King - Plan Treninga <ime>". */
   function naslovDokumenta() {
     if (typeof document === 'undefined') return;
     var ime = String((plan.klijent && plan.klijent.ime) || '').trim();
-    document.title = 'DPX - Plan Treninga' + (ime ? ' ' + ime : '');
+    document.title = 'Routine King - Plan Treninga' + (ime ? ' ' + ime : '');
   }
 
   function podnozje() {
     var rs = typeof document !== 'undefined' ? document.documentElement.style : { setProperty: function () {} };
-    rs.setProperty('--pf-l', JSON.stringify((plan.klijent.ime || '') + '  ·  Plan treninga'));
-    rs.setProperty('--pf-r', JSON.stringify(plan.klijent.datum || ''));
+    /* levo: (kruna iz print.css) @coach_dragi · ime · plan · datum; desno: broj strane */
+    var pf = ['@coach_dragi', plan.klijent.ime || '', 'Plan treninga', plan.klijent.datum || '']
+      .filter(function (x) { return String(x).trim(); }).join('  ·  ');
+    rs.setProperty('--pf-l', JSON.stringify(pf));
     return '<div class="print-footer">' +
       '<span>' + esc(plan.klijent.ime || '') + ' &nbsp;·&nbsp; Plan treninga</span>' +
       '<span>' + esc(plan.klijent.datum || '') + '</span>' +
@@ -566,12 +582,6 @@ window.UI = (function () {
         var t = plan.treninzi[+p[1]];
         if (t) el.textContent = WS.serijaUTreningu(t);
       }
-    }
-    var s = root.querySelector('.doc-sub');
-    if (s) {
-      var dd = esc(plan.klijent.datum).trim();
-      s.innerHTML = '<b>' + (esc(plan.klijent.ime) || 'Klijent') + '</b>' +
-                    (dd ? ' &nbsp;·&nbsp; ' + dd : '');
     }
   }
 

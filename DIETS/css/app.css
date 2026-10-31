@@ -1,36 +1,58 @@
 ﻿/* ============================================================
-   DPX PLAN DESIGNER - DIZAJN SISTEM
-   Isti fajl se koristi i u WORKOUTS folderu.
-   Da promenis brend boju, promeni samo --accent ispod.
+   ROUTINE KING - DIZAJNER PLANA - DIZAJN SISTEM
+   Izgled prati "Routine King Design.md" (boje, fontovi, kruna).
+   Isti fajl postoji i u WORKOUTS / DIETS folderu.
+   Boje se menjaju SAMO u --rk-* tokenima ispod.
    ============================================================ */
 
 :root {
-  --accent:        #E11D48;
-  --accent-soft:   #FDEFF2;
-  --accent-line:   #F5B1C0;
+  /* Paleta brenda - Routine King Design.md 4.1 / 4.3 (tacne vrednosti) */
+  --rk-navy: #13213B;
+  --rk-navy-light: #24396A;
+  --rk-gold: #DEAE45;
+  --rk-gold-light: #E4CF9F;
+  --rk-cream: #F6F1E7;
+  --rk-white: #FFFFFF;
+  --rk-ink-soft: #3E4A63;
+  --rk-line: #D8CFBE;
+  --rk-success: #2F6B4F;
+  --rk-warning: #9A6B1F;
+  --rk-danger: #9B2F2F;
 
-  --ink:           #14161a;
-  --ink-2:         #3d434d;
-  --ink-3:         #767e8b;
-  --ink-4:         #a8b0bb;
+  --rk-font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --rk-font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
 
-  --line:          #e3e6ea;
-  --line-2:        #f0f2f5;
+  /* Radna imena koja koristi ostatak fajla, mapirana na paletu.
+     Zlatna (--gold) je samo dekor: linije, kruna, fokus. Nikad tekst na svetlom. */
+  --accent:        var(--rk-navy-light);
+  --accent-soft:   var(--rk-cream);
+  --accent-line:   var(--rk-line);
+  --gold:          var(--rk-gold);
 
-  --paper:         #ffffff;
-  --soft:          #f7f8fa;
-  --desk:          #e8eaee;
+  --ink:           var(--rk-navy);
+  --ink-2:         var(--rk-ink-soft);
+  --ink-3:         var(--rk-ink-soft);
+  --ink-4:         var(--rk-line);
 
-  --ok:            #1a7f4b;
-  --ok-soft:       #e8f5ee;
-  --warn:          #b25000;
-  --warn-soft:     #fff4e6;
-  --bad:           #c0341d;
-  --bad-soft:      #fdecea;
+  --line:          var(--rk-line);
+  --line-2:        var(--rk-line);
 
-  --sans: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --paper:         var(--rk-white);
+  --soft:          var(--rk-cream);
+  --desk:          var(--rk-cream);
 
-  --radius: 6px;
+  --ok:            var(--rk-success);
+  --ok-soft:       var(--rk-cream);
+  --warn:          var(--rk-warning);
+  --warn-soft:     var(--rk-cream);
+  --bad:           var(--rk-danger);
+  --bad-soft:      var(--rk-cream);
+
+  --sans: var(--rk-font-body);
+  --serif: var(--rk-font-display);
+
+  --radius: 8px;
+  --radius-lg: 12px;
   /* Na ekranu sirim od stvarnog A4 (210mm) - sastojci tabela ima dosta
      no-print kolona i inace se stiska. Stampa ovo ignorise (print.css
      resetuje .paper na width:auto i @page sam odredjuje A4), pa ovo
@@ -52,6 +74,9 @@ html, body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* bold u tekstu = Inter 500 (jedine tezine su 400/500) */
+b, strong { font-weight: 500; }
+
 /* ============================================================
    TOOLBAR
    ============================================================ */
@@ -60,59 +85,72 @@ html, body {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--ink);
-  color: #fff;
+  background: var(--rk-navy);
+  color: var(--rk-cream);
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 14px;
+  padding: 8px 16px;
   flex-wrap: wrap;
-  box-shadow: 0 2px 10px rgba(0,0,0,.18);
+  border-bottom: 1px solid var(--rk-gold);
 }
 
 .toolbar .brand {
-  font-weight: 700;
-  letter-spacing: .04em;
-  font-size: 13px;
-  margin-right: 10px;
-  text-transform: uppercase;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--rk-cream);
+  margin-right: 12px;
+  white-space: nowrap;
 }
-.toolbar .brand span { color: var(--accent); }
+.toolbar .brand span {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--rk-gold-light);
+}
 
 .toolbar .spacer { flex: 1; }
 
 .btn {
   font-family: inherit;
   font-size: 12.5px;
-  font-weight: 600;
-  color: #fff;
-  background: rgba(255,255,255,.10);
-  border: 1px solid rgba(255,255,255,.16);
+  font-weight: 500;
+  color: var(--rk-cream);
+  background: rgba(246,241,231,.08);
+  border: 1px solid rgba(246,241,231,.18);
   border-radius: var(--radius);
   padding: 6px 11px;
   cursor: pointer;
   white-space: nowrap;
   transition: background .12s, border-color .12s;
 }
-.btn:hover { background: rgba(255,255,255,.20); }
+.btn:hover { background: var(--rk-navy-light); }
 .btn:active { transform: translateY(1px); }
 
+/* glavno dugme na tamnom: zlatna pozadina, navy tekst (Design.md 8) */
 .btn.primary {
-  background: var(--accent);
-  border-color: var(--accent);
+  background: var(--rk-gold);
+  border-color: var(--rk-gold);
+  color: var(--rk-navy);
 }
-.btn.primary:hover { background: #cf4d18; }
+.btn.primary:hover { background: var(--rk-gold-light); border-color: var(--rk-gold-light); }
 
 .btn.ghost {
   background: transparent;
-  border-color: rgba(255,255,255,.22);
+  border-color: rgba(228,207,159,.35);
 }
 
 /* mali inline dugmici unutar dokumenta */
 .mini {
   font-family: inherit;
   font-size: 11px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-3);
   background: var(--soft);
   border: 1px solid var(--line);
@@ -121,10 +159,10 @@ html, body {
   cursor: pointer;
   white-space: nowrap;
 }
-.mini:hover { color: var(--ink); border-color: var(--ink-4); background: #fff; }
+.mini:hover { color: var(--ink); border-color: var(--ink-3); background: #fff; }
 .mini.danger:hover { color: var(--bad); border-color: var(--bad); background: var(--bad-soft); }
 .mini.add { color: var(--accent); border-color: var(--accent-line); background: var(--accent-soft); }
-.mini.add:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.mini.add:hover { background: var(--rk-navy); color: var(--rk-cream); border-color: var(--rk-navy); }
 
 /* ============================================================
    PAPIR / DOKUMENT
@@ -141,8 +179,8 @@ html, body {
   min-height: 297mm;
   background: var(--paper);
   padding: var(--paper-pad);
-  box-shadow: 0 1px 3px rgba(0,0,0,.10), 0 8px 30px rgba(0,0,0,.10);
-  border-radius: 2px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
 }
 
 /* ============================================================
@@ -150,9 +188,9 @@ html, body {
    ============================================================ */
 
 .doc-title {
-  font-size: 30px;
+  font-family: var(--serif);
+  font-size: 40px;
   font-weight: 800;
-  letter-spacing: -.02em;
   margin: 0 0 2px;
   line-height: 1.1;
 }
@@ -161,30 +199,32 @@ html, body {
   color: var(--ink-3);
   margin: 0 0 22px;
   padding-bottom: 14px;
-  border-bottom: 3px solid var(--ink);
+  border-bottom: 2px solid var(--gold);
 }
-.doc-sub b { color: var(--ink-2); font-weight: 600; }
+.doc-sub b { color: var(--ink-2); font-weight: 500; }
 
+/* naslov sekcije: Playfair Display 800, navy, recenicni oblik;
+   tanka linija sa zlatnim akcentom 28px na pocetku (Design.md 8) */
 h2.sec {
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .10em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin: 26px 0 9px;
-  padding-bottom: 5px;
-  border-bottom: 1px solid var(--accent-line);
+  font-family: var(--serif);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--ink);
+  margin: 32px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(var(--gold), var(--gold)) left bottom / 28px 2px no-repeat;
   display: flex;
   align-items: center;
   gap: 8px;
 }
-h2.sec .h-actions { margin-left: auto; display: flex; gap: 5px; }
+h2.sec .h-actions { margin-left: auto; display: flex; gap: 5px; font-family: var(--sans); }
 
 h3.blk {
-  font-size: 16px;
-  font-weight: 700;
+  font-size: 18px;
+  font-weight: 500;
   margin: 0;
-  letter-spacing: -.01em;
 }
 
 /* ============================================================
@@ -201,17 +241,20 @@ table.t {
 table.t th {
   text-align: left;
   font-size: 10px;
-  font-weight: 700;
-  letter-spacing: .06em;
+  font-weight: 500;
+  letter-spacing: .08em;
   text-transform: uppercase;
-  color: var(--ink-3);
-  padding: 5px 7px;
-  border-bottom: 1.5px solid var(--line);
+  color: var(--rk-cream);
+  background: var(--rk-navy-light);
+  padding: 6px 8px;
+  border-bottom: none;
   white-space: nowrap;
 }
+table.t th .fine { color: var(--rk-gold-light); }
+table.t tbody tr:nth-child(even) > td { background: var(--rk-cream); }
 
 table.t td {
-  padding: 3px 7px;
+  padding: 4px 8px;
   border-bottom: 1px solid var(--line-2);
   vertical-align: middle;
 }
@@ -221,9 +264,10 @@ table.t td.num, table.t th.num { text-align: right; font-variant-numeric: tabula
 table.t td.mid, table.t th.mid { text-align: center; }
 
 table.t tr.total td {
+  background: var(--paper);
   border-top: 1.5px solid var(--ink);
   border-bottom: none;
-  font-weight: 700;
+  font-weight: 500;
   padding-top: 6px;
 }
 table.t tr.total td:first-child {
@@ -274,18 +318,18 @@ td.rowtools { width: 1%; white-space: nowrap; padding-right: 0; }
   overflow: hidden;
 }
 .f:hover  { background: var(--soft); }
-.f:focus  { outline: 2px solid var(--accent); outline-offset: -1px; background: #fff; }
-.f::placeholder { color: var(--ink-4); font-style: italic; }
+.f:focus  { outline: 2px solid var(--gold); outline-offset: -1px; background: #fff; }
+.f::placeholder { color: var(--ink-3); opacity: .55; font-style: italic; }
 
 .f.num { text-align: right; font-variant-numeric: tabular-nums; }
 .f.mid { text-align: center; }
-.f.b   { font-weight: 700; }
-.f.big { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+.f.b   { font-weight: 500; }
+.f.big { font-size: 18px; font-weight: 500; }
 
 /* polje koje se racuna automatski */
 .calc {
   font-variant-numeric: tabular-nums;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--ink);
 }
 .calc.locked { color: var(--ink-3); }
@@ -296,14 +340,14 @@ td.rowtools { width: 1%; white-space: nowrap; padding-right: 0; }
 
 .card {
   border: 1px solid var(--line);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
   padding: 12px 14px;
   margin-bottom: 12px;
   background: #fff;
 }
 
 .card.meal {
-  border-left: 3px solid var(--accent);
+  border-left: 3px solid var(--gold);
   padding-left: 13px;
 }
 
@@ -334,12 +378,12 @@ td.rowtools { width: 1%; white-space: nowrap; padding-right: 0; }
 
 .v-num {
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: .07em;
-  color: #fff;
-  background: var(--accent);
-  padding: 3px 7px;
-  border-radius: 3px;
+  color: var(--rk-cream);
+  background: var(--rk-navy-light);
+  padding: 3px 8px;
+  border-radius: 4px;
   white-space: nowrap;
 }
 
@@ -365,25 +409,25 @@ td.rowtools { width: 1%; white-space: nowrap; padding-right: 0; }
 .macro .k {
   display: block;
   font-size: 9px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--ink-3);
   margin-bottom: 1px;
 }
 .macro .v {
-  font-size: 17px;
+  font-family: var(--serif);
+  font-size: 22px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -.02em;
   line-height: 1.15;
 }
 .macro.kcal { background: var(--ink); border-color: var(--ink); }
-.macro.kcal .k { color: rgba(255,255,255,.62); }
-.macro.kcal .v { color: #fff; }
+.macro.kcal .k { color: var(--rk-gold-light); }
+.macro.kcal .v { color: var(--rk-cream); }
 
 /* odstupanje od cilja */
-.delta { font-size: 10px; font-weight: 700; margin-left: 4px; }
+.delta { font-size: 10px; font-weight: 500; margin-left: 4px; }
 .delta.ok   { color: var(--ok); }
 .delta.warn { color: var(--warn); }
 .delta.bad  { color: var(--bad); }
@@ -391,7 +435,7 @@ td.rowtools { width: 1%; white-space: nowrap; padding-right: 0; }
 .flag {
   display: inline-block;
   font-size: 10px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: .05em;
   text-transform: uppercase;
   padding: 2px 6px;
@@ -422,9 +466,9 @@ td.rowtools { width: 1%; white-space: nowrap; padding-right: 0; }
   height: 20px;
   border-radius: 50%;
   background: var(--ink);
-  color: #fff;
+  color: var(--rk-cream);
   font-size: 10.5px;
-  font-weight: 700;
+  font-weight: 500;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -441,8 +485,8 @@ td.rowtools { width: 1%; white-space: nowrap; padding-right: 0; }
 .note {
   font-size: 12px;
   line-height: 1.55;
-  background: var(--accent-soft);
-  border-left: 3px solid var(--accent);
+  background: var(--rk-cream);
+  border-left: 3px solid var(--gold);
   border-radius: 0 var(--radius) var(--radius) 0;
   padding: 8px 11px;
   margin: 8px 0;
@@ -450,7 +494,7 @@ td.rowtools { width: 1%; white-space: nowrap; padding-right: 0; }
 .note .lbl {
   display: block;
   font-size: 9.5px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--accent);
@@ -464,7 +508,7 @@ td.rowtools { width: 1%; white-space: nowrap; padding-right: 0; }
 .kv { display: grid; grid-template-columns: 190px 1fr; gap: 0; }
 .kv > dt {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: .04em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -490,7 +534,7 @@ td.rowtools { width: 1%; white-space: nowrap; padding-right: 0; }
 .modal-bg {
   position: fixed;
   inset: 0;
-  background: rgba(15,17,21,.55);
+  background: rgba(19,33,59,.6);
   backdrop-filter: blur(2px);
   z-index: 200;
   display: flex;
@@ -502,7 +546,7 @@ td.rowtools { width: 1%; white-space: nowrap; padding-right: 0; }
 
 .modal {
   background: #fff;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   width: 100%;
   max-width: 760px;
   max-height: 100%;
@@ -520,7 +564,7 @@ td.rowtools { width: 1%; white-space: nowrap; padding-right: 0; }
   align-items: center;
   gap: 10px;
 }
-.modal header h3 { margin: 0; font-size: 16px; font-weight: 700; flex: 1; }
+.modal header h3 { margin: 0; font-family: var(--serif); font-size: 22px; font-weight: 800; flex: 1; }
 
 .modal .body { padding: 16px 18px; overflow: auto; flex: 1; }
 .modal footer {
@@ -534,8 +578,9 @@ td.rowtools { width: 1%; white-space: nowrap; padding-right: 0; }
 
 .modal .btn { color: var(--ink); background: #fff; border-color: var(--line); }
 .modal .btn:hover { background: var(--soft); border-color: var(--ink-4); }
-.modal .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-.modal .btn.primary:hover { background: #cf4d18; }
+/* glavno dugme na svetlom: navy pozadina, krem tekst (Design.md 8) */
+.modal .btn.primary { background: var(--rk-navy); border-color: var(--rk-navy); color: var(--rk-cream); }
+.modal .btn.primary:hover { background: var(--rk-navy-light); border-color: var(--rk-navy-light); }
 
 textarea.paste {
   width: 100%;
@@ -548,7 +593,7 @@ textarea.paste {
   border-radius: var(--radius);
   resize: vertical;
 }
-textarea.paste:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+textarea.paste:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
 
 .hint {
   font-size: 12px;
@@ -568,7 +613,7 @@ textarea.paste:focus { outline: 2px solid var(--accent); border-color: var(--acc
 .tab {
   font-family: inherit;
   font-size: 12.5px;
-  font-weight: 600;
+  font-weight: 500;
   color: var(--ink-3);
   background: none;
   border: none;
@@ -578,7 +623,7 @@ textarea.paste:focus { outline: 2px solid var(--accent); border-color: var(--acc
   margin-bottom: -1px;
 }
 .tab:hover { color: var(--ink); }
-.tab.on { color: var(--accent); border-bottom-color: var(--accent); }
+.tab.on { color: var(--ink); border-bottom-color: var(--gold); }
 
 .list { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
 .list .row {
@@ -600,7 +645,7 @@ textarea.paste:focus { outline: 2px solid var(--accent); border-color: var(--acc
 .field label {
   display: block;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: .05em;
   text-transform: uppercase;
   color: var(--ink-3);
@@ -614,7 +659,7 @@ textarea.paste:focus { outline: 2px solid var(--accent); border-color: var(--acc
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
-.field input:focus, .field select:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+.field input:focus, .field select:focus { outline: 2px solid var(--gold); border-color: var(--gold); }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
 .grid4 { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
@@ -626,9 +671,9 @@ textarea.paste:focus { outline: 2px solid var(--accent); border-color: var(--acc
   left: 50%;
   transform: translateX(-50%);
   background: var(--ink);
-  color: #fff;
+  color: var(--rk-cream);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   padding: 10px 18px;
   border-radius: 30px;
   z-index: 400;
@@ -657,8 +702,8 @@ textarea.paste:focus { outline: 2px solid var(--accent); border-color: var(--acc
   margin: -2px 0 -2px -4px;
 }
 .fp:empty::after { content: "\00a0"; }
-.fp.b   { font-weight: 700; }
-.fp.big { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+.fp.b   { font-weight: 500; }
+.fp.big { font-size: 18px; font-weight: 500; }
 .fp.num { text-align: right; font-variant-numeric: tabular-nums; }
 .fp.mid { text-align: center; }
 
@@ -667,5 +712,84 @@ textarea.paste:focus { outline: 2px solid var(--accent); border-color: var(--acc
 .bul li { margin-bottom: 4px; color: var(--ink-2); }
 
 
-/* Logo u naslovu dokumenta: DPX crno, X akcent, tacka crna */
-.doc-title.logo i { font-style: normal; color: var(--accent); }
+/* ============================================================
+   ROUTINE KING - ZAGLAVLJE DOKUMENTA (Design.md 9.5)
+   Navy traka: zlatna kruna iznad naziva, naslov plana Playfair
+   Display 800 u krem, ime klijenta Inter u gold-light.
+   ============================================================ */
+
+.doc-hero {
+  background: var(--rk-navy);
+  color: var(--rk-cream);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  margin: 0 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 3px solid var(--rk-gold);
+}
+.doc-hero .kruna {
+  display: block;
+  flex: none;
+  width: 46px;
+  height: auto;
+  color: var(--rk-gold);
+}
+/* naslov plana: Inter 500, velika slova (oznaka, ne recenica) */
+.doc-hero .doc-title {
+  font-family: var(--sans);
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--rk-cream);
+  margin: 0;
+}
+
+/* kruna u traci sa alatima */
+.toolbar .brand .kruna {
+  width: 24px;
+  height: auto;
+  color: var(--rk-gold);
+  flex: none;
+  align-self: center;
+}
+
+/* naslov unutar kartice (npr. "Izvedba i tehnika"): kratka oznaka
+   Inter 500, velika slova, 0.08em - ne Playfair (Design.md 5) */
+.card h2.sec,
+.variant h2.sec {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  margin: 16px 0 8px;
+  padding-bottom: 6px;
+}
+
+/* naziv treninga / obroka (velika kartica): Playfair Display 800 */
+.card.meal > .card-head .f.big,
+.card.meal > .card-head .fp.big {
+  font-family: var(--serif);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+/* odstupanje pored istaknutog broja ostaje u Inter-u */
+.macro .v .delta { font-family: var(--sans); }
+
+/* istaknuti brojevi u makro znackama (polja za unos) - Playfair */
+.macro .v .f.big, .macro .v .fp.big { font-family: var(--serif); font-size: 22px; font-weight: 800; }
+
+/* Playfair podrazumevano ima "stare" brojeve (1 lici na I) - u
+   naslovima i istaknutim brojevima uvek ravni, iste sirine */
+.doc-title, h2.sec, .macro .v, .macro .v .f, .macro .v .fp,
+.card.meal > .card-head .f.big, .card.meal > .card-head .fp.big,
+.modal header h3, .toolbar .brand {
+  font-variant-numeric: lining-nums tabular-nums;
+}

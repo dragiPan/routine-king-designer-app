@@ -1,4 +1,4 @@
-# DPX · Dizajner plana treninga
+# Routine King · Dizajner plana treninga
 
 Dupli klik na **`index.html`**. Otvara se u pregledaču koji ti je podrazumevan
 (na ovom računaru: Edge ili Brave - oba rade jednako dobro, Chrome nije potreban).
@@ -99,7 +99,8 @@ oznakom *(upisuješ ti)*, sad ih PDF uopšte ne prikazuje).
 **19.08.2026 - trenerski kalkulator duple progresije je uklonjen** (dugme
 `progresija` na svakoj vežbi, plus dnevnik istorije po klijentu/vežbi). Isti
 posao - šta je klijentkinja odradila i šta ide sledeće - sad radi kolona
-**Status** u Google tabeli, uživo, bez ručnog prekucavanja u drugi alat.
+**Status** u Google tabeli. (17.10.2026: i kolona Status je izbačena - pravila
+progresije sada stoje samo u sekciji progresije u dizajneru, tj. u PDF-u.)
 Ostavljena redundanca bi značila da postoje dva mesta koja mogu da se
 razminu; sheet je izvor istine za sve što se tiče kilaže/RPE tokom bloka.
 
@@ -118,25 +119,24 @@ Posle toga: unesi ime klijenta → **Tabela za klijenta** → **Napravi tabelu**
 → dobiješ link koji pošalješ.
 
 ```
-Moj disk / DPX Klijenti / <Ime klijenta> / DPX - <Ime> - Trening - 2026-08
+Moj disk / Routine King Klijenti / <Ime klijenta> / Routine King - <Ime> - Trening - 2026-08
 ```
 
 | Kartica | Šta je |
 |---|---|
-| **Uputstvo** | objašnjenje za klijentkinju, na srpskom; RPE, Status, Ciklus |
-| **Nedelja 1…N** | jedna po nedelji bloka; popunjava KG, Odrađeno, RPE, Napomenu, Ciklus; ispod svakog treninga i Feedback |
+| **Uputstvo** | objašnjenje za klijentkinju, na srpskom; RPE, Ciklus, Merenja, Feedback |
+| **Feedback** | odmah posle Uputstva; pitanja o treningu, ishrani i saradnji, jedno polje za odgovor po pitanju (klijent upisuje najnoviji), sve neobavezno |
+| **Nedelja 1…N** | jedna po nedelji bloka; popunjava KG, Odrađeno, RPE, Napomenu, Ciklus |
 | **Merenja** | težina/koraci/san svaki dan; struk/kukovi jednom nedeljno |
 | **Grafikoni** | 5 grafikona merenja + napredak po vežbi sa poređenjem ciklusa |
 | **Podaci** | skrivena radna kartica, sažima sve nedelje za Grafikone |
 
-Kolona **Status** se popunjava sama iz **prve serije** vežbe (dogovor
-16.08.2026 - ostale serije se namerno ne broje), i ima 6 kategorija
-(19.08.2026, vidi `_REFERENCA/google/UPUTSTVO.md` za punu tabelu): Diži
-kilažu, Cilj X ponavljanja, Smanji intenzitet, Ponovi istu kilažu, Spusti
-kilažu, i - kod serija "do otkaza" - Kilaža je dobra.
+Kolone **Status** više nema (17.10.2026). Kako klijent napreduje objašnjava se
+u sekciji progresije u dizajneru (vidi se i kad je prazna, u PDF ide tek kad
+ima pravila).
 
 Kolona **Ciklus** - kućica po vežbi; kad je čekirana, ceo red te vežbe menja
-boju (ljubičasta). Ništa ne menja u planu, samo obeležava - kasnije se koristi
+boju (gold-light, boja brenda). Ništa ne menja u planu, samo obeležava - kasnije se koristi
 u Grafikonima za poređenje proseka van/u ciklusu, po vežbi.
 
 Grafikoni imaju padajuću listu vežbi: prvi grafikon prikazuje kilažu prve

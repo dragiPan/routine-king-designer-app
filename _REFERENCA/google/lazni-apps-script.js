@@ -40,7 +40,7 @@ function napraviLazniAppsScript() {
   };
   LazniOpseg.prototype.setFormula = function (f) { this.sheet._celija(this.r, this.c).formula = f; return this; };
   LazniOpseg.prototype.getFormula = function () { return this.sheet._celija(this.r, this.c).formula || ''; };
-  ['setBackground', 'setFontColor', 'setFontWeight', 'setFontStyle',
+  ['setBackground', 'setFontColor', 'setFontWeight', 'setFontStyle', 'setFontFamily',
    'setFontSize', 'setHorizontalAlignment', 'setNumberFormat'].forEach(function (ime) {
     var kljuc = ime.replace('set', '').replace(/^./, function (c) { return c.toLowerCase(); });
     LazniOpseg.prototype[ime] = function (v) {
@@ -116,6 +116,7 @@ function napraviLazniAppsScript() {
     };
   };
   LazniList.prototype.getMaxRows = function () { return 1000; };
+  LazniList.prototype.getMaxColumns = function () { return 26; };
   LazniList.prototype.newChart = function () {
     var b = {
       _opcije: {}, _range: [],
@@ -145,7 +146,7 @@ function napraviLazniAppsScript() {
   LazniTabela.prototype.insertSheet = function (n, idx) {
     var l = new LazniList(n);
     this._listovi[n] = l;
-    if (idx === 0) this._redosled.unshift(n); else this._redosled.push(n);
+    if (typeof idx === 'number') this._redosled.splice(idx, 0, n); else this._redosled.push(n);
     return l;
   };
   LazniTabela.prototype.getSheets = function () {

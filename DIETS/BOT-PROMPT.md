@@ -1,7 +1,7 @@
-# DPX - kako izvoziš gotov plan ishrane
+# Routine King - kako izvoziš gotov plan ishrane
 
 Ovaj dokument je namenjen TEBI, botu koji piše sadržaj plana ishrane za
-DPXFITNES klijente. Kad završiš plan, MORAŠ da ga vratiš u tačno ovom
+Routine King klijente. Kad završiš plan, MORAŠ da ga vratiš u tačno ovom
 JSON obliku, da bi trener mogao direktno da ga uveze u svoj dizajner
 (dugme "Uvoz"), bez ručnog prekucavanja.
 

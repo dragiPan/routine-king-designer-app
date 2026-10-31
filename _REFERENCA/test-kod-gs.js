@@ -87,7 +87,7 @@ if (rez) {
 console.log('\n2 · Kartice su tačno onakve kakve treba');
 
 const ss = sb.SpreadsheetApp.open(sb.DriveApp.getFileById(
-  Object.values(sb.DriveApp.getRootFolder()._podfolderi['DPX Klijenti']._podfolderi['Marija Petrović']._fajlovi)[0]._tabela.getId()
+  Object.values(sb.DriveApp.getRootFolder()._podfolderi['Routine King Klijenti']._podfolderi['Marija Petrović']._fajlovi)[0]._tabela.getId()
 ));
 
 const nazivi = ss.getSheets().map(s => s.ime);
@@ -105,13 +105,15 @@ const brNedelja1 = ss.getSheets().filter(s => /^Nedelja /.test(s.ime)).length;
 t('nema duplih Nedelja kartica posle drugog poziva', brNedelja1 === 4, brNedelja1);
 
 /* ============================================================ */
-console.log('\n3 · Nedelja: kolone, STATUS formula iz PRVE serije, kućica Ciklus');
+console.log('\n3 · Nedelja: 10 kolona (bez Statusa), kućica Ciklus');
 
 const n1 = ss.getSheetByName('Nedelja 1');
 const n2 = ss.getSheetByName('Nedelja 2');
 const zaglavlje = n1.getRange(1, 1, 1, 11).getValues()[0];
-t('zaglavlje ima 11 kolona: ... Ciklus, Status',
-  zaglavlje[9] === 'Ciklus' && zaglavlje[10] === 'Status', zaglavlje.join(' | '));
+t('zaglavlje ima 10 kolona, poslednja je Ciklus (Status izbačen 17.10.2026)',
+  zaglavlje[9] === 'Ciklus' && !zaglavlje[10], zaglavlje.join(' | '));
+t('nigde u Nedelji nema formule (nema Status kolone)',
+  !Object.keys(n1._mreza).some(k => n1._mreza[k].formula));
 
 /* nadji prvi red prve vezbe i upisi test-podatke KAO klijentkinja */
 const prviReplan = plan.treninzi[0].vezbe[0];
@@ -137,11 +139,6 @@ n2.getRange(2, 7).setValue(maxPon);
 n2.getRange(2, 8).setValue(7);
 n2.getRange(2, 10).setValue(true);        // Ciklus = TRUE
 
-const formula1 = n1.getRange(2, 11).getFormula();
-t('formula je upisana samo na prvom redu vežbe (kolona Status = 11)', !!formula1, formula1);
-t('formula NE referencira drugu seriju (red 3)', !formula1.includes('3'), formula1);
-t('formula referencira samo prvi red (2)', formula1.includes('F2') && formula1.includes('G2') && formula1.includes('H2'), formula1);
-
 /* kućica Ciklus i uslovno bojenje celog reda vežbe */
 const celijaCiklus = n1.getRange(2, 10);
 t('kolona 10 (prvi red vežbe) ima ugrađenu kućicu', !!n1._mreza['2,10'].checkbox);
@@ -151,156 +148,81 @@ t('nedelja 2: Ciklus je postavljen na TRUE (test ga upisao)', n2._mreza['2,10'].
 const pravilaN1 = n1._pravila || [];
 const cikRule = pravilaN1.find(p => p.formula && p.formula.includes('$J$2'));
 t('postoji pravilo koje boji ceo red kad je $J$2=TRUE', !!cikRule, JSON.stringify(pravilaN1.map(p => p.formula || p.tekst)));
-t('pravilo pokriva ceo red (kolone 1-11), ne samo kućicu',
-  !!cikRule && cikRule.rasponi[0].nc === 11 && cikRule.rasponi[0].c === 1,
+t('pravilo pokriva ceo red (kolone 1-10), ne samo kućicu',
+  !!cikRule && cikRule.rasponi[0].nc === 10 && cikRule.rasponi[0].c === 1,
   cikRule && ('r=' + cikRule.rasponi[0].r + ' c=' + cikRule.rasponi[0].c +
               ' nr=' + cikRule.rasponi[0].nr + ' nc=' + cikRule.rasponi[0].nc));
-t('status-obojena pravila dolaze PRE pravila za ciklus (status zadržava svoju boju)',
-  pravilaN1.findIndex(p => p.tekst === 'Diži kilažu') < pravilaN1.findIndex(p => p.formula && p.formula.includes('$J$2')));
+t('nema pravila boja za Status', !pravilaN1.some(p => p.tekst));
 
 /* ============================================================ */
-console.log('\n4 · Status logika (19.08.2026): nove kategorije Spusti kilažu / Smanji intenzitet / Kilaža je dobra');
-
-/* jedinicni testovi na stvarnim pomocnim funkcijama iz Kod.gs */
-t('granice("8-12") -> min 8, max 12',
-  sb.granice({ serije: [{ ponavljanja: '8-12' }] }).min === 8 &&
-  sb.granice({ serije: [{ ponavljanja: '8-12' }] }).max === 12);
-t('granice("12") bez opsega -> min=max=12',
-  sb.granice({ serije: [{ ponavljanja: '12' }] }).min === 12 &&
-  sb.granice({ serije: [{ ponavljanja: '12' }] }).max === 12);
-
-t('ciljRpeInfo("10, do otkaza") -> otkaza:true, broj:10 (mešani tekst, ne čist "do otkaza")',
-  sb.ciljRpeInfo({ serije: [{ rpe: '10, do otkaza' }] }).otkaza === true &&
-  sb.ciljRpeInfo({ serije: [{ rpe: '10, do otkaza' }] }).broj === 10);
-t('ciljRpeInfo("7") -> otkaza:false, broj:7',
-  sb.ciljRpeInfo({ serije: [{ rpe: '7' }] }).otkaza === false &&
-  sb.ciljRpeInfo({ serije: [{ rpe: '7' }] }).broj === 7);
-t('ciljRpeInfo("") -> otkaza:false, broj:null',
-  sb.ciljRpeInfo({ serije: [{ rpe: '' }] }).otkaza === false &&
-  sb.ciljRpeInfo({ serije: [{ rpe: '' }] }).broj === null);
-
-/* end-to-end simulacija - MORA da ostane u koraku sa formulaStatus()
-   u Kod.gs (mock ne izvršava spreadsheet formule, samo ih beleži
-   kao tekst - zato ovde ponavljamo istu logiku i testiramo je na
-   konkretnim brojevima, uključujući oba primera koje je trener
-   prijavio 19.08.2026 kao pogrešna u staroj (3-kategorije) verziji). */
-function simulirajStatus(g, kg, odradjeno, rpe) {
-  if (kg === '' || kg == null) return '';
-  if (g.otkaza) {
-    if (odradjeno < g.min) return 'Spusti kilažu';
-    if (odradjeno > g.max) return 'Diži kilažu';
-    return 'Kilaža je dobra';
-  }
-  if (rpe > 8 && odradjeno < g.min) return 'Spusti kilažu';
-  if (rpe > 8) return 'Ponovi istu kilažu';
-  if (g.ciljBroj != null && rpe > g.ciljBroj) return 'Smanji intenzitet';
-  if (odradjeno >= g.max) return 'Diži kilažu';
-  return 'Cilj ' + (odradjeno + 1) + ' ponavljanja';
-}
-
-const gNormalno = { min: 8, max: 12, otkaza: false, ciljBroj: 7 };
-const gOtkaza = { min: 8, max: 12, otkaza: true, ciljBroj: 10 };
-
-/* primer trenera #1: raspon 8-12, RPE 10 (>8), Odrađeno 7 (ispod 8) -> Spusti kilažu */
-t('primer #1 (RPE preko 8, ispod raspona) -> Spusti kilažu',
-  simulirajStatus(gNormalno, 60, 7, 10) === 'Spusti kilažu');
-
-/* primer trenera #2: cilj "10, do otkaza", raspon 8-12, Odrađeno 11 (u raspona) -> Kilaža je dobra */
-t('primer #2 (cilj "do otkaza", odrađeno u raspona) -> Kilaža je dobra',
-  simulirajStatus(gOtkaza, 10, 11, 8) === 'Kilaža je dobra');
-
-t('do otkaza + ispod raspona -> Spusti kilažu', simulirajStatus(gOtkaza, 10, 6, 10) === 'Spusti kilažu');
-t('do otkaza + iznad raspona -> Diži kilažu', simulirajStatus(gOtkaza, 10, 13, 10) === 'Diži kilažu');
-
-t('RPE>8 i u/iznad raspona -> Ponovi istu kilažu', simulirajStatus(gNormalno, 40, 9, 9) === 'Ponovi istu kilažu');
-t('cilj RPE 7, stvarni RPE 8 (prekoračio cilj, nije >8) -> Smanji intenzitet',
-  simulirajStatus(gNormalno, 40, 9, 8) === 'Smanji intenzitet');
-t('cilj RPE 7, stvarni RPE 7 (poklapa se, nije prekoračenje) -> normalna progresija',
-  simulirajStatus(gNormalno, 40, 9, 7) === 'Cilj 10 ponavljanja');
-t('na vrhu raspona, RPE u granicama cilja -> Diži kilažu',
-  simulirajStatus(gNormalno, 40, 12, 7) === 'Diži kilažu');
-t('bez cilja RPE (ciljBroj null) - RPE 8 ne izaziva Smanji intenzitet, ide dalje na raspon',
-  simulirajStatus({ min: 8, max: 12, otkaza: false, ciljBroj: null }, 40, 9, 8) === 'Cilj 10 ponavljanja');
-t('prazno KG -> prazan status', simulirajStatus(gNormalno, '', '', '') === '');
-
-/* proveri da stvarna formula (tekst koji ide u ćeliju) sadrži prava
-   imena kategorija za odgovarajuće grupe - hvata greške u kucanju */
-const fOtkaza = sb.formulaStatus({ prvi: 2, min: 8, max: 12, otkaza: true, ciljBroj: 10 });
-t('formula (otkaza) pominje sve 3 njene kategorije',
-  fOtkaza.includes('Spusti kilažu') && fOtkaza.includes('Diži kilažu') && fOtkaza.includes('Kilaža je dobra'),
-  fOtkaza);
-t('formula (otkaza) NE pominje "Smanji intenzitet" (taj koncept ne važi za do-otkaza)',
-  !fOtkaza.includes('Smanji intenzitet'), fOtkaza);
-
-const fNormalna = sb.formulaStatus({ prvi: 2, min: 8, max: 12, otkaza: false, ciljBroj: 7 });
-t('formula (normalna, ima cilj RPE) pominje svih 5 njenih kategorija',
-  ['Spusti kilažu', 'Ponovi istu kilažu', 'Smanji intenzitet', 'Diži kilažu', 'Cilj']
-    .every(x => fNormalna.includes(x)),
-  fNormalna);
-
-const fBezCiljRpe = sb.formulaStatus({ prvi: 2, min: 8, max: 12, otkaza: false, ciljBroj: null });
-t('formula (bez cilja RPE) NE pominje "Smanji intenzitet" (nema sa čim da se poredi)',
-  !fBezCiljRpe.includes('Smanji intenzitet'), fBezCiljRpe);
-
 /* ============================================================ */
-console.log('\n5 · Feedback posle treninga - blok u Nedelji, ne u fiksnom PDF-u');
+console.log('\n5 · Feedback (17.10.2026): jedna kartica posle Uputstva, ne blok ispod svakog treninga');
 
 const t1Feedback = plan.treninzi[0].feedback || [];
 t('test-plan ima feedback pitanja za prvi trening (test ima smisla)', t1Feedback.length > 0, t1Feedback.length);
 
-/* nadji zaglavlje feedback bloka u Nedelja 1: kolona A pocinje sa "Feedback" */
+/* Nedelja vise NEMA feedback blokova */
 const poslednjiRedN1 = n1.getLastRow();
-let feedbackPrvi = -1;
+let imaFbUNedelji = false;
 for (let r = 2; r <= poslednjiRedN1; r++) {
-  if (String(n1.getRange(r, 1).getValue()).startsWith('Feedback')) { feedbackPrvi = r; break; }
+  if (String(n1.getRange(r, 1).getValue()).startsWith('Feedback') ||
+      t1Feedback.includes(n1.getRange(r, 2).getValue())) imaFbUNedelji = true;
 }
-t('postoji zaglavlje feedback bloka ("Feedback ...") u koloni A', feedbackPrvi !== -1);
+t('Nedelja nema feedback blok ni pitanja iz plana', !imaFbUNedelji);
 
-if (feedbackPrvi !== -1) {
-  const zaglavlje = n1.getRange(feedbackPrvi, 1).getValue();
-  t('zaglavlje kaže da se odgovor upisuje u koloni Napomena (neobavezno, "ukoliko ih imaš")',
-    /ukoliko ih imaš/.test(zaglavlje) && /Napomena/.test(zaglavlje), zaglavlje);
-  t('zaglavlje je JEDAN red bez pitanja (kolona B prazna)', n1.getRange(feedbackPrvi, 2).getValue() === '');
+const nazivi2 = ss.getSheets().map(s => s.ime);
+t('kartica Feedback postoji', nazivi2.includes('Feedback'), nazivi2.join(', '));
+t('Feedback je odmah posle Uputstva, pre Nedelje 1',
+  nazivi2[0] === 'Uputstvo' && nazivi2[1] === 'Feedback' && nazivi2[2] === 'Nedelja 1', nazivi2.join(', '));
 
-  const pitanja = [];
-  for (let r = feedbackPrvi + 1; r <= feedbackPrvi + t1Feedback.length; r++) {
-    pitanja.push(n1.getRange(r, 2).getValue());
-  }
-  t('pitanja u koloni B (ISPOD zaglavlja) se poklapaju sa planom, tim redom',
-    JSON.stringify(pitanja) === JSON.stringify(t1Feedback), pitanja.join(' | '));
+const fb = ss.getSheetByName('Feedback');
+if (fb) {
+  const celF = (r, k) => fb._mreza[r + ',' + k] || {};
+  t('naslov je "Feedback", Playfair Display, krem na navy',
+    celF(1, 1).value === 'Feedback' && celF(1, 1).fontFamily === 'Playfair Display' &&
+    celF(1, 1).fontColor === '#F6F1E7' && celF(1, 1).background === '#13213B',
+    JSON.stringify(celF(1, 1)));
+  t('podnaslov: obriši stari odgovor i upiši najnoviji, neobavezno',
+    /obriši stari odgovor/.test(celF(2, 1).value) && /neobavezna/.test(celF(2, 1).value), celF(2, 1).value);
 
-  t('posle poslednjeg pitanja blok se završava (sledeći red nije pitanje)',
-    !t1Feedback.includes(n1.getRange(feedbackPrvi + 1 + t1Feedback.length, 2).getValue()));
+  const sveVrednosti = Object.keys(fb._mreza).map(k => String(fb._mreza[k].value || ''));
+  t('NEMA kolona po nedeljama', !sveVrednosti.some(v => /^Nedelja \d/.test(v)), sveVrednosti.filter(v => /Nedelja/.test(v)).join(', '));
+  t('nijedna ćelija van kolona A-C (jedna kolona za odgovor)',
+    !Object.keys(fb._mreza).some(k => Number(k.split(',')[1]) > 3 && fb._mreza[k].value !== undefined));
 
-  t('kolona I (odgovor) je prazna - klijentkinja je popunjava, ne bot',
-    n1.getRange(feedbackPrvi + 1, 9).getValue() === '');
-  t('kolona K (status) je prazna na feedback redu - formula se ne piše tu',
-    n1.getRange(feedbackPrvi + 1, 11).getFormula() === '' || n1.getRange(feedbackPrvi + 1, 11).getValue() === '');
+  const kolB = [];
+  for (let r = 1; r <= fb.getLastRow(); r++) kolB.push(String(celF(r, 2).value || ''));
+  const sveFb = kolB.join(' | ');
+  t('ima grupe Trening, Ishrana, Saradnja i utisci',
+    ['Trening', 'Ishrana', 'Saradnja i utisci'].every(g => kolB.includes(g)), sveFb);
+  t('pita za bolove, uživanje, napomene treneru, dodatne komentare',
+    /bolove/.test(sveFb) && /uživala/.test(sveFb) && /Napomene treneru/.test(sveFb) && /Dodatni komentari/.test(sveFb));
+  t('pita o obroku posebno, šta se svidelo, šta nije, šta da ubacim',
+    /obroku posebno/.test(sveFb) && /najviše svidelo/.test(sveFb) && /nije svidelo/.test(sveFb) && /ubacim/.test(sveFb));
+  t('ima pohvale i konstruktivnu kritiku', /Pohvale/.test(sveFb) && /Konstruktivna kritika/.test(sveFb));
+  t('nijedno pitanje nije označeno kao obavezno (podrazumevano)', !/obavezno/.test(sveFb));
 
-  /* izgled: drugačija paleta od roze polja za unos */
-  const cel = (r, k) => n1._mreza[r + ',' + k] || {};
-  t('zaglavlje bloka je srednje sivo (#B8C2D2), NE crno, sa tamnim tekstom',
-    cel(feedbackPrvi, 1).background === '#B8C2D2' && cel(feedbackPrvi, 1).fontColor === '#1F2630',
-    JSON.stringify([cel(feedbackPrvi, 1).background, cel(feedbackPrvi, 1).fontColor]));
-  t('zaglavlje je spojeno samo kroz A:C (3 kolone) - NE preko zamrznute ivice',
-    !!cel(feedbackPrvi, 1).spojeno && cel(feedbackPrvi, 1).spojeno.nc === 3, JSON.stringify(cel(feedbackPrvi, 1).spojeno));
-  /* SVAKI red sa pitanjem ima pozadinu, u SVIM kolonama (ne samo prvi red) */
-  let sviRedoviObojeni = true, kojiNije = '';
-  for (let i = 1; i <= t1Feedback.length; i++) {
-    for (let k = 1; k <= 11; k++) {
-      const bg = k === 9 ? '#F2F5FA' : '#DDE3EC';
-      if (cel(feedbackPrvi + i, k).background !== bg) { sviRedoviObojeni = false; kojiNije = (feedbackPrvi + i) + ',' + k + ' = ' + cel(feedbackPrvi + i, k).background; }
-    }
-  }
-  t('SVI redovi sa pitanjima imaju tamniju pozadinu preko SVIH kolona (ne samo prvi red)', sviRedoviObojeni, kojiNije);
-  t('pozadina pitanja se razlikuje od roze polja za unos treninga',
-    cel(feedbackPrvi + 1, 2).background !== cel(2, 6).background,
-    cel(feedbackPrvi + 1, 2).background + ' vs ' + cel(2, 6).background);
-  t('polje za odgovor (Napomena) je svetlije od pitanja, da liči na polje za unos',
-    cel(feedbackPrvi + 1, 9).background === '#F2F5FA', cel(feedbackPrvi + 1, 9).background);
-  t('širine kolona su postavljene (skripta nije pukla pre toga): B = 230',
-    n1._sirine && n1._sirine[2] === 230, JSON.stringify(n1._sirine));
-  t('pitanja su kurzivom', cel(feedbackPrvi + 1, 2).fontStyle === 'italic');
+  const red = kolB.findIndex(x => /bolove/.test(x)) + 1;
+  t('odgovor: belo polje u koloni C, prazno, prelama tekst',
+    red > 0 && celF(red, 3).background === '#FFFFFF' && !celF(red, 3).value && celF(red, 3).wrap === true, red);
+  t('pitanje je na krem pozadini (samo za čitanje)', red > 0 && celF(red, 2).background === '#F6F1E7');
+  t('ceo list koristi Inter', celF(5, 3).fontFamily === 'Inter', celF(5, 3).fontFamily);
+
+  /* pitanja iz dizajnera (treninzi[].feedback) idu ISPOD fiksnih */
+  const kolA = kolB;
+  const posSaradnja = kolA.indexOf('Saradnja i utisci');
+  const posPlan = kolA.findIndex(x => / - pitanja za tvoj plan$/.test(x));
+  t('postoji grupa "<trening> - pitanja za tvoj plan" posle fiksnih grupa',
+    posPlan > posSaradnja && posSaradnja !== -1, kolA[posPlan]);
+  t('sva pitanja prvog treninga iz plana su na kartici Feedback, ispod fiksnih',
+    t1Feedback.every(p => kolA.indexOf(String(p).trim()) > posSaradnja),
+    t1Feedback.filter(p => kolA.indexOf(String(p).trim()) <= posSaradnja).join(' | '));
+  const sviIzPlana = [].concat(...plan.treninzi.map(tr => tr.feedback || [])).map(x => String(x).trim()).filter(Boolean);
+  t('ponovljena pitanja iz plana se ne dupliraju',
+    sviIzPlana.every(p => kolA.filter(x => x === p).length === 1));
+  const zadnjiRed = fb.getLastRow();
+  t('dodata pitanja imaju belo polje za odgovor kao i fiksna',
+    celF(zadnjiRed, 3).background === '#FFFFFF' && celF(zadnjiRed, 2).background === '#F6F1E7');
 }
 
 /* word wrap: duga pitanja / nazivi vezbi / odgovori moraju da se prelome */
@@ -399,11 +321,7 @@ t('objašnjava RPE 6 (još 4 ili više)', /jo[sš] 4/.test(spojeno));
 t('NE sadrži rečenicu o "ne idemo preko 8"', !/ne idemo preko/i.test(spojeno), spojeno.match(/ne idemo preko.{0,20}/i));
 t('pominje kartu Grafikoni', spojeno.includes('Grafikoni'));
 t('kaže da se težina meri svaki dan', /SVAKI DAN/.test(spojeno));
-t('objašnjava svih 6 vrednosti kolone Status',
-  ['Diži kilažu', 'Cilj X ponavljanja', 'Smanji intenzitet', 'Ponovi istu kilažu', 'Spusti kilažu', 'Kilaža je dobra']
-    .every(x => spojeno.includes(x)),
-  ['Diži kilažu', 'Cilj X ponavljanja', 'Smanji intenzitet', 'Ponovi istu kilažu', 'Spusti kilažu', 'Kilaža je dobra']
-    .filter(x => !spojeno.includes(x)).join(', '));
+t('Uputstvo NE pominje kolonu Status (izbačena 17.10.2026)', !/Kolona Status|Diži kilažu|Spusti kilažu/.test(spojeno));
 t('objašnjava kolonu Ciklus', /kolona ciklus|ciklus.{0,80}kućicu|kućicu.{0,80}ciklus/i.test(spojeno.toLowerCase()) ||
   spojeno.includes('U ciklusu'));
 t('kaže da ciklus ne menja plan', /ne menja u planu|ništa ne menja/i.test(spojeno));
@@ -411,12 +329,16 @@ t('kaže da su struk i kukovi jednom nedeljno', /JEDNOM NEDELJNO/.test(spojeno))
 t('traži da klijentkinja izabere jedan dan i trudi se da ostane na njemu, ali dozvoljava drugi dan',
   /Izaberi jedan dan/.test(spojeno) && /nije problem/.test(spojeno) && /bar\s+jedno merenje/.test(spojeno));
 t('NE tvrdi više da je dan merenja istaknut u brend boji', !/istaknut u brend boji/.test(spojeno));
-t('kaže da su feedback pitanja NEOBAVEZNA i da trener sam pregleda kraj nedelje',
-  /NEOBAVEZNO/.test(spojeno) && /Na kraju nedelje ja svakako pregledam/.test(spojeno));
+t('kaže da su feedback pitanja NEOBAVEZNA (osim kad trener kaže) i da trener pregleda svake nedelje',
+  /NEOBAVEZNA/.test(spojeno) && /posebno kažem/.test(spojeno) && /Svake nedelje pregledam/.test(spojeno));
 t('kaže da se koraci i san takođe upisuju svaki dan', /koraci i san.{0,20}svaki dan/i.test(spojeno));
 t('NE tvrdi da su Struk/Kukovi zaključani van dana merenja (sad je samo isticanje)',
   !/zasivljene na dane|osvetle se na dan/i.test(spojeno), spojeno.match(/zasivljene.{0,40}/i));
-t('objašnjava Feedback posle treninga', /[Ff]eedback posle treninga/.test(spojeno));
+t('objašnjava karticu Feedback (posle uputstva, jedno polje, prepiši najnovijim)',
+  /Kartica Feedback je odmah posle ovog uputstva/.test(spojeno) && /obriši stari odgovor/.test(spojeno) &&
+  /do kraja nedelje/.test(spojeno));
+t('Uputstvo počinje sa "👑 Routine King"', spojeno.includes('👑 Routine King'));
+t('NE pominje više feedback ispod treninga', !/[Ff]eedback posle treninga/.test(spojeno));
 const EM_DASH = String.fromCharCode(0x2014);
 t('nema em dash u Uputstvu', !spojeno.includes(EM_DASH),
   spojeno.split(EM_DASH).length > 1 ? 'pronadjen em dash' : '');
@@ -531,7 +453,7 @@ planM.klijent.ime = 'Marko Marković';
 planM.klijent.polGodine = 'M / 31';
 sb.napraviTabelu(planM);
 const ssM = sb.SpreadsheetApp.open(sb.DriveApp.getFileById(
-  Object.values(sb.DriveApp.getRootFolder()._podfolderi['DPX Klijenti']._podfolderi['Marko Marković']._fajlovi)[0]._tabela.getId()
+  Object.values(sb.DriveApp.getRootFolder()._podfolderi['Routine King Klijenti']._podfolderi['Marko Marković']._fajlovi)[0]._tabela.getId()
 ));
 const nM1 = ssM.getSheetByName('Nedelja 1');
 let kucicaM = 0, kucicaZ = 0;
@@ -544,20 +466,24 @@ t('žena: kolona Ciklus NIJE sakrivena', !(n1._skriveneKolone || []).includes(10
 const jeCiklusPravilo = p => p.formula && p.formula.indexOf('$J$') !== -1;
 t('MUŠKARAC: nema uslovnog bojenja reda ciklusom', !(nM1._pravila || []).some(jeCiklusPravilo));
 t('žena: ima bojenje reda ciklusom (kontrola)', (n1._pravila || []).some(jeCiklusPravilo));
-t('Status kolona (K) i formula rade isto kod muškarca (raspored kolona nepromenjen)',
-  !!(nM1._mreza['2,11'] && nM1._mreza['2,11'].formula));
+t('MUŠKARAC: Nedelja ima isti raspored kolona (Ciklus sakriven, ne obrisan)', nM1._mreza['1,10'] && nM1._mreza['1,10'].value === 'Ciklus');
 
 const upM = ssM.getSheetByName('Uputstvo');
 const tekstM = Object.keys(upM._mreza).map(k => upM._mreza[k].value).filter(v => typeof v === 'string').join(' | ');
 t('Uputstvo (M) nema "Kolona Ciklus" ni ciklus uopšte', !/Kolona Ciklus|menstrual|U ciklusu/i.test(tekstM));
-t('Uputstvo (M) je u muškom rodu: "koristio", "uradio", "Mogao si", "nisi stigao"',
-  /koristio/.test(tekstM) && /uradio/.test(tekstM) && /Mogao si/.test(tekstM) && /nisi stigao/.test(tekstM));
+t('Uputstvo (M) je u muškom rodu: "koristio", "uradio", "Mogao si", "osećao"',
+  /koristio/.test(tekstM) && /uradio/.test(tekstM) && /Mogao si/.test(tekstM) && /osećao/.test(tekstM));
 const zenskiOblici = /koristila|uradila|Mogla si|nisi stigla|odradila/;
 t('Uputstvo (M) NEMA ženske oblike (koristila, uradila, Mogla si, stigla, odradila)',
   !zenskiOblici.test(tekstM), (tekstM.match(zenskiOblici) || [''])[0]);
 t('Uputstvo (M) kaže samo KG, Odrađeno, RPE i Napomena (bez Ciklus)', /KG, Odrađeno, RPE i Napomena\./.test(tekstM));
 t('Uputstvo (Ž) i dalje ima Kolona Ciklus, "Mogla si", "koristila" (kontrola)',
   /Kolona Ciklus/.test(spojeno) && /Mogla si/.test(spojeno) && /koristila/.test(spojeno));
+
+const fbM = ssM.getSheetByName('Feedback');
+const tekstFbM = Object.keys(fbM._mreza).map(k => String(fbM._mreza[k].value || '')).join(' | ');
+t('Feedback (M): pitanja u muškom rodu (osećao, uživao), bez ženskih oblika',
+  /osećao/.test(tekstFbM) && /uživao/.test(tekstFbM) && !/osećala|uživala/.test(tekstFbM));
 
 const grM = ssM.getSheetByName('Grafikoni');
 const grafProgM = grM._grafikoni[grM._grafikoni.length - 1];
@@ -577,7 +503,7 @@ console.log('\n12 · doGet / doPost rade');
    je ovaj blok bio pre nje. */
 let sb2 = ucitajKodGs();
 const provera = sb2.doGet({});
-t('doGet bez parametara vraća proveru veze', provera.getContent().includes('DPX veza radi'));
+t('doGet bez parametara vraća proveru veze', provera.getContent().includes('Routine King veza radi'));
 
 const post = sb2.doPost({ parameter: { data: JSON.stringify(saziPlan(punPlan)) } });
 t('doPost vraća stranicu sa linkom', post.getContent().includes('Tabela je napravljena'));
@@ -596,6 +522,42 @@ t('drugi poziv za ISTU tabelu: upozorava da je tabela VEĆ POSTOJALA i da kartic
   postM2.getContent().slice(-400));
 t('drugi poziv NE tvrdi lažno "Napravljena je MUŠKA tabela"', !/Napravljena je <b>MUŠKA/.test(postM2.getContent()));
 t('prvi poziv (nova tabela) NEMA upozorenje', !/VEĆ POSTOJALA/.test(postM.getContent()));
+
+/* tabela napravljena PRE preimenovanja (DPX Klijenti / <ime> / DPX - ...)
+   se i dalje pronalazi - ne pravi se duplikat pod novim imenom */
+const planStari = saziPlan(punPlan); planStari.klijent.ime = 'Stara Klijentkinja';
+const oznakaStari = '2026-09';
+const stariFolder = sb2.DriveApp.getRootFolder().createFolder('DPX Klijenti').createFolder('Stara Klijentkinja');
+const staraSS = sb2.SpreadsheetApp.create('DPX - Stara Klijentkinja - Trening - ' + oznakaStari);
+stariFolder.addFile(sb2.DriveApp.getFileById(staraSS.getId()));
+const rezStari = sb2.napraviTabelu(planStari);
+t('stara DPX tabela se pronalazi i osvežava (isti url, bez duplikata)',
+  rezStari.url === staraSS.getUrl() && rezStari.vecPostojala === true, JSON.stringify(rezStari));
+const noviFolderStari = (sb2.DriveApp.getRootFolder()._podfolderi['Routine King Klijenti'] || { _podfolderi: {} })
+  ._podfolderi['Stara Klijentkinja'];
+t('pod novim folderom nije napravljena nova tabela za staru klijentkinju',
+  !noviFolderStari || Object.keys(noviFolderStari._fajlovi).length === 0);
+
+/* isti trening dva puta u rasporedu -> dve sekcije u Nedelji, sa (1/2) i (2/2) */
+const planDvaput = saziPlan(punPlan);
+planDvaput.klijent.ime = 'Dvaput Nedeljno';
+planDvaput.treninzi = [planDvaput.treninzi[0]];
+const nazivT = planDvaput.treninzi[0].naziv;
+planDvaput.raspored = [
+  { dan: 'Ponedeljak', trening: nazivT }, { dan: 'Utorak', trening: 'Odmor' },
+  { dan: 'Četvrtak', trening: ' ' + nazivT.toLowerCase() + ' ' }, { dan: 'Nedelja', trening: 'Odmor' }
+];
+sb2.napraviTabelu(planDvaput);
+const ssD = sb2.SpreadsheetApp.open(sb2.DriveApp.getFileById(
+  Object.values(sb2.DriveApp.getRootFolder()._podfolderi['Routine King Klijenti']._podfolderi['Dvaput Nedeljno']._fajlovi)[0]._tabela.getId()
+));
+const nD = ssD.getSheetByName('Nedelja 1');
+const kolA = [...new Set(nD.getRange(2, 1, nD.getLastRow() - 1, 1).getValues().map(r => r[0]).filter(Boolean))];
+t('isti trening 2x u rasporedu daje DVE sekcije u Nedelji', kolA.length === 2, kolA.join(' | '));
+t('sekcije su označene samo (1/2) i (2/2), bez dana',
+  kolA[0] === nazivT + ' (1/2)' && kolA[1] === nazivT + ' (2/2)', JSON.stringify(kolA));
+const brSerijaT = planDvaput.treninzi[0].vezbe.reduce((a, v) => a + v.serije.length, 0);
+t('svaka sekcija ima sve serije treninga', nD.getLastRow() - 1 === 2 * brSerijaT, (nD.getLastRow() - 1) + ' vs ' + 2 * brSerijaT);
 
 const losRezultat = sb2.doPost({ parameter: { data: 'nije json' } });
 t('doPost sa neispravnim JSON-om vraća stranicu greške, ne puca', losRezultat.getContent().includes('Nije uspelo'));

@@ -121,14 +121,15 @@ const gs = fs.readFileSync(path.join(KOREN, '_REFERENCA', 'google', 'Kod.gs'), '
 t('Kod.gs postoji', gs.length > 3000, gs.length + ' znakova');
 t('ima doPost (prima plan)', /function doPost/.test(gs));
 t('ima doGet (provera veze)', /function doGet/.test(gs));
-t('koristi brend boju #E11D48', /#E11D48/.test(gs));
-t('pravi folder DPX Klijenti', /DPX Klijenti/.test(gs));
-t('imenuje po konvenciji', /'DPX - ' \+ ime \+ ' - Trening - '/.test(gs));
+t('koristi brend boje (navy #13213B, zlatna #DEAE45)', /#13213B/.test(gs) && /#DEAE45/.test(gs) && !/#E11D48/.test(gs));
+t('pravi folder Routine King Klijenti', /Routine King Klijenti/.test(gs));
+t('imenuje po konvenciji', /'Routine King - ' \+ ime \+ ' - Trening - '/.test(gs));
+t('pravi karticu Feedback (posle Uputstva)', /napraviFeedback/.test(gs) && /insertSheet\('Feedback'/.test(gs));
 t('pravi karticu Merenja', /napraviMerenja/.test(gs));
 t('pravi Uputstvo za klijenta', /napraviUputstvo/.test(gs));
 t('deli link svima sa linkom', /ANYONE_WITH_LINK/.test(gs));
 t('zaključava zadate kolone', /setUnprotectedRanges/.test(gs));
-t('status formula koristi RPE 8 kao granicu', /">8,"/.test(gs.replace(/\s/g, '')) || />8/.test(gs));
+t('nema kolone Status ni njene formule', !/formulaStatus|'Status'/.test(gs));
 t('pravi karticu Grafikoni', /napraviGrafikone/.test(gs));
 t('Merenja su svakodnevna (broj dana = nedelja × 7)',
   /brDana = \(plan\.nedelja/.test(gs) && gs.includes('* 7'));

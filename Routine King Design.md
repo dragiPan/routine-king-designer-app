@@ -1,6 +1,8 @@
 # Routine King Design.md · Routine King (Dragi Pantović Fitness)
 
-Verzija 1.6 · 17. oktobar 2026
+Verzija 1.7 · 20. oktobar 2026
+
+**Beleška promene 1.7:** (1) zlatna `#B8924A` zamenjena sa `#DEAE45`; kontrasti ažurirani (4.2). (2) Stara kruna (`viewBox="0 0 108.1 71.2"`, pet vrhova) ukinuta i zamenjena novom (`viewBox="0 0 91.41 91.09"`, odnos oko 1 : 1); stara je u `archive/routine-king-kruna-STARA-v1.6.svg`. Anatomija (2.2), formula za ikonice (2.6) i linijski nacrt (2.7) prilagođeni. Ostalo nepromenjeno.
 
 Jedini izvor istine za vizuelni identitet brenda. Važi za landing page, Instagram i TikTok (highlight thumbnailovi, reels coveri, karuseli), planove ishrane i treninga (PDF) i Google Sheet za praćenje napretka.
 
@@ -37,15 +39,15 @@ Osećaj koji dizajn treba da ostavi: **mirno, sređeno, sigurno**. Ne "agresivni
 Jedina dozvoljena geometrija krune. Kopiraj putanje doslovno. Ne crtaj krunu ponovo, ne pojednostavljuj je i ne aproksimiraj je. Isti kod je i u fajlu `routine-king-kruna.svg`. Ovo je jedina kruna u upotrebi: logo, avatar, favicon, PDF, Sheet i sve ikonice.
 
 ```svg
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108.1 71.2" fill="currentColor" role="img" aria-label="Routine King kruna">
-  <path d="M 94.07 23.53 L 95.75 27.31 C 96.79 29.65 96.25 32.46 94.43 34.18 C 91.82 36.64 87.76 35.89 86.08 32.62 L 85.83 32.14 C 84.59 29.74 85.09 26.74 87.01 24.94 L 89.42 22.7 L 82.88 3.91 C 82.57 3.01 81.42 2.88 80.94 3.7 L 71.19 20.28 L 72.67 22.6 C 74.34 25.21 74.02 28.72 71.93 30.95 L 71.62 31.28 C 68.86 34.2 64.3 33.68 62.18 30.2 C 60.61 27.62 60.93 24.21 62.95 22.02 L 65.17 19.61 L 54.99 0.59 C 54.57 -0.19 53.52 -0.19 53.1 0.59 L 42.93 19.61 L 45.15 22.02 C 47.17 24.21 47.49 27.62 45.92 30.2 C 43.8 33.68 39.23 34.2 36.48 31.28 L 36.18 30.95 C 34.08 28.72 33.76 25.21 35.43 22.6 L 36.91 20.28 L 27.16 3.7 C 26.68 2.88 25.53 3.01 25.22 3.91 L 18.68 22.7 L 21.08 24.94 C 23.01 26.74 23.51 29.74 22.27 32.14 L 22.02 32.62 C 20.34 35.89 16.28 36.64 13.67 34.18 C 11.85 32.46 11.31 29.65 12.35 27.31 L 14.03 23.53 L 2.07 10.43 C 1.32 9.6 0.01 10.34 0.23 11.48 L 9.57 59.69 L 98.53 59.69 L 107.87 11.48 C 108.09 10.34 106.78 9.6 106.03 10.43 Z"/>
-  <path d="M 98.55 71.08 L 9.55 71.08 L 9.55 63.67 L 98.55 63.67 Z"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 91.41 91.09" fill="currentColor" role="img" aria-label="Routine King kruna">
+  <path d="M91.41 91.09L91.41 73.91L0 73.91L0 91.09L91.41 91.09Z"/>
+  <path d="M59.68 66.03L74.24 66.03L91.41 66.03C91.41 23.13 91.41 16.97 91.41 0L72.74 18.66C72.85 18.82 72.94 18.96 73.05 19.12C77.59 24.08 80.64 30.16 81.86 36.73C82.52 40.35 81.55 44.07 79.2 46.9C76.84 49.73 73.35 51.38 69.68 51.38L69.67 51.38C65.2 51.38 61.27 48.42 60.03 44.13C58.79 39.84 60.54 35.25 64.32 32.86C65.48 32.13 66.73 31.51 68.05 31.03L45.7 11.66L23.35 31.03C24.67 31.51 25.92 32.13 27.08 32.86C30.86 35.25 32.61 39.84 31.37 44.13C30.13 48.42 26.2 51.38 21.73 51.38L21.72 51.38C18.05 51.38 14.56 49.73 12.2 46.9C9.85 44.07 8.88 40.35 9.55 36.73C10.76 30.16 13.81 24.08 18.35 19.12C18.46 18.96 18.55 18.82 18.66 18.66L0 0C0 16.97 0 23.13 0 66.03L17.16 66.03L31.73 66.03L59.68 66.03Z"/>
 </svg>
 ```
 
-- `viewBox="0 0 108.1 71.2"`, odnos širina : visina = **1.518 : 1** (oko 3 : 2).
+- `viewBox="0 0 91.41 91.09"`, odnos širina : visina = **oko 1 : 1** (skoro kvadratna).
 - `fill="currentColor"`: boja se zadaje preko CSS svojstva `color`. Ne upisuj hex u putanje.
-- Dve putanje: **telo krune** i **traka**. Uvek idu zajedno.
+- Dve putanje: **traka** (prva) i **telo krune** (druga). Uvek idu zajedno, traka se ne uklanja i ne spaja sa telom.
 - Za pristupačnost: `role="img"` i `aria-label`; kad je kruna čisto dekorativna (pored teksta "Routine King"), koristi `aria-hidden="true"`.
 
 ### 2.2 Anatomija (provera tačnosti)
@@ -54,24 +56,22 @@ Koordinate u jedinicama viewBox-a, y raste nadole.
 
 | Element | Opis | Vrednosti |
 |---|---|---|
-| Centralni vrh | najviši, simetričan | vrh x 54.05, y ≈ 0 |
-| Unutrašnji vrhovi (2) | srednje visine, blago nagnuti ka spolja | vrhovi oko x 26.2 i 81.9, y ≈ 3.5 |
-| Spoljašnji vrhovi (2) | najniži, čine gornje uglove tela, nagnuti ka spolja | x ≈ 0.2 i 107.9, y ≈ 10.5 |
-| Urezi (4) | skoro pun krug sa uskim vratom (oblik kapi), između susednih vrhova | centri oko x 17, 40.5, 67.5, 90.5; dno y 34 do 37 |
-| Telo | obrnuti trapez, šire gore nego dole | gore 0.2 do 107.9; dole 9.57 do 98.53 na y 59.69 |
-| Prorez telo/traka | uzan razmak | y 59.69 do 63.67 (≈ 4) |
-| Traka | pun pravougaonik, iste širine kao dno tela | x 9.55 do 98.55, y 63.67 do 71.08 (≈ 7.4) |
-| Vrhovi | blago zaobljeni | radijus ≈ 1 |
+| Spoljašnji vrhovi (2) | dva viša, oštra vrha, čine gornje uglove tela | x 0 i 91.41, y 0 |
+| Središnji vrh | niži, oštar, simetričan | x 45.7, y ≈ 11.7 |
+| Urezi (2) | oblik kuke, između spoljašnjeg i središnjeg vrha | oko x 9.5 do 32 (levo) i 60 do 82.5 (desno), dno y ≈ 51.4 |
+| Telo | ravno, pune širine, bez sužavanja | x 0 do 91.41, dno y 66.03 |
+| Prorez telo/traka | uzan razmak | y 66.03 do 73.91 (≈ 7.9) |
+| Traka | pun pravougaonik, iste širine kao telo | x 0 do 91.41, y 73.91 do 91.09 (≈ 17.2) |
 
-Ključni karakter: **pet vrhova u tri visine** (stepenasti uspon ka sredini), **urezi kao kapi**, **telo koje se otvara nagore**, **odvojena traka**.
+Ključni karakter: **dva viša oštra spoljašnja vrha i niži središnji**, **dva ureza u obliku kuke**, **ravno telo pune širine** iznad **odvojene široke trake**.
 
 ### 2.3 Dozvoljene kombinacije
 
 | Pozadina | Kruna | Upotreba |
 |---|---|---|
-| Navy `#13213B` | Zlatna `#B8924A` | primarna: hero, thumbnailovi, avatar, naslovne strane |
+| Navy `#13213B` | Zlatna `#DEAE45` | primarna: hero, thumbnailovi, avatar, naslovne strane |
 | Krem `#F6F1E7` ili bela | Navy `#13213B` | svetle površine, PDF strane, Sheet |
-| Zlatna `#B8924A` | Navy `#13213B` | retko, samo za male istaknute oznake |
+| Zlatna `#DEAE45` | Navy `#13213B` | retko, samo za male istaknute oznake |
 | Fotografija | Krem ili zlatna | samo na tamnom, mirnom delu slike |
 
 ### 2.4 Veličina i prostor
@@ -96,28 +96,19 @@ Na svim ikonicama i highlightovima koristi se **puna kanonska kruna (2.1)**. Iko
 Postavljanje krune na drugu ikonicu (na glavu lika ili iznad predmeta), u mreži 24 × 24:
 
 ```svg
-<g transform="translate(AX AY) rotate(16) scale(S) translate(-54 -70)" fill="currentColor" stroke="none">
+<g transform="translate(AX AY) rotate(16) scale(S) translate(-45.7 -91.09)" fill="currentColor" stroke="none">
   <!-- obe putanje iz 2.1, doslovno -->
 </g>
 ```
 
-- `translate(-54 -70)` dovodi sredinu dna krune u tačku (AX, AY). Ta tačka je mesto gde kruna "sedi": teme glave ili vrh predmeta.
+- `translate(-45.7 -91.09)` dovodi sredinu dna krune u tačku (AX, AY). Ta tačka je mesto gde kruna "sedi": teme glave ili vrh predmeta.
 - `rotate(16)`: na glavi lika kruna stoji **nakrivo udesno** (dozvoljeno 12 do 18°), oslonjena na desnu stranu temena. Iznad predmeta: uspravno (0°) ili blago nakrivo (do 10°).
-- `S` je veličina: 0.075 do 0.12 (kruna široka 8 do 13 jedinica mreže). Kruna ne sme da prekriva lice ni ključni deo ikonice; ostavi razmak od oko 0.5 jedinice.
+- `S` je veličina: 0.065 do 0.10 (kruna široka oko 6 do 9 jedinica mreže; nova kruna je skoro kvadratna pa za istu vizuelnu težinu ima oko 72% stare širine). Kruna ne sme da prekriva lice ni ključni deo ikonice; ostavi razmak od oko 0.5 jedinice.
 - Boja krune je ista kao boja linija ikonice (`currentColor`).
 
-### 2.7 Linijska kruna (NACRT)
+### 2.7 Linijska kruna (UKINUTA)
 
-**Nacrt, ne koristi se bez izričite potvrde vlasnika brenda.** Testirano: u konturi se urezi zatvaraju na malim veličinama, zato je za ikonice izabrana puna kruna. Ostaje kao opcija za buduće dizajnerske odluke (npr. velike dekorativne površine). Fajl: `routine-king-kruna-outline-NACRT.svg`.
-
-```svg
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 112.1 75.2" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M 94.07 23.53 L 95.75 27.31 C 96.79 29.65 96.25 32.46 94.43 34.18 C 91.82 36.64 87.76 35.89 86.08 32.62 L 85.83 32.14 C 84.59 29.74 85.09 26.74 87.01 24.94 L 89.42 22.7 L 82.88 3.91 C 82.57 3.01 81.42 2.88 80.94 3.7 L 71.19 20.28 L 72.67 22.6 C 74.34 25.21 74.02 28.72 71.93 30.95 L 71.62 31.28 C 68.86 34.2 64.3 33.68 62.18 30.2 C 60.61 27.62 60.93 24.21 62.95 22.02 L 65.17 19.61 L 54.99 0.59 C 54.57 -0.19 53.52 -0.19 53.1 0.59 L 42.93 19.61 L 45.15 22.02 C 47.17 24.21 47.49 27.62 45.92 30.2 C 43.8 33.68 39.23 34.2 36.48 31.28 L 36.18 30.95 C 34.08 28.72 33.76 25.21 35.43 22.6 L 36.91 20.28 L 27.16 3.7 C 26.68 2.88 25.53 3.01 25.22 3.91 L 18.68 22.7 L 21.08 24.94 C 23.01 26.74 23.51 29.74 22.27 32.14 L 22.02 32.62 C 20.34 35.89 16.28 36.64 13.67 34.18 C 11.85 32.46 11.31 29.65 12.35 27.31 L 14.03 23.53 L 2.07 10.43 C 1.32 9.6 0.01 10.34 0.23 11.48 L 9.57 59.69 L 98.53 59.69 L 107.87 11.48 C 108.09 10.34 106.78 9.6 106.03 10.43 Z"/>
-  <path d="M 9.55 67.4 H 98.55"/>
-</svg>
-```
-
-- Debljina linije 4 jedinice (≈ 3.7% širine krune); deblja zatvara ureze. Minimalna širina 48 px.
+Nacrt linijske krune je rađen na staroj kruni (v1.6) i **više ne važi**. Nova linijska verzija nije definisana; ne koristi se dok je vlasnik brenda ne odobri. Stari nacrt je sačuvan u arhivi.
 
 ### 2.8 Licenca
 
@@ -143,8 +134,8 @@ Logo brenda je **samo kruna**, bez fiksne kombinacije sa nazivom.
 |---|---|---|
 | `navy` | `#13213B` | primarna boja, tamne površine, glavni tekst na svetlom |
 | `navy-light` | `#24396A` | sekundarne tamne površine, zaglavlja tabela, hover na navy |
-| `gold` | `#B8924A` | akcenat: kruna, ikonice, tanke linije, glavno dugme na tamnom |
-| `gold-light` | `#E4CF9F` | sekundarni tekst i detalji na navy |
+| `gold` | `#DEAE45` | akcenat: kruna, ikonice, tanke linije, glavno dugme na tamnom |
+| `gold-light` | `#E4CF9F` | sekundarni tekst i detalji na navy (bliži zlatnoj nego pre: gde stoje jedno uz drugo, proveri razliku) |
 | `cream` | `#F6F1E7` | glavna svetla pozadina, tekst na navy |
 | `white` | `#FFFFFF` | kartice i polja za unos na krem |
 | `ink-soft` | `#3E4A63` | sekundarni tekst na svetlom |
@@ -169,9 +160,9 @@ Logo brenda je **samo kruna**, bez fiksne kombinacije sa nazivom.
 | Gold-light na navy | 10.5 | svaki tekst |
 | Krem na navy-light | 10.0 | svaki tekst |
 | Ink-soft na krem | 7.9 | svaki tekst |
-| Zlatna na navy | 5.5 | tekst, dugmad, ikonice |
-| Navy na zlatnoj | 5.5 | tekst na zlatnom dugmetu |
-| Zlatna na krem ili beloj | 2.6 | **nikad tekst**; samo kruna, linije i dekor |
+| Zlatna na navy | 7.8 | tekst, dugmad, ikonice |
+| Navy na zlatnoj | 7.8 | tekst na zlatnom dugmetu |
+| Zlatna na krem ili beloj | 1.8 do 2.0 | **nikad tekst**; samo kruna, linije i dekor |
 
 ### 4.3 CSS tokeni
 
@@ -179,7 +170,7 @@ Logo brenda je **samo kruna**, bez fiksne kombinacije sa nazivom.
 :root {
   --rk-navy: #13213B;
   --rk-navy-light: #24396A;
-  --rk-gold: #B8924A;
+  --rk-gold: #DEAE45;
   --rk-gold-light: #E4CF9F;
   --rk-cream: #F6F1E7;
   --rk-white: #FFFFFF;

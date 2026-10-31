@@ -1,45 +1,58 @@
 /* ============================================================
-   DPX - pravljenje klijentske tabele u Google Sheets
+   Routine King - pravljenje klijentske tabele u Google Sheets
 
    Ovaj kod ide u TVOJ Google nalog (dpxfitnes@gmail.com).
    Radi pod tvojim imenom, pa tabela nastaje u tvom Drive-u i ti je
    vlasnik. Dizajner ga samo pozove - nikakvi kljucevi se nigde ne
    prosledjuju.
 
+   Izgled prati "Routine King Design.md" (sekcija 9.6): Inter za sve
+   celije, Playfair Display za naslove, samo boje iz palete brenda.
+
    Postavljanje: vidi UPUTSTVO.md u istom folderu.
    ============================================================ */
 
 /* oznaka verzije koda - vidi se na stranici posle pravljenja i na "Proveri vezu",
    da se odmah zna da li je Google objavio NAJNOVIJI kod */
-var VERZIJA     = '2026-10-13 · pol M/Ž';
+var VERZIJA     = '2026-10-28b · Routine King, ponovljen trening kao (1/2), (2/2), bez dana';
 
-var BOJA        = '#E11D48';   // brend boja
-var BOJA_SOFT   = '#FDEFF2';
-var BOJA_LINE   = '#F5B1C0';
-var MERENJA_TAMNIJE = '#F9DAE2';
-var FB_ZAGLAVLJE = '#B8C2D2';  // zaglavlje feedback bloka (srednje tamno, nije crno)
-var FB_POZADINA = '#DDE3EC';  // SVA pitanja - primetno tamnija od ostalih kolona, ali svetla
-var FB_ODGOVOR  = '#F2F5FA';  // polje za odgovor u Napomeni
-var FB_LINIJA  = '#7B8798';   // okvir bloka   // naizmenicni ton nedelja u Merenjima
-var SIVA_TEKST  = '#767E8B';
-var KORENI_FOLDER = 'DPX Klijenti';
+/* Paleta brenda (Routine King Design.md, 4.1) - ne dodavati boje van ove liste */
+var NAVY        = '#13213B';   // naslovni redovi, glavni tekst
+var NAVY_LIGHT  = '#24396A';   // zaglavlja kolona
+var GOLD        = '#DEAE45';   // akcenat: tanke linije, druga linija grafikona (nikad tekst na svetlom)
+var GOLD_LIGHT  = '#E4CF9F';   // podnaslov na navy, oznaka reda u ciklusu
+var CREAM       = '#F6F1E7';   // zadate vrednosti, naizmenicni redovi
+var WHITE       = '#FFFFFF';   // celije za unos
+var INK_SOFT    = '#3E4A63';   // sekundarni tekst, izracunate vrednosti
+var LINE        = '#D8CFBE';   // tanke linije i ivice
+var SUCCESS     = '#2F6B4F';
+var WARNING     = '#9A6B1F';
+var DANGER      = '#9B2F2F';
 
-/* Boja za vezbe odradjene u menstrualnom ciklusu - namerno druga
-   nijansa (ljubicasta) da se jasno razlikuje od brend boje i od
-   zelene/narandzaste koje vec nosi kolona Status. */
-var CIKLUS_BOJA = '#8B5CF6';
-var CIKLUS_SOFT = '#F7F4FE';
-var CIKLUS_LINE = '#D8C8FC';
+var FONT        = 'Inter';
+var FONT_NASLOV = 'Playfair Display';
+
+var KORENI_FOLDER = 'Routine King Klijenti';
+/* stari naziv (pre 17.10.2026) - tabela napravljena ranije se i dalje
+   pronalazi i osvezava, ne pravi se duplikat pod novim imenom */
+var STARI_FOLDER  = 'DPX Klijenti';
+var STARI_PREFIKS = 'DPX - ';
+
+/* Vezbe odradjene u menstrualnom ciklusu: ceo red dobija gold-light
+   pozadinu, a u grafikonu napretka linija "u ciklusu" je zlatna
+   (navy je glavna mera, zlatna druga - Design.md 9.6). */
+var CIKLUS_BOJA = GOLD;
+var CIKLUS_SOFT = GOLD_LIGHT;
 
 /* Kolone u nedeljnoj kartici (1-bazirano):
    1 Trening, 2 Vezba, 3 Serija, 4 Cilj ponavljanja, 5 Cilj RPE,
-   6 KG, 7 Odradjeno, 8 RPE, 9 Napomena, 10 Ciklus, 11 Status.
-   Klijentkinja popunjava 6-10 (KG..Ciklus). Status se racuna sam. */
+   6 KG, 7 Odradjeno, 8 RPE, 9 Napomena, 10 Ciklus.
+   Klijentkinja popunjava 6-10 (KG..Ciklus). Kolona Status je izbacena
+   17.10.2026 - pravila progresije su u dizajneru (PDF), ne u tabeli. */
 var PRVA_UPIS = 6;
 var ZADNJA_UPIS = 10;
 var KOL_CIKLUS = 10;
-var PRVA_UPIS_FB = 9;   // kolona Napomena - tu se upisuje odgovor na feedback pitanje
-var KOL_STATUS = 11;
+var BR_KOLONA = 10;   // ukupno kolona u nedeljnoj kartici
 
 /* Koliko redova u "Podaci" rezervisemo za razlicite nazive vezbi -
    dropdown i INDEX/MATCH u Grafikonima gledaju uvek ovoliko redova,
@@ -65,7 +78,7 @@ function doPost(e) {
 function doGet(e) {
   if (e && e.parameter && e.parameter.data) return doPost(e);
   return HtmlService.createHtmlOutput(
-    omot('<h1>DPX veza radi</h1>' +
+    omot('<h1>Routine King veza radi</h1>' +
          '<p class="p"><b>Verzija koda: ' + VERZIJA + '</b></p>' +
          '<p class="p">Skript je ispravno objavljen. Sada u dizajneru treninga ' +
          'zalepi ovu istu adresu u polje <b>Adresa skripta</b> i moći ćeš da ' +
@@ -89,16 +102,26 @@ function jeMusko(plan) {
 function napraviTabelu(plan) {
   var ime = (plan.klijent && plan.klijent.ime ? plan.klijent.ime : 'Bez imena').trim();
   var oznaka = plan.oznakaBloka || mesecOznaka(plan);
-  var naziv = 'DPX - ' + ime + ' - Trening - ' + oznaka;
+  var naziv = 'Routine King - ' + ime + ' - Trening - ' + oznaka;
 
-  /* DPX Klijenti / <Ime klijenta> / */
+  /* Routine King Klijenti / <Ime klijenta> / */
   var koren = folderPoImenu(DriveApp.getRootFolder(), KORENI_FOLDER);
   var folder = folderPoImenu(koren, ime);
 
-  /* ako tabela za taj blok vec postoji, koristi nju (ne pravi duplikat) */
+  /* ako tabela za taj blok vec postoji, koristi nju (ne pravi duplikat) -
+     prvo pod novim imenom, pa pod starim (DPX Klijenti / DPX - ...) */
   var postoji = folder.getFilesByName(naziv);
   var ss;
   var vecPostojala = postoji.hasNext();
+  if (!vecPostojala) {
+    var stara = staraTabela(ime, oznaka);
+    if (stara) {
+      postoji = stara.fajlovi;
+      folder = stara.folder;
+      naziv = stara.naziv;
+      vecPostojala = true;
+    }
+  }
   if (vecPostojala) {
     ss = SpreadsheetApp.open(postoji.next());
   } else {
@@ -128,6 +151,7 @@ function napraviTabelu(plan) {
   if (!ss.getSheetByName('Merenja')) napraviMerenja(ss, plan);
   if (!ss.getSheetByName('Grafikoni')) napraviGrafikone(ss, plan);
   if (!ss.getSheetByName('Uputstvo')) napraviUputstvo(ss, plan);
+  if (!ss.getSheetByName('Feedback')) napraviFeedback(ss, plan);
 
   /* skloni podrazumevani prazan list */
   var prazan = ss.getSheetByName('Sheet1') || ss.getSheetByName('List1');
@@ -155,213 +179,126 @@ function napraviNedelju(ss, plan, naslov) {
   var musko = jeMusko(plan);
   var sh = ss.insertSheet(naslov);
   var redovi = [];
-  var grupe = [];             // {prvi, zadnji, min, max, otkaza, ciljBroj} po vezbi
+  var grupe = [];             // {prvi, zadnji} po vezbi
   var treninziGranice = [];   // prvi red svakog NOVOG treninga - za debelu liniju
-  var feedbackRedovi = [];    // {prvi, zadnji} - blokovi feedback pitanja
 
   redovi.push(['Trening', 'Vežba', 'Serija', 'Cilj ponavljanja', 'Cilj RPE',
-               'KG', 'Odrađeno', 'RPE', 'Napomena', 'Ciklus', 'Status']);
+               'KG', 'Odrađeno', 'RPE', 'Napomena', 'Ciklus']);
 
-  (plan.treninzi || []).forEach(function (t) {
+  sesijeNedelje(plan).forEach(function (sesija) {
+    var t = sesija.trening;
     treninziGranice.push(redovi.length + 1);
 
     (t.vezbe || []).forEach(function (v) {
       var prvi = redovi.length + 1;
       (v.serije || []).forEach(function (s, k) {
         redovi.push([
-          k === 0 ? (t.naziv || '') : '',
+          k === 0 ? sesija.oznaka : '',
           k === 0 ? (v.naziv || '') : '',
           'Serija ' + (k + 1),
           s.ponavljanja || '',
           s.rpe || '',
-          '', '', '', '', '', ''
+          '', '', '', '', ''
         ]);
       });
       var zadnji = redovi.length;
-      if (zadnji >= prvi) {
-        var raspon = granice(v);
-        var cilj = ciljRpeInfo(v);
-        grupe.push({
-          prvi: prvi, zadnji: zadnji,
-          min: raspon.min, max: raspon.max,
-          otkaza: cilj.otkaza, ciljBroj: cilj.broj,
-          naziv: v.naziv
-        });
-      }
+      if (zadnji >= prvi) grupe.push({ prvi: prvi, zadnji: zadnji, naziv: v.naziv });
     });
-
-    /* Feedback posle treninga (19.08.2026): odgovori se vise ne
-       upisuju u fiksni PDF (nema smisla popunjavati fiksan dokument
-       naknadno) - sele se ovamo, kao blok ispod poslednje vezbe tog
-       treninga, pre nego sto pocne sledeci trening. Kolona B nosi
-       pitanje, kolona I (Napomena) je gde klijentkinja upisuje
-       odgovor - vec je u opsegu koji nije zasticen (PRVA_UPIS..ZADNJA_UPIS). */
-    if ((t.feedback || []).length) {
-      /* zaglavlje bloka (jedan red) + po jedan red za svako pitanje.
-         Kolona D ostaje prazna, pa analitika() ove redove ne meša sa vežbama. */
-      var fPrvi = redovi.length + 1;
-      redovi.push(['Feedback (ukoliko ih imaš, upiši u koloni Napomena)',
-                   '', '', '', '', '', '', '', '', '', '']);
-      t.feedback.forEach(function (pitanje) {
-        redovi.push(['', pitanje, '', '', '', '', '', '', '', '', '']);
-      });
-      feedbackRedovi.push({ prvi: fPrvi, zadnji: redovi.length });
-    }
   });
 
-  if (redovi.length < 2) redovi.push(['', '', '', '', '', '', '', '', '', '', '']);
+  if (redovi.length < 2) redovi.push(['', '', '', '', '', '', '', '', '', '']);
 
-  sh.getRange(1, 1, redovi.length, KOL_STATUS).setValues(redovi);
+  sh.getRange(1, 1, redovi.length, BR_KOLONA).setValues(redovi);
 
-  grupe.forEach(function (g) {
+  if (!musko) grupe.forEach(function (g) {
     /* kucica "u ciklusu" - jedna po vezbi, na prvom redu grupe.
        setValue(false) POSLE insertCheckboxes() je namerno: ta celija
        je vec dobila prazan string '' iz masovnog setValues() poziva
        gore, a prazan string nije isto sto i FALSE, pa bi bez ovoga
        pocetno stanje kucice bilo neodredjeno. */
-    if (!musko) {   /* muskarci nemaju kolonu Ciklus - nema kucica */
-      sh.getRange(g.prvi, KOL_CIKLUS).insertCheckboxes();
-      sh.getRange(g.prvi, KOL_CIKLUS).setValue(false);
-    }
-
-    /* Status se racuna SAMO iz prve serije svake vezbe (dogovor
-       16.08.2026) - ne iz najslabije ili poslednje. */
-    sh.getRange(g.prvi, KOL_STATUS).setFormula(formulaStatus(g));
+    sh.getRange(g.prvi, KOL_CIKLUS).insertCheckboxes();
+    sh.getRange(g.prvi, KOL_CIKLUS).setValue(false);
   });
 
-  stilizujNedelju(sh, redovi.length, grupe, treninziGranice, feedbackRedovi, musko);
+  stilizujNedelju(sh, redovi.length, grupe, treninziGranice, musko);
   return sh;
 }
 
-/* donja/gornja granica raspona ponavljanja, npr. "8-12" -> {min:8,max:12}.
-   Jedan broj bez opsega (npr. "12") tretira se kao min=max=12. */
-function granice(v) {
-  var s = ((v.serije || [])[0] || {}).ponavljanja || '8-12';
-  var m = String(s).match(/(\d+)\s*[-–]\s*(\d+)/);
-  if (m) return { min: Number(m[1]), max: Number(m[2]) };
-  var j = String(s).match(/(\d+)/);
-  var n = j ? Number(j[1]) : 12;
-  return { min: n, max: n };
+/* Sekcije nedeljne kartice idu po RASPOREDU, ne po spisku treninga:
+   svaki dan treninga dobija svoju sekciju, i kad je isti trening
+   zakazan vise puta (npr. "TRENING 1" u ponedeljak i cetvrtak). Takav
+   trening dobija oznaku "(1/2)", "(2/2)" - bez dana, jer klijent sam
+   bira kog dana trenira. Trening koji se ne
+   pominje u rasporedu dobija jednu sekciju na kraju, a bez rasporeda
+   (ili kad se nazivi ne poklapaju) radi kao ranije - jednom po treningu. */
+function sesijeNedelje(plan) {
+  var treninzi = plan.treninzi || [];
+  function kljuc(x) { return String(x == null ? '' : x).trim().toLowerCase(); }
+
+  var poNazivu = {};
+  treninzi.forEach(function (t) {
+    var k = kljuc(t.naziv);
+    if (k && !poNazivu[k]) poNazivu[k] = t;
+  });
+
+  var zakazano = [];
+  (plan.raspored || []).forEach(function (r) {
+    var t = poNazivu[kljuc(r.trening)];
+    if (t) zakazano.push({ trening: t, dan: String(r.dan || '').trim() });
+  });
+
+  var ukupno = {};
+  zakazano.forEach(function (z) { ukupno[kljuc(z.trening.naziv)] = (ukupno[kljuc(z.trening.naziv)] || 0) + 1; });
+
+  var redni = {};
+  var sesije = zakazano.map(function (z) {
+    var k = kljuc(z.trening.naziv);
+    var oznaka = z.trening.naziv || '';
+    if (ukupno[k] > 1) {
+      redni[k] = (redni[k] || 0) + 1;
+      oznaka += ' (' + redni[k] + '/' + ukupno[k] + ')';
+    }
+    return { trening: z.trening, oznaka: oznaka };
+  });
+
+  treninzi.forEach(function (t) {
+    if (!ukupno[kljuc(t.naziv)]) sesije.push({ trening: t, oznaka: t.naziv || '' });
+  });
+  return sesije;
 }
 
-/* Cilj RPE prve serije - "otkaza" ako pominje "do otkaza" makar i uz
-   broj ispred (npr. "10, do otkaza"), inace ciljani broj ako postoji.
-   Ovo se cita iz PLANA (trenerski unos), ne iz zive celije - klijentkinja
-   ne menja kolonu Cilj RPE, pa nema potrebe da se to trazi u samoj tabeli. */
-function ciljRpeInfo(v) {
-  var s = String(((v.serije || [])[0] || {}).rpe || '');
-  var otkaza = /do\s*otkaza/i.test(s);
-  var m = s.match(/(\d+)/);
-  return { otkaza: otkaza, broj: m ? Number(m[1]) : null };
-}
-
-/* Gradi formulu za kolonu Status, na osnovu prve serije vezbe (g.prvi).
-   Kategorije (dogovor 19.08.2026):
-   - "do otkaza" cilj: ispod raspona -> Spusti kilažu, iznad -> Diži
-     kilažu, u raspona -> Kilaža je dobra (nema "jos jedno ponavljanje"
-     smisla kod seta do otkaza).
-   - obican broj cilj: RPE>8 i ispod raspona -> Spusti kilažu (definitivno
-     preteska); RPE>8 -> Ponovi istu kilažu; RPE preko CILJANOG RPE (ne
-     preko 8) -> Smanji intenzitet (blaze upozorenje, precenila je tempo
-     tog seta iako nije blizu otkaza); na vrhu raspona -> Diži kilažu;
-     inace -> Cilj o+1 ponavljanja. */
-function formulaStatus(g) {
-  var r = g.prvi;
-  var F = 'F' + r, G = 'G' + r, H = 'H' + r;
-
-  if (g.otkaza) {
-    return '=IF(' + F + '="","",' +
-      'IF(' + G + '<' + g.min + ',"Spusti kilažu",' +
-      'IF(' + G + '>' + g.max + ',"Diži kilažu",' +
-      '"Kilaža je dobra")))';
-  }
-
-  var precenio = g.ciljBroj != null
-    ? 'IF(' + H + '>' + g.ciljBroj + ',"Smanji intenzitet",'
-    : '';
-  var zatvori = g.ciljBroj != null ? ')' : '';
-
-  return '=IF(' + F + '="","",' +
-    'IF(AND(' + H + '>8,' + G + '<' + g.min + '),"Spusti kilažu",' +
-    'IF(' + H + '>8,"Ponovi istu kilažu",' +
-    precenio +
-    'IF(' + G + '>=' + g.max + ',"Diži kilažu",' +
-    '"Cilj "&(' + G + '+1)&" ponavljanja")' +
-    zatvori + ')))';
-}
-
-function stilizujNedelju(sh, brRedova, grupe, treninziGranice, feedbackRedovi, musko) {
+function stilizujNedelju(sh, brRedova, grupe, treninziGranice, musko) {
   var brDatihRedova = Math.max(1, brRedova - 1);
+  fontovi(sh);
 
-  /* zaglavlje */
-  var zag = sh.getRange(1, 1, 1, KOL_STATUS);
-  zag.setBackground(BOJA).setFontColor('#FFFFFF').setFontWeight('bold')
+  /* zaglavlje kolona: navy-light, krem tekst (Design.md 9.6) */
+  var zag = sh.getRange(1, 1, 1, BR_KOLONA);
+  zag.setBackground(NAVY_LIGHT).setFontColor(CREAM).setFontWeight('bold')
      .setVerticalAlignment('middle');
-  sh.setRowHeight(1, 30);
+  sh.setRowHeight(1, 32);
   sh.setFrozenRows(1);
   sh.setFrozenColumns(3);
 
-  /* kolone koje klijentkinja popunjava (KG..Ciklus) - blago obojene */
+  /* zadate vrednosti (Trening..Cilj RPE): krem, samo za citanje */
+  sh.getRange(2, 1, brDatihRedova, 5).setBackground(CREAM).setFontColor(NAVY);
+  sh.getRange(2, 3, brDatihRedova, 3).setFontColor(INK_SOFT);
+
+  /* kolone koje klijent popunjava (KG..Ciklus): bele, sa ivicom - da se
+     jasno vidi gde se pise */
   sh.getRange(2, PRVA_UPIS, brDatihRedova, ZADNJA_UPIS - PRVA_UPIS + 1)
-    .setBackground(BOJA_SOFT)
-    .setBorder(true, true, true, true, true, true, BOJA_LINE,
+    .setBackground(WHITE).setFontColor(NAVY)
+    .setBorder(true, true, true, true, true, true, LINE,
                SpreadsheetApp.BorderStyle.SOLID);
 
-  /* zadate vrednosti su samo za citanje -> sivlje */
-  sh.getRange(2, 1, brDatihRedova, 5).setFontColor('#3D434D');
-  sh.getRange(2, 3, brDatihRedova, 3).setFontColor(SIVA_TEKST);
-
-  /* status */
-  sh.getRange(2, KOL_STATUS, brDatihRedova, 1).setFontWeight('bold');
-
-  /* word wrap svuda: dugacki nazivi vezbi, pitanja i odgovori u Napomeni
-     moraju da se prelome u svojoj celiji, a visina reda se sama prilagodi */
+  /* word wrap svuda: dugacki nazivi vezbi i napomene moraju da se prelome
+     u svojoj celiji, a visina reda se sama prilagodi */
   if (brDatihRedova > 0) {
-    sh.getRange(2, 1, brDatihRedova, KOL_STATUS)
+    sh.getRange(2, 1, brDatihRedova, BR_KOLONA)
       .setWrap(true).setVerticalAlignment('middle');
   }
 
-  /* FEEDBACK BLOK - druga paleta (hladno siva/plava) od roze polja za unos,
-     da se odmah vidi gde pocinje a gde se zavrsava:
-       - zaglavlje: srednje siva traka preko cele sirine
-       - SVAKI red sa pitanjem: ista hladno siva pozadina preko SVIH kolona
-       - odgovor: svetlije polje sa okvirom u koloni Napomena
-       - ceo blok: jedan okvir
-     NAPOMENA: prve 3 kolone su zamrznute, a Google ne dozvoljava spajanje
-     preko zamrznute ivice - zato se tekst zaglavlja spaja SAMO kroz A:C. */
-  feedbackRedovi.forEach(function (f) {
-    var brRed = f.zadnji - f.prvi + 1;
-
-    /* zaglavlje */
-    sh.getRange(f.prvi, 1, 1, KOL_STATUS)
-      .setBackground(FB_ZAGLAVLJE).setFontColor('#1F2630').setFontWeight('bold')
-      .setFontStyle('normal');
-    sh.getRange(f.prvi, 1, 1, 3).merge().setWrap(true)
-      .setHorizontalAlignment('left').setVerticalAlignment('middle');
-    sh.setRowHeight(f.prvi, 34);
-
-    /* pitanja - svi redovi, sve kolone */
-    if (brRed > 1) {
-      sh.getRange(f.prvi + 1, 1, brRed - 1, KOL_STATUS)
-        .setBackground(FB_POZADINA).setFontStyle('italic').setFontColor('#2A2F37')
-        .setBorder(null, null, null, null, null, true, '#C0C8D4',
-                   SpreadsheetApp.BorderStyle.SOLID);
-      /* polje za odgovor: svetlije, sa okvirom */
-      sh.getRange(f.prvi + 1, PRVA_UPIS_FB, brRed - 1, 1)
-        .setBackground(FB_ODGOVOR).setFontStyle('normal').setFontColor('#14161A')
-        .setBorder(true, true, true, true, true, true, FB_LINIJA,
-                   SpreadsheetApp.BorderStyle.SOLID);
-    }
-
-    /* okvir oko celog bloka */
-    sh.getRange(f.prvi, 1, brRed, KOL_STATUS)
-      .setBorder(true, true, true, true, null, null, FB_LINIJA,
-                 SpreadsheetApp.BorderStyle.SOLID_MEDIUM);
-  });
-
-  /* razdvajanje linijama (18.08.2026 - "malo tesko da se vidi razlika"):
-     DEBLJA linija na pocetku SVAKOG NOVOG treninga (u brend boji), tanja
-     ali primetnija linija izmedju vezbi/feedback bloka u istom treningu. */
+  /* razdvajanje linijama: DEBELA navy linija na pocetku SVAKOG NOVOG
+     treninga, tanja ali jasna linija izmedju vezbi u istom treningu. */
   var treningSet = {};
   treninziGranice.forEach(function (r) { treningSet[r] = true; });
 
@@ -370,11 +307,11 @@ function stilizujNedelju(sh, brRedova, grupe, treninziGranice, feedbackRedovi, m
 
   svePocetne.forEach(function (r) {
     var debela = !!treningSet[r];
-    sh.getRange(r, 1, 1, KOL_STATUS)
+    sh.getRange(r, 1, 1, BR_KOLONA)
       .setBorder(true, null, null, null, null, null,
-                 debela ? BOJA : '#9AA2AF',
+                 debela ? NAVY : INK_SOFT,
                  debela ? SpreadsheetApp.BorderStyle.SOLID_THICK
-                        : SpreadsheetApp.BorderStyle.SOLID_MEDIUM);
+                        : SpreadsheetApp.BorderStyle.SOLID);
   });
 
   /* sirine */
@@ -388,30 +325,11 @@ function stilizujNedelju(sh, brRedova, grupe, treninziGranice, feedbackRedovi, m
   sh.setColumnWidth(8, 60);    // rpe
   sh.setColumnWidth(9, 220);   // napomena
   sh.setColumnWidth(10, 70);   // ciklus (kucica)
-  sh.setColumnWidth(11, 190);  // status
 
-  /* pravila boja - REDOSLED je bitan: status boje idu PRVE, pa
-     status celija zadrzi svoju boju cak i kad je ceo red obojen
-     ciklusom (uzi opseg u listi pobedjuje siri, na istoj celiji) */
-  var opsegStatus = sh.getRange(2, KOL_STATUS, brDatihRedova, 1);
-  var pravila = [
-    SpreadsheetApp.newConditionalFormatRule()
-      .whenTextContains('Diži kilažu')
-      .setBackground('#E8F5EE').setFontColor('#1A7F4B')
-      .setRanges([opsegStatus]).build(),
-    SpreadsheetApp.newConditionalFormatRule()
-      .whenTextContains('Ponovi istu')
-      .setBackground('#FFF4E6').setFontColor('#B25000')
-      .setRanges([opsegStatus]).build(),
-    SpreadsheetApp.newConditionalFormatRule()
-      .whenTextContains('Cilj')
-      .setBackground(BOJA_SOFT).setFontColor(BOJA)
-      .setRanges([opsegStatus]).build()
-  ];
-
+  var pravila = [];
   /* ceo red vezbe menja boju kad je kucica "Ciklus" cekirana */
   (musko ? [] : grupe).forEach(function (g) {
-    var opsegReda = sh.getRange(g.prvi, 1, g.zadnji - g.prvi + 1, KOL_STATUS);
+    var opsegReda = sh.getRange(g.prvi, 1, g.zadnji - g.prvi + 1, BR_KOLONA);
     pravila.push(
       SpreadsheetApp.newConditionalFormatRule()
         .whenFormulaSatisfied('=$J$' + g.prvi + '=TRUE')
@@ -424,7 +342,7 @@ function stilizujNedelju(sh, brRedova, grupe, treninziGranice, feedbackRedovi, m
   sh.setConditionalFormatRules(pravila);
 
   /* muskarci nemaju Ciklus - kolona se sakrije (raspored ostalih kolona
-     ostaje isti, pa Status/Podaci/formule rade identicno) */
+     ostaje isti, pa Podaci/formule rade identicno) */
   if (musko) {
     try { sh.hideColumns(KOL_CIKLUS); } catch (err) { /* nije bitno */ }
   }
@@ -437,6 +355,15 @@ function stilizujNedelju(sh, brRedova, grupe, treninziGranice, feedbackRedovi, m
     ]);
     z.setWarningOnly(true);
   } catch (err) { /* ako naloga nema prava, preskoci */ }
+}
+
+/* Inter za sve celije lista (Design.md 9.6). Naslovi posle ovoga
+   dobijaju Playfair Display pojedinacno. */
+function fontovi(sh) {
+  try {
+    sh.getRange(1, 1, sh.getMaxRows(), sh.getMaxColumns())
+      .setFontFamily(FONT).setFontColor(NAVY);
+  } catch (err) { /* font nije kritican */ }
 }
 
 /* ============================================================
@@ -461,30 +388,31 @@ function napraviMerenja(ss, plan) {
     redovi.push([d, '', '', '', '', '', '']);
   }
 
+  fontovi(sh);
   sh.getRange(1, 1, redovi.length, 7).setValues(redovi);
-  sh.getRange(1, 1, 1, 7).setBackground(BOJA).setFontColor('#FFFFFF')
+  sh.getRange(1, 1, 1, 7).setBackground(NAVY_LIGHT).setFontColor(CREAM)
     .setFontWeight('bold').setVerticalAlignment('middle');
-  sh.setRowHeight(1, 30);
+  sh.setRowHeight(1, 32);
   sh.setFrozenRows(1);
 
   sh.getRange(2, 1, brDana, 1).setNumberFormat('dd.MM.yyyy.')
-    .setBackground('#FFFFFF').setFontColor('#3D434D');
+    .setBackground(CREAM).setFontColor(INK_SOFT);
 
   /* Svih 7 dana je jednako upisivo za SVE kolone (i Struk/Kukovi) - nema
      "dana merenja" ni zakljucavanja. Klijentkinja sama bira koji dan u
      nedelji meri, a ako zaboravi moze koji drugi dan. Da se nedelje lakse
-     razlikuju, blokovi od po 7 dana naizmenicno menjaju ton (svetlije /
-     tamnije), uz nesto deblju liniju na prvom danu svake nedelje. */
+     razlikuju, blokovi od po 7 dana naizmenicno menjaju ton (bela / krem),
+     uz deblju navy liniju na prvom danu svake nedelje. */
   for (var n = 0; n < Math.ceil(brDana / 7); n++) {
     var prvi = 2 + n * 7;
     var broj = Math.min(7, brDana - n * 7);
-    var ton = (n % 2 === 0) ? BOJA_SOFT : MERENJA_TAMNIJE;
+    var ton = (n % 2 === 0) ? WHITE : CREAM;
     var blok = sh.getRange(prvi, 2, broj, 6);
     blok.setBackground(ton)
-      .setBorder(true, true, true, true, true, true, BOJA_LINE,
+      .setBorder(true, true, true, true, true, true, LINE,
                  SpreadsheetApp.BorderStyle.SOLID);
     sh.getRange(prvi, 1, 1, 7)
-      .setBorder(true, null, null, null, null, null, BOJA,
+      .setBorder(true, null, null, null, null, null, NAVY,
                  SpreadsheetApp.BorderStyle.SOLID_MEDIUM);
   }
   sh.setConditionalFormatRules([]);
@@ -523,7 +451,7 @@ function analitika(ss, brNedelja) {
     var poslednjiRed = sh.getLastRow();
     if (poslednjiRed < 2) continue;
 
-    var vals = sh.getRange(2, 1, poslednjiRed - 1, KOL_STATUS).getValues();
+    var vals = sh.getRange(2, 1, poslednjiRed - 1, BR_KOLONA).getValues();
     for (var i = 0; i < vals.length; i++) {
       var red = vals[i];
       var naziv = red[1];              // B: Vezba (samo prvi red grupe ga ima)
@@ -621,13 +549,13 @@ function napraviGrafikone(ss, plan) {
 
   var sh = ss.insertSheet('Grafikoni');
   sh.setHiddenGridlines(true);
+  fontovi(sh);
   sh.setColumnWidth(1, 200);
   sh.setColumnWidth(2, 160);
 
   var r = 1;
-  sh.getRange(r, 1).setValue('Merenja kroz vreme')
-    .setFontSize(15).setFontWeight('bold').setFontColor(BOJA);
-  sh.setRowHeight(r, 30);
+  naslovLista(sh.getRange(r, 1).setValue('Merenja kroz vreme'));
+  sh.setRowHeight(r, 36);
   r += 2;
 
   var brRedovaMerenja = merenja.getMaxRows();
@@ -640,7 +568,8 @@ function napraviGrafikone(ss, plan) {
       .setNumHeaders(1)
       .setOption('title', naslovGrafa)
       .setOption('legend', { position: 'none' })
-      .setOption('colors', [BOJA])
+      .setOption('colors', [NAVY])
+      .setOption('fontName', FONT)
       .setOption('curveType', 'function')
       .setOption('pointSize', 3)
       /* Struk/Kukovi su nedeljni - 6 od 7 celija je prazno, pa bez
@@ -661,12 +590,11 @@ function napraviGrafikone(ss, plan) {
 
   /* ---------- Napredak po vezbi ---------- */
 
-  sh.getRange(r, 1).setValue('Napredak po vežbi')
-    .setFontSize(15).setFontWeight('bold').setFontColor(BOJA);
-  sh.setRowHeight(r, 30);
+  naslovLista(sh.getRange(r, 1).setValue('Napredak po vežbi'));
+  sh.setRowHeight(r, 36);
   r++;
 
-  sh.getRange(r, 1, 1, 6).merge().setWrap(true).setFontColor(SIVA_TEKST).setFontSize(10.5)
+  sh.getRange(r, 1, 1, 6).merge().setWrap(true).setFontColor(INK_SOFT).setFontSize(10.5)
     .setValue(musko
       ? 'Izaberi vežbu - grafikon prikazuje kilažu prve serije kroz nedelje.'
       : 'Izaberi vežbu - grafikon prikazuje kilažu prve serije kroz nedelje, ' +
@@ -683,7 +611,8 @@ function napraviGrafikone(ss, plan) {
     .setAllowInvalid(false)
     .build();
   celijaIzbor.setDataValidation(praviloValidacije)
-    .setBackground(BOJA_SOFT).setFontWeight('bold').setFontColor(BOJA);
+    .setBackground(WHITE).setFontWeight('bold').setFontColor(NAVY)
+    .setBorder(true, true, true, true, null, null, LINE, SpreadsheetApp.BorderStyle.SOLID);
 
   var prviNaziv = '';
   if (podaciSheet.getLastRow() >= 2) {
@@ -706,7 +635,8 @@ function napraviGrafikone(ss, plan) {
      (kolone Podaci: V1..Vn su 2..n+1, U1..Un su n+2..2n+1) */
   sh.getRange(r, 1).setValue('Nedelja').setFontWeight('bold');
   sh.getRange(r, 2).setValue('Van ciklusa').setFontWeight('bold');
-  if (!musko) sh.getRange(r, 3).setValue('U ciklusu').setFontWeight('bold').setFontColor(CIKLUS_BOJA);
+  if (!musko) sh.getRange(r, 3).setValue('U ciklusu').setFontWeight('bold')
+    .setBackground(CIKLUS_SOFT).setFontColor(NAVY);
   r++;
   var redNedeljaOd = r;
   for (var w = 1; w <= brNedelja; w++) {
@@ -736,7 +666,8 @@ function napraviGrafikone(ss, plan) {
       ? 'Kilaža po nedeljama (izabrana vežba)'
       : 'Kilaža po nedeljama: van ciklusa i u ciklusu (svaka linija sama sa sobom)')
     .setOption('legend', { position: musko ? 'none' : 'bottom' })
-    .setOption('colors', musko ? [BOJA] : [BOJA, CIKLUS_BOJA])
+    .setOption('colors', musko ? [NAVY] : [NAVY, CIKLUS_BOJA])
+    .setOption('fontName', FONT)
     .setOption('curveType', 'function')
     .setOption('pointSize', 4)
     .setOption('interpolateNulls', true)
@@ -748,8 +679,8 @@ function napraviGrafikone(ss, plan) {
   r += 16;
 
   if (!musko) {
-    sh.getRange(r, 1, 1, 6).merge().setWrap(true).setFontColor(SIVA_TEKST).setFontSize(10)
-      .setValue('Ako za izabranu vežbu Ciklus nikad nije obeležen, ljubičasta linija ostaje ' +
+    sh.getRange(r, 1, 1, 6).merge().setWrap(true).setFontColor(INK_SOFT).setFontSize(10)
+      .setValue('Ako za izabranu vežbu Ciklus nikad nije obeležen, zlatna linija ostaje ' +
         'prazna - to je normalno, ne znači grešku. Nedelja u kojoj je vežba rađena samo u jednom ' +
         'kontekstu ima tačku samo na toj liniji.');
   }
@@ -774,6 +705,7 @@ function napraviUputstvo(ss, plan) {
   sh.setColumnWidth(2, 150);
   sh.setColumnWidth(3, 560);
   sh.setHiddenGridlines(true);
+  fontovi(sh);
 
   var r = 1;
   sadrzajUputstva(ime, jeMusko(plan)).forEach(function (blok) {
@@ -787,7 +719,7 @@ function sadrzajUputstva(ime, musko) {
   /* g(muski, zenski) - oblik reci prema polu klijenta */
   function g(m, z) { return musko ? m : z; }
   var blokovi = [
-    { tip: 'naslov', tekst: 'DPXFITNESS', pod: 'Kako se popunjava ova tabela' }
+    { tip: 'naslov', tekst: '👑 Routine King', pod: 'Kako se popunjava ova tabela' }
   ];
   if (ime) blokovi.push({ tip: 'ime', tekst: 'Plan za: ' + ime });
   blokovi.push({ tip: 'razmak' });
@@ -821,28 +753,12 @@ function sadrzajUputstva(ime, musko) {
   });
   blokovi.push({ tip: 'razmak' });
 
-  blokovi.push({ tip: 'odeljak', tekst: 'Kolona Status' });
-  blokovi.push({ tip: 'tekst', tekst: 'Popunjava se sama, čim upišeš prvu seriju vežbe:' });
-  blokovi.push({ tip: 'status', bg: '#E8F5EE', boja: '#1A7F4B', tekst: 'Diži kilažu',
-    opis: 'prva serija je na vrhu raspona uz podnošljiv napor - sledeći put ide teža kilaža' });
-  blokovi.push({ tip: 'status', bg: BOJA_SOFT, boja: BOJA, tekst: 'Cilj X ponavljanja',
-    opis: 'ista kilaža, cilj je jedno ponavljanje više' });
-  blokovi.push({ tip: 'status', bg: '#FFF9E6', boja: '#8A6D00', tekst: 'Smanji intenzitet',
-    opis: 'serija je bila teža nego što je trebalo za tu vežbu - sledeći put malo manja kilaža ili malo manje ponavljanja' });
-  blokovi.push({ tip: 'status', bg: '#FFF4E6', boja: '#B25000', tekst: 'Ponovi istu kilažu',
-    opis: 'bilo je skoro do otkaza, ostajemo isto još jedan trening' });
-  blokovi.push({ tip: 'status', bg: '#FDEAEA', boja: '#B3261E', tekst: 'Spusti kilažu',
-    opis: 'skoro do otkaza, a nisi ' + g('stigao', 'stigla') + ' ni do donje granice ponavljanja - kilaža je definitivno preteška' });
-  blokovi.push({ tip: 'status', bg: '#E8F0FE', boja: '#1A56DB', tekst: 'Kilaža je dobra',
-    opis: 'kod serija "do otkaza" - otkaz je stigao baš u okviru cilja, ostaje ista kilaža' });
-  blokovi.push({ tip: 'razmak' });
-
   if (!musko) {   /* kolona Ciklus postoji samo kod zena */
   blokovi.push({ tip: 'odeljak', tekst: 'Kolona Ciklus' });
   blokovi.push({ tip: 'tekst', tekst:
     'Ako si tog dana trenirala u menstrualnom ciklusu, čekiraj kućicu u koloni Ciklus ' +
     'pored te vežbe - ceo red će promeniti boju.' });
-  blokovi.push({ tip: 'status', bg: CIKLUS_SOFT, boja: CIKLUS_BOJA, tekst: 'U ciklusu',
+  blokovi.push({ tip: 'status', bg: CIKLUS_SOFT, boja: NAVY, ivica: GOLD, tekst: 'U ciklusu',
     opis: 'ništa ne menja u planu - samo nam omogućava da napredak pratimo u istom kontekstu' });
   blokovi.push({ tip: 'tekst', tekst:
     'Zašto ovo radimo: tvoje performanse u ciklusu i van njega pratimo kao dve odvojene ' +
@@ -871,14 +787,21 @@ function sadrzajUputstva(ime, musko) {
     'vežbu iz padajuće liste. Sve se ažurira automatski.' });
   blokovi.push({ tip: 'razmak' });
 
-  blokovi.push({ tip: 'odeljak', tekst: 'Feedback posle treninga' });
+  blokovi.push({ tip: 'odeljak', tekst: 'Feedback' });
   blokovi.push({ tip: 'tekst', tekst:
-    'Na dnu svakog treninga (ispod poslednje vežbe, pre nego što počne sledeći trening) ' +
-    'stoji nekoliko pitanja, kurzivom. Odgovor upisuješ pored pitanja, u istoj koloni gde ' +
-    'i Napomenu. Odgovaranje je NEOBAVEZNO - upiši samo ako želiš nešto da mi javiš ' +
-    'dok je sveže. Na kraju nedelje ja svakako pregledam celu nedelju (treninge, merenja ' +
-    'i odgovore), a ako mi za neku vežbu, trening ili nedelju posebno kažem da nešto ' +
-    'popuniš, tada to popuni.' });
+    'Kartica Feedback je odmah posle ovog uputstva, pre nedelja. Pitanja su o treningu ' +
+    '(kako si se ' + g('osećao', 'osećala') + ', bolovi, uživanje), o ishrani (obroci, šta ti se ' +
+    'svidelo, šta bi ' + g('voleo', 'volela') + ' da ubacim) i o mom radu sa tobom.' });
+  blokovi.push({ tip: 'tekst', tekst:
+    'Svako pitanje ima jedno polje za odgovor. Kad imaš nešto novo, obriši stari odgovor ' +
+    'i upiši najnoviji - ne treba da čuvaš odgovore iz prethodnih nedelja. Najbolje je da ' +
+    'ga osvežiš do kraja nedelje. Pohvale i konstruktivne kritike su podjednako dobrodošle.' });
+  blokovi.push({ tip: 'tekst', tekst:
+    'Sva pitanja su NEOBAVEZNA: piši kratko i samo ono što želiš. Ako ti za neko pitanje ' +
+    'posebno kažem da ga popuniš, tada je to obavezno.' });
+  blokovi.push({ tip: 'tekst', tekst:
+    'Svake nedelje pregledam odgovore, treninge i merenja i po njima menjam plan ili program, ' +
+    'ako to već nismo dogovorili preko poruka.' });
   blokovi.push({ tip: 'razmak' });
 
   blokovi.push({ tip: 'tekst', bold: true, tekst:
@@ -895,72 +818,206 @@ function iscrtajBlok(sh, r, b) {
 
   if (b.tip === 'naslov') {
     sh.getRange(r, 1, 1, SIRINA).merge()
-      .setBackground(BOJA).setFontColor('#FFFFFF').setFontWeight('bold')
-      .setFontSize(17).setVerticalAlignment('middle');
-    sh.getRange(r, 1).setValue(b.tekst);
-    sh.setRowHeight(r, 40);
+      .setBackground(NAVY).setVerticalAlignment('middle');
+    naslovLista(sh.getRange(r, 1).setValue(b.tekst), CREAM, 22);
+    sh.setRowHeight(r, 52);
     r++;
     sh.getRange(r, 1, 1, SIRINA).merge()
-      .setBackground(BOJA).setFontColor(BOJA_LINE).setFontStyle('italic')
+      .setBackground(NAVY).setFontColor(GOLD_LIGHT)
       .setFontSize(11).setVerticalAlignment('middle');
     sh.getRange(r, 1).setValue(b.pod || '');
-    sh.setRowHeight(r, 26);
+    sh.setRowHeight(r, 28);
+    /* tanka zlatna linija ispod banera */
+    sh.getRange(r, 1, 1, SIRINA)
+      .setBorder(null, null, true, null, null, null, GOLD, SpreadsheetApp.BorderStyle.SOLID_MEDIUM);
     return r + 2;   // +1 red + razmak posle banera
   }
 
   if (b.tip === 'ime') {
-    sh.getRange(r, 1, 1, SIRINA).merge().setFontWeight('bold').setFontSize(12);
+    sh.getRange(r, 1, 1, SIRINA).merge().setFontWeight('bold').setFontSize(12).setFontColor(NAVY);
     sh.getRange(r, 1).setValue(b.tekst);
     return r + 1;
   }
 
   if (b.tip === 'odeljak') {
-    sh.getRange(r, 1).setBackground(BOJA);
+    sh.getRange(r, 1).setBackground(GOLD);
     sh.getRange(r, 2, 1, SIRINA - 1).merge()
-      .setFontWeight('bold').setFontColor(BOJA).setFontSize(12.5);
+      .setFontWeight('bold').setFontColor(NAVY).setFontSize(12.5);
     sh.getRange(r, 2).setValue(b.tekst);
-    sh.setRowHeight(r, 24);
+    sh.setRowHeight(r, 26);
     return r + 1;
   }
 
   if (b.tip === 'tekst') {
     sh.getRange(r, 2, 1, SIRINA - 1).merge()
-      .setWrap(true).setFontWeight(b.bold ? 'bold' : 'normal');
+      .setWrap(true).setFontColor(NAVY).setFontWeight(b.bold ? 'bold' : 'normal');
     sh.getRange(r, 2).setValue(b.tekst);
     return r + 1;
   }
 
   if (b.tip === 'tabela') {
-    sh.getRange(r, 2).setBackground(BOJA).setFontColor('#FFFFFF').setFontWeight('bold')
+    sh.getRange(r, 2).setBackground(NAVY_LIGHT).setFontColor(CREAM).setFontWeight('bold')
       .setValue(b.naslov[0]);
-    sh.getRange(r, 3).setBackground(BOJA).setFontColor('#FFFFFF').setFontWeight('bold')
+    sh.getRange(r, 3).setBackground(NAVY_LIGHT).setFontColor(CREAM).setFontWeight('bold')
       .setValue(b.naslov[1]);
-    sh.setRowHeight(r, 24);
+    sh.setRowHeight(r, 26);
     r++;
     b.redovi.forEach(function (red, i) {
       sh.getRange(r, 2).setValue(red[0]).setFontWeight('bold').setHorizontalAlignment('center');
       sh.getRange(r, 3).setValue(red[1]).setWrap(true);
       sh.getRange(r, 2, 1, 2)
-        .setBackground(i % 2 === 0 ? '#FFFFFF' : '#F7F8FA')
-        .setBorder(null, null, true, null, null, null, '#E3E6EA', SpreadsheetApp.BorderStyle.SOLID);
+        .setBackground(i % 2 === 0 ? WHITE : CREAM).setFontColor(NAVY)
+        .setBorder(null, null, true, null, null, null, LINE, SpreadsheetApp.BorderStyle.SOLID);
       r++;
     });
     return r;
   }
 
   if (b.tip === 'status') {
+    var boja = b.boja || NAVY;
     sh.getRange(r, 2).setValue(b.tekst)
-      .setBackground(b.bg).setFontColor(b.boja).setFontWeight('bold')
+      .setBackground(b.bg || WHITE).setFontColor(boja).setFontWeight('bold')
       .setHorizontalAlignment('center')
-      .setBorder(true, true, true, true, null, null, b.boja, SpreadsheetApp.BorderStyle.SOLID);
-    sh.getRange(r, 3).setValue(b.opis).setWrap(true).setVerticalAlignment('middle');
-    sh.setRowHeight(r, 26);
+      .setBorder(true, true, true, true, null, null, b.ivica || boja, SpreadsheetApp.BorderStyle.SOLID);
+    sh.getRange(r, 3).setValue(b.opis).setWrap(true).setVerticalAlignment('middle').setFontColor(NAVY);
+    sh.setRowHeight(r, 28);
     return r + 1;
   }
 
   /* razmak */
   sh.setRowHeight(r, 10);
   return r + 1;
+}
+
+/* Naslov lista: Playfair Display (Design.md 9.6), podrazumevano navy. */
+function naslovLista(opseg, boja, velicina) {
+  opseg.setFontSize(velicina || 18).setFontWeight('bold').setFontColor(boja || NAVY);
+  try { opseg.setFontFamily(FONT_NASLOV); } catch (err) { /* font nije kritican */ }
+  return opseg;
+}
+
+/* ============================================================
+   FEEDBACK (17.10.2026)
+   Jedna kartica odmah posle Uputstva, umesto pitanja ispod svakog
+   treninga. Red = pitanje, pored njega JEDNO polje za odgovor (nema
+   kolone po nedelji): klijent prepise stari odgovor najnovijim. Sva
+   pitanja su neobavezna (osim kad trener posebno kaze). Trener svake
+   nedelje pregleda i po potrebi menja plan.
+
+   Sadrzaj je odvojen od izgleda kao i kod Uputstva: za izmenu
+   fiksnih pitanja menja se SAMO sadrzajFeedbacka(). Pitanja koja
+   trener doda po treningu u dizajneru idu ispod (dodatnaPitanja). Pitanje sa
+   obavezno: true dobija oznaku "(obavezno)" i podebljan tekst.
+   ============================================================ */
+
+function sadrzajFeedbacka(musko) {
+  function g(m, z) { return musko ? m : z; }
+  return [
+    { grupa: 'Trening', pitanja: [
+      { tekst: 'Kako si se ' + g('osećao', 'osećala') + ' na treninzima? (energija, snaga, motivacija)' },
+      { tekst: 'Da li si ' + g('imao', 'imala') + ' bolove ili neprijatnost? Gde i pri kojoj vežbi?' },
+      { tekst: 'Koliko si ' + g('uživao', 'uživala') + ' u treninzima (1 do 10) i zašto?' },
+      { tekst: 'Koja vežba ti je bila najbolja, a koja najteža ili nejasna?' }
+    ] },
+    { grupa: 'Ishrana', pitanja: [
+      { tekst: 'Da li imaš napomenu o nekom obroku posebno? (koji obrok i šta)' },
+      { tekst: 'Šta ti se najviše svidelo kod plana ishrane?' },
+      { tekst: 'Šta ti se nije svidelo ili ti je bilo teško da ispoštuješ?' },
+      { tekst: 'Da li želiš da nešto ubacim? (namirnica, jelo, obrok)' },
+      { tekst: 'Kako su ti bili glad, sitost i varenje tokom dana?' }
+    ] },
+    { grupa: 'Saradnja i utisci', pitanja: [
+      { tekst: 'Napomene treneru (šta treba da znam pre sledeće nedelje)' },
+      { tekst: 'Pohvale: šta ti se sviđa u mom pristupu i načinu rada?' },
+      { tekst: 'Konstruktivna kritika: šta bih mogao da radim bolje?' },
+      { tekst: 'Dodatni komentari i utisci' }
+    ] }
+  ];
+}
+
+/* Pitanja koja trener doda u dizajneru (treninzi[].feedback) - nadovezuju
+   se ISPOD fiksnih, jedna grupa po treningu koji ih ima. Prazna i ponovljena
+   pitanja se preskacu. */
+function dodatnaPitanja(plan) {
+  var vidjeno = {};
+  var grupe = [];
+  (plan.treninzi || []).forEach(function (t, i) {
+    var pitanja = [];
+    (t.feedback || []).forEach(function (f) {
+      var tekst = String(f == null ? '' : f).trim();
+      if (!tekst || vidjeno[tekst]) return;
+      vidjeno[tekst] = true;
+      pitanja.push({ tekst: tekst });
+    });
+    if (pitanja.length) {
+      var naziv = String(t.naziv || '').trim() || ('Trening ' + (i + 1));
+      grupe.push({ grupa: naziv + ' - pitanja za tvoj plan', pitanja: pitanja });
+    }
+  });
+  return grupe;
+}
+
+function napraviFeedback(ss, plan) {
+  var musko = jeMusko(plan);
+
+  /* odmah posle Uputstva, pre svih nedelja */
+  var sh = ss.insertSheet('Feedback', ss.getSheetByName('Uputstvo') ? 1 : 0);
+  sh.setHiddenGridlines(true);
+  fontovi(sh);
+
+  sh.setColumnWidth(1, 10);
+  sh.setColumnWidth(2, 340);
+  sh.setColumnWidth(3, 520);
+
+  /* naslov (navy) i podnaslov */
+  sh.getRange(1, 1, 1, 3).merge().setBackground(NAVY).setVerticalAlignment('middle');
+  naslovLista(sh.getRange(1, 1).setValue('Feedback'), CREAM, 22);
+  sh.setRowHeight(1, 52);
+  sh.getRange(2, 1, 1, 3).merge().setBackground(NAVY).setFontColor(GOLD_LIGHT)
+    .setFontSize(10.5).setWrap(true).setVerticalAlignment('middle');
+  sh.getRange(2, 1).setValue(
+    'Kad imaš nešto novo, obriši stari odgovor i upiši najnoviji. Najbolje do kraja nedelje. ' +
+    'Sva pitanja su neobavezna, osim ako ti posebno kažem da nešto popuniš.');
+  sh.setRowHeight(2, 44);
+  sh.getRange(2, 1, 1, 3)
+    .setBorder(null, null, true, null, null, null, GOLD, SpreadsheetApp.BorderStyle.SOLID_MEDIUM);
+
+  var r = 4;
+  var upis = [];   // polja za odgovore - ostaju otkljucana
+  sadrzajFeedbacka(musko).concat(dodatnaPitanja(plan)).forEach(function (grupa) {
+    /* zaglavlje grupe: navy-light traka, krem tekst; zlatni akcenat levo */
+    sh.getRange(r, 1).setBackground(GOLD);
+    sh.getRange(r, 2, 1, 2).merge().setBackground(NAVY_LIGHT).setFontColor(CREAM)
+      .setFontWeight('bold').setFontSize(12).setVerticalAlignment('middle');
+    sh.getRange(r, 2).setValue(grupa.grupa);
+    sh.setRowHeight(r, 30);
+    r++;
+
+    var prvi = r;
+    grupa.pitanja.forEach(function (p) {
+      sh.getRange(r, 2).setValue(p.tekst + (p.obavezno ? ' (obavezno)' : ''))
+        .setFontWeight(p.obavezno ? 'bold' : 'normal');
+      sh.setRowHeight(r, 56);
+      r++;
+    });
+    var br = r - prvi;
+    sh.getRange(prvi, 2, br, 1).setBackground(CREAM).setFontColor(NAVY)
+      .setWrap(true).setVerticalAlignment('top');
+    var odgovori = sh.getRange(prvi, 3, br, 1);
+    odgovori.setBackground(WHITE).setFontColor(NAVY).setWrap(true).setVerticalAlignment('top')
+      .setBorder(true, true, true, true, true, true, LINE, SpreadsheetApp.BorderStyle.SOLID);
+    upis.push(odgovori);
+    r++;   // razmak izmedju grupa
+  });
+
+  /* upozorenje ako dira pitanja (ne blokira, samo pita) */
+  try {
+    var z = sh.protect().setDescription('Pitanja - ne menjati');
+    z.setUnprotectedRanges(upis);
+    z.setWarningOnly(true);
+  } catch (err) { /* ako naloga nema prava, preskoci */ }
+
+  return sh;
 }
 
 /* ============================================================
@@ -972,6 +1029,18 @@ function folderPoImenu(roditelj, ime) {
   return it.hasNext() ? it.next() : roditelj.createFolder(ime);
 }
 
+/* Tabela napravljena pre preimenovanja (DPX Klijenti / <ime> / DPX - ...).
+   Samo trazi, nikad ne pravi foldere pod starim imenom. */
+function staraTabela(ime, oznaka) {
+  var k = DriveApp.getRootFolder().getFoldersByName(STARI_FOLDER);
+  if (!k.hasNext()) return null;
+  var f = k.next().getFoldersByName(ime);
+  if (!f.hasNext()) return null;
+  var folder = f.next();
+  var naziv = STARI_PREFIKS + ime + ' - Trening - ' + oznaka;
+  var fajlovi = folder.getFilesByName(naziv);
+  return fajlovi.hasNext() ? { folder: folder, naziv: naziv, fajlovi: fajlovi } : null;
+}
 /* Datum plana ("15.08.2026") -> Date, ili danas ako fali/ne parsira se. */
 function parseDatum(datumStr) {
   var d = new Date();
@@ -995,24 +1064,38 @@ function mesecOznaka(plan) {
 
 /* ---------- stranica koja se prikaze posle pravljenja ---------- */
 
+/* kanonska kruna (Routine King Design.md 2.1) - doslovno, bez izmena */
+var KRUNA_SVG =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 91.41 91.09" fill="currentColor" aria-hidden="true">' +
+  '<path d="M91.41 91.09L91.41 73.91L0 73.91L0 91.09L91.41 91.09Z"/>' +
+  '<path d="M59.68 66.03L74.24 66.03L91.41 66.03C91.41 23.13 91.41 16.97 91.41 0L72.74 18.66C72.85 18.82 72.94 18.96 73.05 19.12C77.59 24.08 80.64 30.16 81.86 36.73C82.52 40.35 81.55 44.07 79.2 46.9C76.84 49.73 73.35 51.38 69.68 51.38L69.67 51.38C65.2 51.38 61.27 48.42 60.03 44.13C58.79 39.84 60.54 35.25 64.32 32.86C65.48 32.13 66.73 31.51 68.05 31.03L45.7 11.66L23.35 31.03C24.67 31.51 25.92 32.13 27.08 32.86C30.86 35.25 32.61 39.84 31.37 44.13C30.13 48.42 26.2 51.38 21.73 51.38L21.72 51.38C18.05 51.38 14.56 49.73 12.2 46.9C9.85 44.07 8.88 40.35 9.55 36.73C10.76 30.16 13.81 24.08 18.35 19.12C18.46 18.96 18.55 18.82 18.66 18.66L0 0C0 16.97 0 23.13 0 66.03L17.16 66.03L31.73 66.03L59.68 66.03Z"/>' +
+  '</svg>';
+
 function omot(telo) {
   return '<!doctype html><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1">' +
+    '<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&family=Inter:wght@400;500&display=swap" rel="stylesheet">' +
     '<style>' +
-    'body{font-family:Segoe UI,system-ui,Arial,sans-serif;margin:0;padding:44px 32px;' +
-    'background:#f7f8fa;color:#14161a;}' +
-    '.k{max-width:640px;margin:0 auto;background:#fff;border-radius:10px;' +
-    'padding:32px 34px;box-shadow:0 1px 3px rgba(0,0,0,.1),0 10px 34px rgba(0,0,0,.08);}' +
-    'h1{margin:0 0 6px;font-size:22px;color:' + BOJA + ';}' +
-    '.p{font-size:14px;line-height:1.6;color:#3d434d;}' +
-    '.link{display:block;margin:18px 0;padding:13px 16px;background:' + BOJA_SOFT + ';' +
-    'border:1px solid ' + BOJA_LINE + ';border-radius:8px;word-break:break-all;' +
-    'font-size:13px;color:' + BOJA + ';text-decoration:none;font-weight:600;}' +
-    '.b{display:inline-block;margin-top:6px;background:' + BOJA + ';color:#fff;' +
-    'padding:11px 20px;border-radius:7px;text-decoration:none;font-size:14px;font-weight:600;}' +
-    '.s{font-size:12.5px;color:#767e8b;margin-top:20px;line-height:1.6;}' +
-    'pre{background:#fdecea;border:1px solid #f2c4bc;border-radius:7px;padding:12px;' +
-    'font-size:12px;white-space:pre-wrap;color:#8a2617;}' +
-    '</style><div class="k">' + telo + '</div>';
+    'body{font-family:Inter,"Helvetica Neue",Arial,sans-serif;margin:0;padding:48px 16px;' +
+    'background:' + CREAM + ';color:' + NAVY + ';}' +
+    '.top{max-width:640px;margin:0 auto;background:' + NAVY + ';border-radius:12px 12px 0 0;' +
+    'padding:24px 32px;text-align:center;color:' + GOLD + ';}' +
+    '.top svg{width:40px;height:auto;display:block;margin:0 auto;}' +
+    '.k{max-width:640px;margin:0 auto;background:' + WHITE + ';border:1px solid ' + LINE + ';' +
+    'border-top:0;border-radius:0 0 12px 12px;padding:32px;box-sizing:border-box;}' +
+    'h1{margin:0 0 8px;font-family:"Playfair Display",Georgia,serif;font-weight:800;font-size:28px;color:' + NAVY + ';}' +
+    'b{font-weight:500;}' +
+    '.p{font-size:15px;line-height:1.6;color:' + INK_SOFT + ';}' +
+    '.link{display:block;margin:18px 0;padding:12px 16px;background:' + CREAM + ';' +
+    'border:1px solid ' + LINE + ';border-radius:8px;word-break:break-all;' +
+    'font-size:13px;color:' + NAVY_LIGHT + ';text-decoration:none;font-weight:500;}' +
+    '.b{display:inline-block;margin-top:8px;background:' + NAVY + ';color:' + CREAM + ';' +
+    'padding:12px 24px;border-radius:8px;text-decoration:none;font-size:15px;font-weight:500;}' +
+    '.s{font-size:13px;color:' + INK_SOFT + ';margin-top:20px;line-height:1.6;}' +
+    '.s a{color:' + NAVY_LIGHT + ';}' +
+    'pre{background:' + CREAM + ';border:1px solid ' + DANGER + ';border-radius:8px;padding:12px;' +
+    'font-size:12px;white-space:pre-wrap;color:' + DANGER + ';}' +
+    '</style><div class="top">' + KRUNA_SVG + '</div><div class="k">' + telo + '</div>';
 }
 
 function stranica(ime, url, folderUrl, greska, pol, vecPostojala) {

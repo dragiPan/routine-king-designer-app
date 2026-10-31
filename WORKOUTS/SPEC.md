@@ -1,4 +1,4 @@
-# DPX · Format plana treninga
+# Routine King · Format plana treninga
 
 Ovaj fajl opisuje **u kom obliku dizajner očekuje gotov plan treninga**.
 
@@ -34,7 +34,7 @@ da se menja** u dokumentu - uvoz je polazna tačka, nije konačna reč.
     "split": "Full Body",
     "frekvencija": "3x nedeljno",
     "model": "Dupla progresija",
-    "trajanjeBloka": "8-12 nedelja",
+    "trajanjeBloka": "8 nedelja",
     "trajanjeTreninga": "60-75 min",
     "kardio": "Ciljani broj koraka dnevno, bez trčanja",
     "napomena": "Nikad dva treninga zaredom."
@@ -93,7 +93,8 @@ da se menja** u dokumentu - uvoz je polazna tačka, nije konačna reč.
   ],
   "napomene": [
     "Ako te nešto boli, preskoči tu vežbu i javi mi."
-  ]
+  ],
+  "nedelja": 8
 }
 ```
 
@@ -104,6 +105,8 @@ da se menja** u dokumentu - uvoz je polazna tačka, nije konačna reč.
 | `klijent.ime` | preporučeno | ide u zaglavlje PDF-a |
 | `klijent.datum` | ne | ako je prazno, zaglavlje ga preskoči |
 | `parametri.*` | ne | popunjava tabelu "Parametri programa" |
+| `parametri.trajanjeBloka` | **da** | tačan broj nedelja, npr. `"8 nedelja"`. **Jedini izvor broja nedeljnih kartica u Google tabeli** - dizajner uzima broj iz ovog polja (raspon `"8-12"` = gornja granica, 12). Trener ga menja u dizajneru u tabeli Parametri programa |
+| `nedelja` | **da** | isti broj kao čist broj (`8`); koristi se samo ako u `trajanjeBloka` nema broja. Pri izvozu JSON-a dizajner ga sam usklađuje sa `trajanjeBloka` |
 | `raspored[]` | ne | ako izostane, dobiješ podrazumevanu nedelju |
 | `treninzi[].naziv` | **da** | mora da se poklapa sa `raspored[].trening` |
 | `vezbe[].naziv` | **da** | po njemu se traži vežba u biblioteci |
@@ -133,9 +136,9 @@ može ručno da se pregazi - upravo zato ne može da se raziđe sa stvarnim plan
 **Ne popunjavaj `serije[].kg` ni `serije[].odradjeno`.**
 
 Te vrednosti klijentkinja upisuje uživo u Google tabeli koju dizajner sam
-generiše iz istog JSON-a (19.08.2026) - u samom PDF-u tih kolona nema. Kolona
-**Status** u toj tabeli sama računa šta ide sledeće, iz prve serije svake
-vežbe - nema posebnog trenerskog kalkulatora u dizajneru za to.
+generiše iz istog JSON-a (19.08.2026) - u samom PDF-u tih kolona nema. Tabela
+NE računa šta ide sledeće: kako klijent napreduje objašnjava se u
+`pravilaProgresije` (i `primerProgresije`), koji idu u PDF.
 
 ---
 
@@ -151,7 +154,7 @@ VISINA/TEZINA: 168 cm / 64 kg
 CILJ: Redukcija uz očuvanje mišićne mase.
 STAŽ: Povratnica posle 5 godina pauze.
 NAPOMENE: Artritis kukova, bez skokova.
-PARAMETRI: Full Body | 3x nedeljno | Dupla progresija | 8-12 nedelja | 60-75 min | koraci dnevno
+PARAMETRI: Full Body | 3x nedeljno | Dupla progresija | 8 nedelja | 60-75 min | koraci dnevno
 
 RASPORED:
 - Ponedeljak | TRENING 1 | Full Body A | prvi trening u nedelji
@@ -243,7 +246,8 @@ Kad ti tražim plan treninga, vrati mi ga kao JSON u tačno ovom obliku:
       } ],
       "feedback": [ "pitanje", ... ]
   } ],
-  "pravilaProgresije": [ ... ], "legenda": [ { "pojam", "opis" } ], "napomene": [ ... ]
+  "pravilaProgresije": [ ... ], "legenda": [ { "pojam", "opis" } ], "napomene": [ ... ],
+  "nedelja": 8
 }
 
 Pravila:
@@ -260,14 +264,19 @@ Pravila:
 - "udeo" je 1 kad vežba puni grupu u celosti, 0.5 kad je puni upola
   (npr. rumunsko mrtvo: gluteus 1, zadnja loža 0.5).
 - Ne šalji tabelu volumena, ona se računa automatski.
+- Broj nedelja piši na dva mesta i neka se slažu: "trajanjeBloka": "8 nedelja"
+  i "nedelja": 8. Iz tog broja se pravi isto toliko kartica u Google tabeli.
+  Jedan tačan broj, ne raspon ("8-12 nedelja" = 12 kartica). 1 do 20.
 - Broj serija i cilj RPE se RAZLIKUJU po vežbi - nije uvek 2 serije.
   Vežba "do otkaza" (npr. abdukcija, trbušnjaci) ide sa 1 serijom i
   RPE ciljem tipa "10, do otkaza".
 - Svaka vežba treba "zamena" (šta ako je mašina zauzeta) i bar 3 koraka
   u "izvedba" - pune rečenice s kontekstom (zašto, na šta da pazi), ne
   telegrafski stil.
-- "feedback" pitanja se NE štampaju u PDF-u; klijent ih vidi tek u Google
-  tabeli (blok ispod treninga) i neobavezno odgovara u koloni Napomena.
+- "feedback" pitanja se NE štampaju u PDF-u; u Google tabeli se dodaju
+  ispod fiksnih pitanja na kartici Feedback (grupa po treningu) i klijent
+  neobavezno odgovara (jedno polje, upisuje najnoviji odgovor). Fiksna opšta pitanja (osećaj, bolovi,
+  uživanje, ishrana, pohvale, kritika...) već postoje - ne ponavljaj ih.
   Prazan niz je dozvoljen. Pitanja PRILAGODI konkretnom klijentu, na osnovu njegovih
   napomena/ograničenja (npr. ako klijent ima bolove u kolenu, dodaj
   pitanje baš o tome) - ne šalji uvek ista 2 generička pitanja.

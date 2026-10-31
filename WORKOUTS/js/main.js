@@ -551,12 +551,12 @@
         'u dokumentu.</div>';
     } else {
       h += '<div class="note"><span class="lbl">Napraviće se</span>' +
-        '<b>DPX - ' + UI.esc(ime) + ' - Trening - ' + oznakaBloka() + '</b><br>' +
+        '<b>Routine King - ' + UI.esc(ime) + ' - Trening - ' + oznakaBloka() + '</b><br>' +
         plan.treninzi.length + ' treninga &nbsp;·&nbsp; ' + brV + ' vežbi &nbsp;·&nbsp; ' +
-        brS + ' serija &nbsp;·&nbsp; ' + (plan.nedelja || 8) + ' nedelja<br>' +
+        brS + ' serija &nbsp;·&nbsp; ' + IO.brojNedelja(plan) + ' nedelja <span class="fine">(iz polja Trajanje bloka)</span><br>' +
         'Tabela za: <b>' + (IO.polMuski(plan) ? 'muškarca (bez kolone Ciklus)' : 'ženu (sa kolonom Ciklus)') +
         '</b> <span class="fine">(čita se iz polja Pol / godine: M = muško, Ž = žensko)</span><br>' +
-        '<span class="fine">Ide u: Moj disk / DPX Klijenti / ' + UI.esc(ime) + ' /</span>' +
+        '<span class="fine">Ide u: Moj disk / Routine King Klijenti / ' + UI.esc(ime) + ' /</span>' +
         '</div>';
     }
 
@@ -743,7 +743,7 @@
 
     if (t.hasAttribute('data-sh-proveri')) {
       window.open(IO.adresaSkripta(), '_blank');
-      toast('Ako u novom tabu piše „DPX veza radi", sve je u redu');
+      toast('Ako u novom tabu piše „Routine King veza radi", sve je u redu');
       return;
     }
 

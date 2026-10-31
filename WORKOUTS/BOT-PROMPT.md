@@ -1,7 +1,7 @@
-# DPX - kako izvoziš gotov plan treninga
+# Routine King - kako izvoziš gotov plan treninga
 
 Ovaj dokument je namenjen TEBI, botu koji piše sadržaj plana treninga za
-DPXFITNES klijente. Kad završiš plan, MORAŠ da ga vratiš u tačno ovom
+Routine King klijente. Kad završiš plan, MORAŠ da ga vratiš u tačno ovom
 JSON obliku, da bi trener mogao direktno da ga uveze u svoj dizajner
 (dugme "Uvoz"), bez ručnog prekucavanja.
 
@@ -27,7 +27,7 @@ Ne treba ti pristup nijednom drugom fajlu - ovaj dokument je samodovoljan.
     "split": "Full Body",
     "frekvencija": "3x nedeljno",
     "model": "Dupla progresija",
-    "trajanjeBloka": "8-12 nedelja",
+    "trajanjeBloka": "8 nedelja",
     "trajanjeTreninga": "60-75 min",
     "kardio": "Ciljani broj koraka dnevno, bez trčanja",
     "napomena": "Nikad dva treninga zaredom."
@@ -110,7 +110,8 @@ Ne treba ti pristup nijednom drugom fajlu - ovaj dokument je samodovoljan.
   ],
   "napomene": [
     "Ako te nešto boli, preskoči tu vežbu i javi mi odmah, ne čekaj nedeljni update."
-  ]
+  ],
+  "nedelja": 8
 }
 ```
 
@@ -121,6 +122,8 @@ Ne treba ti pristup nijednom drugom fajlu - ovaj dokument je samodovoljan.
 | `klijent.ime` | preporučeno | ide u zaglavlje PDF-a |
 | `klijent.datum` | ne | ako je prazno, zaglavlje ga preskoči |
 | `parametri.*` | ne | popunjava tabelu "Parametri programa" |
+| `parametri.trajanjeBloka` | **da** | trajanje bloka sa TAČNIM brojem nedelja, npr. `"8 nedelja"`. Iz ovog broja dizajner pravi isto toliko kartica "Nedelja 1, 2..." u Google tabeli - vidi pravilo 12 |
+| `nedelja` | **da** | isti broj kao u `trajanjeBloka`, kao čist broj (npr. `8`) |
 | `raspored[]` | ne | ako izostane, dobija se podrazumevana nedelja |
 | `treninzi[].naziv` | **da** | mora da se poklapa sa `raspored[].trening` |
 | `vezbe[].naziv` | **da** | po njemu se traži vežba u biblioteci trenera |
@@ -148,7 +151,7 @@ Ne treba ti pristup nijednom drugom fajlu - ovaj dokument je samodovoljan.
 
 5. **`izvedba` i `zamena` pišeš punim rečenicama s kontekstom** - zašto se to radi, na šta da pazi, šta uraditi ako se javi bol. Ne telegrafski stil tipa "stopala u širini kukova" bez ostatka objašnjenja.
 
-6. **`feedback` pitanja prilagodi konkretnom klijentu** (ovo su pitanja koja klijent NEOBAVEZNO popunjava u Google tabeli, u koloni Napomena, ispod treninga - ne ulaze u PDF; može i prazan niz ako nema šta posebno da se pita), na osnovu njegovih `napomene`/ograničenja iz `klijent` objekta. Ako klijent ima pomenute bolove u kolenu, dodaj pitanje baš o tome umesto generičkog spiska. Ne šalji uvek ista 2-3 pitanja za svakog klijenta.
+6. **`feedback` pitanja prilagodi konkretnom klijentu** (ne ulaze u PDF; u Google tabeli se dodaju ISPOD fiksnih pitanja na kartici Feedback, kao grupa za taj trening, i klijent na njih neobavezno odgovara (jedno polje po pitanju, upisuje najnoviji odgovor). Kartica Feedback u Google tabeli već ima FIKSNA opšta pitanja (osećaj na treningu, bolovi, uživanje, najbolja/najteža vežba, obroci, šta se svidelo/nije, želje za ishranu, glad i varenje, napomene treneru, pohvale, kritika, dodatni komentari) - ta NE ponavljaj, šalji samo ono što je specifično za ovog klijenta i trening; može i prazan niz ako nema šta posebno da se pita), na osnovu njegovih `napomene`/ograničenja iz `klijent` objekta. Ako klijent ima pomenute bolove u kolenu, dodaj pitanje baš o tome umesto generičkog spiska. Ne šalji uvek ista 2-3 pitanja za svakog klijenta.
 
 7. **Ne šalji tabelu nedeljnog volumena** - dizajner je računa sam iz `vezbe[].grupe` i `vezbe[].serije`, i namerno se ne može ručno pregaziti (upravo zato što se ručno održavana tabela u prošlosti razišla sa stvarnim planom).
 
@@ -160,7 +163,9 @@ Ne treba ti pristup nijednom drugom fajlu - ovaj dokument je samodovoljan.
 
 11. **Lice/obraćanje: prvo lice za trenera, drugo lice direktno za klijentkinju.** Kad rečenica pominje tebe (trenera), piši u prvom licu - "javi mi", ne "javi treneru". Kad se rečenica obraća klijentkinji, obraćaj joj se direktno u drugom licu - "javi", "preskoči", "uradi", ne bezlično/treće lice ("klijentkinja treba da..."). Ovo važi za `napomene`, `zamena`, `komentar`, `parametri.napomena` i sva slična polja koja klijentkinja čita u gotovom PDF-u.
 
-12. **Vrati SAMO JSON**, bez teksta pre ili posle njega, bez markdown ograde ako te eksplicitno ne traže za nju.
+12. **Broj nedelja upisuješ na DVA mesta, i oba moraju da se slažu:** `parametri.trajanjeBloka` kao tekst (`"8 nedelja"`) i `nedelja` na vrhu JSON-a kao čist broj (`8`). Dizajner čita broj iz `trajanjeBloka` (to polje trener vidi i menja) i po njemu pravi toliko nedeljnih kartica u Google tabeli; `nedelja` je rezerva ako u `trajanjeBloka` nema broja. Upiši JEDAN tačan broj, ne raspon: `"8-12 nedelja"` bi napravio 12 kartica (uzima se gornja granica). Ako se trajanje menja (npr. sa 12 na 8 nedelja), promeni OBA polja. Dozvoljeno je 1 do 20 nedelja.
+
+13. **Vrati SAMO JSON**, bez teksta pre ili posle njega, bez markdown ograde ako te eksplicitno ne traže za nju.
 
 ---
 

@@ -101,7 +101,7 @@ window.WS = (function () {
       primerProgresije: [],
       legenda: [],
       napomene: [],
-      nedelja: 12
+      nedelja: 8
     };
   }
 

@@ -1,4 +1,4 @@
-# DPX · Dizajner plana ishrane
+# Routine King · Dizajner plana ishrane
 
 Dupli klik na **`index.html`**. Otvara se u pregledaču koji ti je podrazumevan
 (na ovom računaru: Edge ili Brave - Chrome nije potreban). Nema instalacije, nema interneta,

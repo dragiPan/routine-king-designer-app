@@ -18,7 +18,7 @@ režimu i prijaviš se samo na taj nalog.
 1. Otvori **https://script.google.com**
 2. Klikni **Novi projekat** (New project)
 3. Gore levo klikni na naziv *Untitled project* i preimenuj u
-   **DPX - tabele za klijente**
+   **Routine King - tabele za klijente**
 
 ## 2. Nalepi kod
 
@@ -36,7 +36,7 @@ režimu i prijaviš se samo na taj nalog.
 
    | Polje | Vrednost |
    |---|---|
-   | Description | `DPX tabele` |
+   | Description | `Routine King tabele` |
    | Execute as | **Me (dpxfitnes@gmail.com)** |
    | Who has access | **Anyone** |
 
@@ -48,7 +48,7 @@ režimu i prijaviš se samo na taj nalog.
 5. Google će tražiti dozvolu:
    - **Authorize access** → izaberi `dpxfitnes@gmail.com`
    - Pisaće **„Google hasn't verified this app"** - to je normalno, ti si
-     autor. Klikni **Advanced** → **Go to DPX - tabele za klijente (unsafe)**
+     autor. Klikni **Advanced** → **Go to Routine King - tabele za klijente (unsafe)**
    - **Allow**
 6. Kopiraj **Web app URL**. Izgleda ovako:
 
@@ -58,7 +58,7 @@ režimu i prijaviš se samo na taj nalog.
 
 ## 4. Proveri da radi
 
-Otvori tu adresu u pregledaču. Treba da piše **„DPX veza radi"**.
+Otvori tu adresu u pregledaču. Treba da piše **„Routine King veza radi"**.
 Ako piše nešto drugo, vrati se na korak 3.
 
 ## 5. Unesi adresu u dizajner
@@ -83,15 +83,19 @@ Pamti se u pregledaču, unosi se samo jednom.
 Tabela ide u:
 
 ```
-Moj disk /  DPX Klijenti /  <Ime klijenta> /  DPX - <Ime> - Trening - 2026-08
+Moj disk /  Routine King Klijenti /  <Ime klijenta> /  Routine King - <Ime> - Trening - 2026-08
 ```
+
+Tabele napravljene pre 17.10.2026 (folder `DPX Klijenti`, naziv `DPX - ...`) se i
+dalje pronalaze i osvežavaju; nova se pravi samo za nove klijente/blokove.
 
 Kartice u tabeli:
 
 | Kartica | Šta je |
 |---|---|
-| **Uputstvo** | objašnjenje za klijentkinju, na srpskom - RPE, Status, Ciklus |
-| **Nedelja 1…N** | jedna kartica po nedelji bloka; ispod poslednje vežbe svakog treninga ide i **Feedback posle treninga** (19.08.2026 - odgovori se više ne pišu u fiksni PDF, upisuju se ovde, kurzivom su izdvojena pitanja; odgovaranje je neobavezno) |
+| **Uputstvo** | objašnjenje za klijentkinju, na srpskom - RPE, Ciklus, Merenja, Feedback |
+| **Feedback** | odmah posle Uputstva (17.10.2026): jedna kartica umesto pitanja ispod svakog treninga. Red = pitanje (trening, ishrana, saradnja i utisci), pored njega JEDNO polje za odgovor - nema kolona po nedeljama, klijent obriše stari odgovor i upiše najnoviji (najbolje do kraja nedelje). Sva pitanja su neobavezna. Fiksna pitanja se menjaju u `sadrzajFeedbacka()` u `Kod.gs` (`obavezno: true` označava obavezno pitanje); pitanja koja dodaš po treningu u dizajneru idu ispod njih, kao grupa za taj trening |
+| **Nedelja 1…N** | jedna kartica po nedelji bloka (vežbe, KG, Odrađeno, RPE, Napomena, Ciklus) |
 | **Merenja** | težina/koraci/san svaki dan; struk/kukovi jednom nedeljno, a dan bira klijentkinja (svi dani su otvoreni, nedelje se razlikuju naizmeničnim tonom) |
 | **Grafikoni** | merenja kroz vreme + napredak po vežbi (vidi niže) |
 | **Podaci** | skrivena, radna kartica - ne treba da je diraš |
@@ -118,44 +122,6 @@ menja, Google je pita „da li si sigurna".
 > Ako ti je važnije da ne može uopšte da dira plan, javi - onda tabela traži
 > prijavu, pa se zaključa kako treba.
 
-## Kolona Status
-
-Popunjava se sama, čim upiše **prvu seriju** vežbe - ostale serije se
-namerno ne gledaju, po tvom izričitom dogovoru (16.08.2026): prva serija je
-ta koja pokazuje da li je kilaža dobra, pa nema potrebe komplikovati.
-
-Logika je doterana 19.08.2026 (šest kategorija umesto tri), pošto je stara
-verzija davala pogrešan savet u dva slučaja koje si prijavio: kad RPE
-pređe 8 a klijentkinja nije stigla ni do donje granice ponavljanja
-(definitivno je preteško, ne "ponovi istu"), i kod serija "do otkaza"
-(cilj tu nije "jedno ponavljanje više", nego da otkaz padne u raspon).
-
-**Kad je cilj vežbe običan broj (npr. RPE 7, ne "do otkaza"):**
-
-| Kad (prva serija) | Piše |
-|---|---|
-| RPE preko 8, a nije stigla ni do donje granice ponavljanja | **Spusti kilažu** (crveno) |
-| RPE preko 8 | **Ponovi istu kilažu** (narandžasto) |
-| RPE preko CILJANOG RPE za tu vežbu (a nije preko 8) | **Smanji intenzitet** (žuto) |
-| na vrhu raspona | **Diži kilažu** (zeleno) |
-| inače | **Cilj X ponavljanja** (u brend boji) |
-
-**Kad je cilj vežbe "do otkaza"** (npr. `"10, do otkaza"` u Cilj RPE):
-
-| Kad (prva serija) | Piše |
-|---|---|
-| ispod donje granice ponavljanja | **Spusti kilažu** |
-| iznad gornje granice ponavljanja | **Diži kilažu** |
-| otkaz je pao unutar raspona | **Kilaža je dobra** (plavo) |
-
-Otvoriš tabelu i odmah vidiš na kojim vežbama ide teža kilaža, bez računanja.
-
-> Ovo je namerno drugačije od kalkulatora **progresija** u samom dizajneru
-> treninga - taj gleda sve serije koje mu ručno uneseš, kad sedneš da
-> pregledaš nedelju detaljnije. Tabela je za brz pregled, kalkulator je za
-> detaljan.
-
----
 
 ## Pol klijenta: muška i ženska tabela
 
@@ -165,16 +131,21 @@ Jedna skripta pravi obe verzije. Koja će biti, određuje se iz polja
 **Tabela za klijenta** piše za koga će se napraviti.
 
 Muška tabela je ista, samo što **nema Ciklus**: nema kućica, kolona Ciklus je
-sakrivena, nema ljubičaste linije u Grafikonima ni objašnjenja ciklusa u
+sakrivena, nema zlatne linije u Grafikonima ni objašnjenja ciklusa u
 Uputstvu, a sav tekst Uputstva je u muškom rodu (koristio, uradio, mogao...).
+
+## Kolona Status (izbačena 17.10.2026)
+
+Tabela više NE računa šta ide sledeće. Pravila progresije (kada dodaješ
+ponavljanje, kada dižeš kilažu) objašnjavaš klijentu u dizajneru treninga,
+u sekciji progresije, i ona idu u PDF.
 
 ## Kolona Ciklus
 
 Kućica pored svake vežbe - klijentkinja je čekira ako je tog dana trenirala
 u menstrualnom ciklusu. Kad je čekirana, **ceo red te vežbe** menja boju u
-ljubičastu (`#8B5CF6`), da se vizuelno izdvoji od ostatka nedelje. Status
-ćelija u tom redu i dalje pokazuje svoju boju (zeleno/žuto/roze) - ljubičasta
-prekriva samo ostatak reda, ne gasi informaciju o statusu.
+svetlo zlatnu (gold-light `#E4CF9F` iz palete brenda), da se vizuelno izdvoji od
+ostatka nedelje.
 
 Ništa u planu se time ne menja - ovo je samo obeležavanje, da bi se napredak
 pratio u istom kontekstu.
@@ -192,13 +163,13 @@ Ispod pet grafikona merenja je padajuća lista sa nazivima vežbi. Kad izabereš
 vežbu, dobijaš **jedan grafikon sa dve linije** - kilaža prve serije te vežbe
 kroz nedelje bloka:
 
-- **Crvena linija: van ciklusa** - samo nedelje kad kućica Ciklus nije bila
+- **Navy linija: van ciklusa** - samo nedelje kad kućica Ciklus nije bila
   čekirana.
-- **Ljubičasta linija: u ciklusu** - samo nedelje kad je kućica bila čekirana.
+- **Zlatna linija: u ciklusu** - samo nedelje kad je kućica bila čekirana.
 
 Svaka linija spaja samo svoje sopstvene tačke: nedelja koju vežba nije imala
 u tom kontekstu se preskače (ne pada na nulu). Ako Ciklus nikad nije obeležen
-(npr. klijent je muškarac), ljubičasta linija jednostavno ostaje prazna - nije
+(npr. klijent je muškarac), zlatna linija jednostavno ostaje prazna - nije
 greška, tako je zamišljeno.
 
 Padajuća lista i grafikon vuku podatke iz skrivene kartice **Podaci**,

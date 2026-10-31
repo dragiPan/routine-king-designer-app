@@ -1,9 +1,48 @@
 # Stanje projekta
 
-Poslednje ažuriranje: 19.08.2026. (Status logika doterana na 6 kategorija,
-Feedback posle treninga se seli u Google tabelu, KG/Odrađeno uklonjeni iz
-PDF-a, ispravljen bug sa preklapanjem podnožja pri štampi, pravilo o pauzi,
-štampa po delovima, deblje/primetnije linije u nedeljnoj tabeli)
+Poslednje ažuriranje: 17.10.2026. (Rebrending u Routine King po
+`Routine King Design.md`; Feedback u Google tabeli je sad jedna kartica)
+
+---
+
+## 17.10.2026 - Routine King dizajn (logika nepromenjena)
+
+- **Oba dizajnera:** paleta brenda (navy / navy-light / zlatna / krem, tokeni
+  `--rk-*` u `css/app.css`), Inter za tekst, Playfair Display 800 za naslove i
+  istaknute brojeve (Google Fonts; bez interneta pada na Georgia/Arial).
+  Navy zaglavlje dokumenta sa kanonskom krunom, „Routine King" i naslovom plana;
+  tabele sa navy-light zaglavljem i naizmeničnim belim/krem redovima. Podnožje
+  PDF-a: mala navy kruna + `@coach_dragi · ime · plan · datum`, broj strane desno.
+  Favicon i traka sa alatima sa krunom. Naslov fajla: „Routine King - Plan …".
+- **localStorage ključevi `dpx_*` namerno NISU preimenovani** - to bi obrisalo
+  sačuvane planove, šablone, biblioteke i klijente.
+- **Google tabela (`Kod.gs`):** iste boje i fontovi (Design.md 9.6); polja za
+  unos bela sa ivicom, zadate vrednosti krem; Ciklus red = gold-light, linija „u ciklusu"
+  u grafikonu = zlatna (ljubičasta nije u paleti). Folder `Routine King Klijenti`,
+  naziv `Routine King - <ime> - Trening - <blok>`; stare tabele (`DPX Klijenti`)
+  se i dalje pronalaze i osvežavaju, ne prave se duplikati.
+- **Feedback:** uklonjen blok ispod svakog treninga. Nova kartica **Feedback**
+  odmah posle Uputstva: red = pitanje (Trening / Ishrana / Saradnja i utisci),
+  JEDNO polje za odgovor (bez kolona po nedeljama - klijent prepiše stari
+  odgovor najnovijim), sve neobavezno; pitanja u `sadrzajFeedbacka()`
+  (`obavezno: true` za obavezno). Pitanja koja trener doda po treningu u
+  dizajneru (`treninzi[].feedback`) se nadovezuju ispod fiksnih, kao grupa
+  „<trening> - pitanja za tvoj plan" (prazna i ponovljena se preskaču);
+  BOT-PROMPT/SPEC kažu botu da ne ponavlja fiksna pitanja.
+  Važi samo za NOVE tabele (novi Deploy).
+- **Kolona Status izbačena iz tabele** (17.10.2026, odluka vlasnika: „menja se
+  dosta"). Nedelja ima 10 kolona (Ciklus poslednja), nema formule ni pravila
+  boja za Status, Uputstvo ga ne pominje. Pravila progresije stoje samo u
+  sekciji progresije u dizajneru treninga, koja se sad vidi i kad je prazna
+  (ne štampa se dok je prazna). Istorijski opis Status logike niže u ovom
+  fajlu više ne važi.
+- **Zaglavlje dokumenta (oba dizajnera):** kruna levo, pa „PLAN TRENINGA" /
+  „PLAN ISHRANE" velikim slovima u Inter fontu; bez natpisa Routine King i bez
+  imena klijenta (ime i datum su u Podacima o klijentu i u podnožju).
+  Uputstvo u tabeli počinje sa „👑 Routine King".
+- Brojevi ostaju u dosadašnjem formatu (decimalna tačka, npr. 50.4 g) -
+  odluka vlasnika 17.10.2026, ne prebacivati na zarez iz Design.md.
+- Trening PDF 17 strana (bilo 16), ishrana 19 (bilo 17) - krupniji naslovi.
 
 ---
 

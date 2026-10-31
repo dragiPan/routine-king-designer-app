@@ -120,6 +120,8 @@ window.IO = (function () {
 
   function izvoziPlan(plan) {
     var ime = (plan.klijent.ime || 'plan').replace(/[^\wčćžšđČĆŽŠĐ -]/g, '').trim() || 'plan';
+    /* nedelja uvek prati Trajanje bloka, da izvezeni JSON ne nosi staru vrednost */
+    plan.nedelja = brojNedelja(plan);
     preuzmi('plan-treninga-' + ime + '.json', JSON.stringify(plan, null, 2));
   }
 
@@ -524,6 +526,19 @@ window.IO = (function () {
     return /^(m(\s|\/|,|\.|$)|mu[sš]k|male|man\b)/.test(t);
   }
 
+  /* Broj nedelja (kartica) u Google tabeli. Jedini izvor je polje
+     "Trajanje bloka" u Parametrima - ono sto trener vidi i menja.
+     "8 nedelja" = 8; raspon "8-12 nedelja" = gornja granica (12), da
+     tabeli nikad ne fali nedelja. Ako u polju nema broja, ide stari
+     plan.nedelja (JSON od bota), pa 8. Granica 1-20 kao u Kod.gs. */
+  function brojNedelja(plan) {
+    var t = String((plan && plan.parametri && plan.parametri.trajanjeBloka) || '');
+    var brojevi = (t.match(/\d+/g) || []).map(Number).filter(function (x) { return x > 0; });
+    var w = brojevi.length ? Math.max.apply(null, brojevi) : Number(plan && plan.nedelja);
+    if (!(w > 0) || w > 20) w = 8;
+    return Math.round(w);
+  }
+
   function adresaSkripta() { return get(K_SKRIPT, ''); }
 
   function sacuvajAdresuSkripta(url) {
@@ -539,8 +554,13 @@ window.IO = (function () {
       klijent: { ime: (plan.klijent && plan.klijent.ime) || '',
                  datum: (plan.klijent && plan.klijent.datum) || '',
                  polGodine: (plan.klijent && plan.klijent.polGodine) || '' },
-      nedelja: plan.nedelja || 8,
+      nedelja: brojNedelja(plan),
       oznakaBloka: plan.oznakaBloka || '',
+      /* raspored ide da bi tabela dobila POSEBNU sekciju za svaki dan
+         treninga - i kad se isti trening radi vise puta nedeljno */
+      raspored: (plan.raspored || []).map(function (r) {
+        return { dan: r.dan || '', trening: r.trening || '' };
+      }),
       treninzi: (plan.treninzi || []).map(function (t) {
         return {
           naziv: t.naziv || '',
@@ -593,7 +613,7 @@ window.IO = (function () {
     klijenti: klijenti, sacuvajKlijenta: sacuvajKlijenta, obrisiKlijenta: obrisiKlijenta,
     izvoziPlan: izvoziPlan, preuzmi: preuzmi,
     adresaSkripta: adresaSkripta, sacuvajAdresuSkripta: sacuvajAdresuSkripta,
-    polMuski: polMuski, saziPlan: saziPlan,
+    polMuski: polMuski, brojNedelja: brojNedelja, saziPlan: saziPlan,
     posaljiUSheets: posaljiUSheets,
     izJson: izJson, izTeksta: izTeksta,
     danas: danas
