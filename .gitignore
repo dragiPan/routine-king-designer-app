@@ -15,3 +15,9 @@ _REFERENCA/slike/
 # Privremeni fajlovi koje prave skripte za proveru ispisa
 _proba-print.css
 _proba-slika.html
+
+# Klijenti: u git idu samo .md i .json fajlovi
+Clients/**
+!Clients/**/
+!Clients/**/*.md
+!Clients/**/*.json
