@@ -35,6 +35,8 @@ window.FOODS = [
   { id:'skyr',        naziv:'Skyr',                                grupa:'Mlečni',  p:11,  m:0.2, uh:4 },
   { id:'jogurt28',    naziv:'Jogurt 2.8% m.m.',                    grupa:'Mlečni',  p:3.3, m:2.8, uh:4.7 },
   { id:'mleko28',     naziv:'Mleko 2.8% m.m.',                     grupa:'Mlečni',  p:3.3, m:2.8, uh:4.7 },
+  { id:'mleko32',     naziv:'Mleko 3.2% m.m.',                     grupa:'Mlečni',  p:3.2, m:3.2, uh:4.5,
+    sin:['mleko 3,2% m.m.','punomasno mleko 3.2%'] },
   { id:'cottage',     naziv:'Cottage sir (4-5% m.m.)',             grupa:'Mlečni',  p:11,  m:4.3, uh:3.4 },
   { id:'gauda',       naziv:'Sir gauda, pun-masni',                grupa:'Mlečni',  p:25,  m:27,  uh:1.3 },
   { id:'mocarela',    naziv:'Mocarela',                            grupa:'Mlečni',  p:22,  m:22,  uh:2.2 },
