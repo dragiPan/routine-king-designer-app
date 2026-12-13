@@ -1,0 +1,68 @@
+plugins {
+    id 'com.android.application'
+}
+
+/* Dizajneri (DIETS, WORKOUTS) se NE kopiraju rucno u projekat:
+   pri svakom buildu se uzimaju iz glavnih foldera, pa aplikacija
+   uvek ima istu verziju kao dizajneri na racunaru. */
+def rkWebRoot = layout.buildDirectory.dir('rkweb').get().asFile
+
+tasks.register('rkKopirajWeb', Sync) {
+    into(new File(rkWebRoot, 'www'))
+    from('src/main/shell')
+    from('../../DIETS') {
+        into 'DIETS'
+        exclude '**/*.md', 'primer-plan.json'
+    }
+    from('../../WORKOUTS') {
+        into 'WORKOUTS'
+        exclude '**/*.md', 'primer-plan.json'
+    }
+}
+
+android {
+    namespace 'com.routineking.designer'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.routineking.designer'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+    }
+
+    /* Stalni kljuc u repou: svaka nova verzija se instalira PREKO stare
+       i ne brise sacuvane planove/klijente (localStorage). */
+    signingConfigs {
+        rk {
+            storeFile file('../keystore/routineking.jks')
+            storePassword 'routineking'
+            keyAlias 'routineking'
+            keyPassword 'routineking'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.rk
+        }
+        debug {
+            signingConfig signingConfigs.rk
+        }
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs += [rkWebRoot]
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+tasks.named('preBuild') { dependsOn 'rkKopirajWeb' }

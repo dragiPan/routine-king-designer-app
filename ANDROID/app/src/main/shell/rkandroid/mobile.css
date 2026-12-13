@@ -1,0 +1,41 @@
+/* Routine King - prilagodjenje za telefon (samo u Android aplikaciji).
+   Stampa/PDF se NE menja: sve je pod @media screen. */
+@media screen {
+  /* Alatna traka: jedan red koji se prevlaci levo-desno, umesto 4-5 redova */
+  .toolbar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  .toolbar::-webkit-scrollbar { display: none; }
+  .toolbar .brand { font-size: 17px; margin-right: 4px; }
+  .toolbar .spacer { flex: 0 0 8px; }
+  .toolbar .btn { padding: 9px 12px; font-size: 13px; flex: 0 0 auto; }
+  .toolbar .rk-home { text-decoration: none; font-size: 17px; line-height: 1; padding: 7px 11px; }
+
+  /* Dokument: zadrzava "papirni" raspored (tabele imaju dosta kolona),
+     pa se na uskom ekranu prevlaci levo-desno. Pinch-zoom radi. */
+  .desk {
+    padding: 10px 8px 140px;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .paper {
+    width: max(100%, 860px);
+    flex: 0 0 auto;
+    padding: 9mm;
+  }
+
+  /* Prozori (Uvoz, Klijenti, Sabloni...) preko celog ekrana */
+  .modal-bg { padding: 8px; align-items: stretch; }
+  .modal, .modal.wide { max-width: none; }
+  .modal textarea { font-size: 14px; }
+
+  /* veci ciljevi za prst */
+  input, select, textarea { font-size: 14px; }
+}

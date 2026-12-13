@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="rk_navy">#13213B</color>
+    <color name="rk_gold">#DEAE45</color>
+    <style name="RkTheme" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/rk_navy</item>
+        <item name="android:statusBarColor">@color/rk_navy</item>
+        <item name="android:navigationBarColor">@color/rk_navy</item>
+        <item name="android:colorAccent">@color/rk_gold</item>
+        <item name="android:colorPrimary">@color/rk_navy</item>
+    </style>
+</resources>
