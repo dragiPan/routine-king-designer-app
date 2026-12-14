@@ -1,0 +1,2089 @@
+{
+  "klijent": {
+    "ime": "Strahinja Pantić",
+    "datum": "22.11.2026",
+    "cilj": "Mršavljenje: 2700 kcal, 190 P / 70 M / 325 UH",
+    "napomene": "NE VOLI: paprika, paradajz (kečap i sos na pici su okej), kiselo (jogurt, kefir, kisela pavlaka), sardine i tunjevina, kuvani kupus, cvekla, cimet, pržena jaja i kajgana, sirov luk, dinja, sušeno voće. VOLI: piletinu, kačkavalj, krompir, šampinjone, karamelizovan luk, hrskavo slano, čokoladu, voće, kuvana jaja, grožđe, mandarine."
+  },
+  "ciljevi": {
+    "proteini": 190,
+    "masti": 70,
+    "uh": 325
+  },
+  "obroci": [
+    {
+      "naziv": "Obrok 1 (doručak)",
+      "vreme": "11:30-12:30",
+      "ciljP": 50,
+      "ciljM": 20,
+      "ciljUH": 95,
+      "napomena": "Zamena za pekarsko pecivo.",
+      "varijante": [
+        {
+          "naziv": "Burrito sa piletinom, pirinčem i kukuruzom",
+          "sastojci": [
+            {
+              "naziv": "tortilja pšenična, 25 cm",
+              "gramaza": 124,
+              "jedinica": "g",
+              "napomena": "2 komada od 25 cm (1 komad je oko 62 g, pakovanje od 6 komada je 370 g). Samo tortilje od 25 cm.",
+              "fiksno": true,
+              "per100": {
+                "p": 11.6,
+                "m": 7.4,
+                "uh": 49.7
+              }
+            },
+            {
+              "naziv": "pirinač, dugo zrno, beli",
+              "gramaza": 30,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 7.0,
+                "m": 0.7,
+                "uh": 78.0
+              }
+            },
+            {
+              "naziv": "pileća prsa, bez kože i kostiju",
+              "gramaza": 125,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 23.0,
+                "m": 1.5,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "kačkavalj, punomasni (oko 45% m.m. u s.m.), rendan",
+              "gramaza": 10,
+              "jedinica": "g",
+              "per100": {
+                "p": 23.4,
+                "m": 27.4,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "kukuruz šećerac iz konzerve, ocediti",
+              "gramaza": 50,
+              "jedinica": "g",
+              "per100": {
+                "p": 3.4,
+                "m": 1.2,
+                "uh": 18.8
+              }
+            },
+            {
+              "naziv": "pavlaka za kuvanje 10% m.m.",
+              "gramaza": 55,
+              "jedinica": "g",
+              "napomena": "ako nemaš 10%: može onaj iz dm-a kao zamena.",
+              "per100": {
+                "p": 2.2,
+                "m": 9.9,
+                "uh": 2.6
+              }
+            },
+            {
+              "naziv": "beli luk u prahu, so, biber, peršun (svež ili sušen)",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            }
+          ],
+          "priprema": [
+            "Pirinač isprati i kuvati u slanoj vodi (oko 70 ml vode) 12 do 15 minuta, dok ne upije vodu.",
+            "Pavlaku za kuvanje promešati sa belim lukom u prahu, solju, biberom i peršunom, pa ostaviti sos sa strane.",
+            "Tiganj podmazati kuvarskim sprejom ili tanko razmazati suncokretovo ulje maramicom.",
+            "Pileća prsa iseći na kockice, začiniti belim lukom u prahu, solju i biberom, pa pržiti 6 do 7 minuta na srednje jakoj vatri, dok ne budu potpuno pečena.",
+            "Pirinač, piletinu i oceđen kukuruz promešati.",
+            "Tiganj obrisati maramicom, pa svaku tortilju zagrejati 15 do 20 sekundi na suvom tiganju.",
+            "Obe tortilje premazati sosom, rasporediti fil na dva dela, posuti kačkavaljem i uviti u dva manja burrita.",
+            "Burrite zapeći na čistom, suvom tiganju 1 do 2 minuta sa svake strane, bez ulja, dok se kačkavalj ne istopi i tortilje ne zatvore."
+          ]
+        },
+        {
+          "naziv": "Pica na lepinji sa piletinom",
+          "sastojci": [
+            {
+              "naziv": "lepinja, pšenična",
+              "gramaza": 165,
+              "jedinica": "g",
+              "napomena": "1 komad (manja lepinja, oko 165 g)",
+              "fiksno": true,
+              "per100": {
+                "p": 9.1,
+                "m": 1.1,
+                "uh": 52.6
+              }
+            },
+            {
+              "naziv": "pileća prsa, bez kože i kostiju",
+              "gramaza": 110,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 23.0,
+                "m": 1.5,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "kačkavalj, punomasni (oko 45% m.m. u s.m.), rendan",
+              "gramaza": 30,
+              "jedinica": "g",
+              "per100": {
+                "p": 23.4,
+                "m": 27.4,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "šampinjoni, sveži",
+              "gramaza": 100,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 2.9,
+                "m": 0.6,
+                "uh": 3.3
+              }
+            },
+            {
+              "naziv": "crni luk",
+              "gramaza": 40,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 1.2,
+                "m": 0.0,
+                "uh": 6.4
+              }
+            },
+            {
+              "naziv": "paradajz sos",
+              "gramaza": 60,
+              "jedinica": "g",
+              "per100": {
+                "p": 0.8,
+                "m": 0.0,
+                "uh": 6.2
+              }
+            },
+            {
+              "naziv": "maslinovo ulje, ekstradevičansko",
+              "gramaza": 8,
+              "jedinica": "g",
+              "napomena": "preliti posle pečenja",
+              "per100": {
+                "p": 0.0,
+                "m": 100.0,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "beli luk u prahu, biber",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            },
+            {
+              "naziv": "origano, sušeni ili svež",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            }
+          ],
+          "priprema": [
+            "Tiganj podmazati kuvarskim sprejom ili tanko razmazati suncokretovo ulje maramicom.",
+            "Pileća prsa iseći na kockice, začiniti belim lukom u prahu i biberom, pa pržiti 5 do 6 minuta na srednje jakoj vatri, dok ne budu potpuno pečena.",
+            "Šampinjone iseći na kriške, crni luk na tanke polukolutove, pa dinstati 5 do 6 minuta na istom tiganju, dok ne porumene.",
+            "Lepinju preseći po sredini kao dve pice, poređati na pleh i obe polovine premazati paradajz sosom, pa posuti origanom.",
+            "Rasporediti piletinu, šampinjone i luk, pa posuti kačkavaljem.",
+            "Peći u rerni zagrejanoj na 200°C oko 10 do 12 minuta, dok se kačkavalj ne istopi i ivice ne postanu hrskave.",
+            "Posle pečenja preliti ekstradevičanskim maslinovim uljem."
+          ]
+        },
+        {
+          "naziv": "Njoki sa piletinom i šampinjonima u kremastom sosu",
+          "sastojci": [
+            {
+              "naziv": "njoki, gotovi, pakovani",
+              "gramaza": 150,
+              "jedinica": "g",
+              "per100": {
+                "p": 2.6,
+                "m": 0.1,
+                "uh": 39.0
+              }
+            },
+            {
+              "naziv": "pileća prsa, bez kože i kostiju",
+              "gramaza": 70,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 23.0,
+                "m": 1.5,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "šampinjoni, sveži",
+              "gramaza": 100,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 2.9,
+                "m": 0.6,
+                "uh": 3.3
+              }
+            },
+            {
+              "naziv": "pavlaka za kuvanje 10% m.m.",
+              "gramaza": 80,
+              "jedinica": "g",
+              "napomena": "ako nemaš 10%: pola mere pavlake 20% m.m. dopuniti vodom do iste mere",
+              "per100": {
+                "p": 2.2,
+                "m": 9.9,
+                "uh": 2.6
+              }
+            },
+            {
+              "naziv": "mleko 3,2% m.m.",
+              "gramaza": 250,
+              "jedinica": "ml",
+              "napomena": "uz doručak",
+              "fiksno": true,
+              "per100": {
+                "p": 3.2,
+                "m": 3.2,
+                "uh": 4.5
+              }
+            },
+            {
+              "naziv": "protein puding (npr. Stay Strong, Imlek, Zott ili drugi ukus koji voli)",
+              "gramaza": 200,
+              "jedinica": "g",
+              "napomena": "posle doručka",
+              "fiksno": true,
+              "per100": {
+                "p": 10.0,
+                "m": 1.1,
+                "uh": 5.5
+              }
+            },
+            {
+              "naziv": "beli luk u prahu, so, biber",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            },
+            {
+              "naziv": "peršun, svež ili sušen",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            }
+          ],
+          "priprema": [
+            "Tiganj podmazati kuvarskim sprejom ili tanko razmazati suncokretovo ulje maramicom.",
+            "Pileća prsa iseći na kockice od oko 1.5 cm, a šampinjone na kriške.",
+            "Piletinu staviti u tiganj, začiniti belim lukom u prahu, solju i biberom, pa pržiti 3 minuta na srednje jakoj vatri. Dodati šampinjone, promešati i pržiti još 5 do 6 minuta uz povremeno mešanje, dok piletina ne bude potpuno pečena, a šampinjoni ne puste vodu i porumene.",
+            "U međuvremenu, u loncu skuvati njoke u slanoj kipućoj vodi prema uputstvu na pakovanju (obično 2 do 3 minuta, dok ne isplivaju) i ocediti.",
+            "U isti tiganj sipati pavlaku za kuvanje i prokuvati 2 minuta.",
+            "Dodati oceđene njoke, promešati i posuti peršunom.",
+            "Uz doručak popiti čašu mleka od 250 ml, a posle pojesti puding."
+          ]
+        },
+        {
+          "naziv": "Dvaput pečen krompir sa piletinom i kačkavaljem",
+          "sastojci": [
+            {
+              "naziv": "krompir, beli, oljušten",
+              "gramaza": 510,
+              "jedinica": "g",
+              "napomena": "sirova mera, dva veća krompira",
+              "per100": {
+                "p": 2.0,
+                "m": 0.0,
+                "uh": 17.4
+              }
+            },
+            {
+              "naziv": "pileća prsa, bez kože i kostiju",
+              "gramaza": 130,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 23.0,
+                "m": 1.5,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "šampinjoni, sveži",
+              "gramaza": 100,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 2.9,
+                "m": 0.6,
+                "uh": 3.3
+              }
+            },
+            {
+              "naziv": "crni luk",
+              "gramaza": 40,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 1.2,
+                "m": 0.0,
+                "uh": 6.4
+              }
+            },
+            {
+              "naziv": "kačkavalj, punomasni (oko 45% m.m. u s.m.), rendan",
+              "gramaza": 30,
+              "jedinica": "g",
+              "per100": {
+                "p": 23.4,
+                "m": 27.4,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "pavlaka za kuvanje 10% m.m.",
+              "gramaza": 40,
+              "jedinica": "g",
+              "napomena": "ako nemaš 10%: pola mere pavlake 20% m.m. dopuniti vodom do iste mere",
+              "per100": {
+                "p": 2.2,
+                "m": 9.9,
+                "uh": 2.6
+              }
+            },
+            {
+              "naziv": "maslinovo ulje, ekstradevičansko",
+              "gramaza": 6,
+              "jedinica": "g",
+              "napomena": "preliti posle pečenja",
+              "per100": {
+                "p": 0.0,
+                "m": 100.0,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "beli luk u prahu, so, biber",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            },
+            {
+              "naziv": "peršun, svež ili sušen",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            }
+          ],
+          "priprema": [
+            "Krompir oprati i prepoloviti pa kuvati u slanoj vodi 20 do 25 minuta, dok se viljuška lako ne zabode. Ili ga ispeći ceo u rerni na 200°C oko 45 minuta, na plehu obloženom papirom za pečenje (bez ulja), dok ne omekša.",
+            "Tiganj podmazati kuvarskim sprejom ili tanko razmazati suncokretovo ulje maramicom.",
+            "Pileća prsa iseći na sitne kockice, staviti u tiganj, začiniti belim lukom u prahu, solju i biberom, pa pržiti 3 minuta na srednje jakoj vatri. Dodati šampinjone i crni luk isečene na sitno, promešati i pržiti još 5 do 6 minuta uz povremeno mešanje, dok piletina ne bude potpuno pečena, a šampinjoni ne puste vodu i porumene.",
+            "Skuvani krompir prepoloviti po dužini (ako već nije) i kašikom izvaditi sredinu, tako da ostane ivica debljine oko 1 cm.",
+            "Izvađenu sredinu krompira izgnječiti viljuškom sa pavlakom za kuvanje.",
+            "U gnječeni krompir umešati piletinu sa šampinjonima i lukom, vratiti smesu u ljuske i posuti kačkavaljem.",
+            "Peći u rerni zagrejanoj na 200°C 8 do 10 minuta, na plehu obloženom papirom za pečenje (bez ulja), dok se kačkavalj ne istopi.",
+            "Posle pečenja preliti ekstradevičanskim maslinovim uljem i posuti peršunom."
+          ]
+        },
+        {
+          "naziv": "Sendvič sa dimljenom piletinom i kačkavaljem na lepinji",
+          "sastojci": [
+            {
+              "naziv": "lepinja, pšenična",
+              "gramaza": 175,
+              "jedinica": "g",
+              "napomena": "1 komad",
+              "fiksno": true,
+              "per100": {
+                "p": 9.1,
+                "m": 1.1,
+                "uh": 52.6
+              }
+            },
+            {
+              "naziv": "pileća prsa, dimljena, narezana (pakovana ili iz delikatesa)",
+              "gramaza": 160,
+              "jedinica": "g",
+              "napomena": "prosek za Lidl Pikok, Perutnina Ptuj, Carnex, Neoplanta i Yuhor",
+              "per100": {
+                "p": 15.4,
+                "m": 1.3,
+                "uh": 2.8
+              }
+            },
+            {
+              "naziv": "kačkavalj, punomasni (oko 45% m.m. u s.m.), narezan na kriške",
+              "gramaza": 40,
+              "jedinica": "g",
+              "per100": {
+                "p": 23.4,
+                "m": 27.4,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "majonez, lagani",
+              "gramaza": 15,
+              "jedinica": "g",
+              "per100": {
+                "p": 0.8,
+                "m": 30.2,
+                "uh": 7.0
+              }
+            },
+            {
+              "naziv": "senf",
+              "gramaza": 10,
+              "jedinica": "g",
+              "per100": {
+                "p": 5.8,
+                "m": 3.9,
+                "uh": 6.2
+              }
+            },
+            {
+              "naziv": "beli luk u prahu, biber",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            }
+          ],
+          "priprema": [
+            "Lepinju preseći po sredini, tako da ostanu dve polovine, pa unutrašnjost premazati majonezom i senfom.",
+            "Na donju polovinu naslagati dimljena pileća prsa i kačkavalj, začiniti belim lukom u prahu i biberom, pa poklopiti drugom polovinom.",
+            "Tiganj podmazati kuvarskim sprejom ili tanko razmazati suncokretovo ulje maramicom.",
+            "Sendvič peći 2 do 3 minuta po strani na srednjoj vatri uz pritisak, dok se kačkavalj ne istopi i lepinja ne postane hrskava."
+          ]
+        }
+      ]
+    },
+    {
+      "naziv": "Užina",
+      "vreme": "oko 15:30",
+      "ciljP": 20,
+      "ciljM": 5,
+      "ciljUH": 40,
+      "napomena": "Možeš da pojedeš šta god želiš, samo da ne pređeš oko 290 kcal. Protein i masti najviše dobijaš iz ostala tri obroka, pa je ovde bitno samo da ostaneš u tim kalorijama. Ako ti se ne sprema ništa, uzmi varijantu 6, 7 ili 8, za njih ne treba ništa da se sprema. Vreme je okvirno: možeš je pojesti kad ti odgovara, odmah posle ručka ili je spojiti sa drugim obrokom.",
+      "varijante": [
+        {
+          "naziv": "Čokoladni wrap sa pudingom",
+          "sastojci": [
+            {
+              "naziv": "tortilja pšenična, 25 cm",
+              "gramaza": 62,
+              "jedinica": "g",
+              "napomena": "1 komad od 25 cm (1 komad je oko 62 g, pakovanje od 6 komada je 370 g). Samo tortilje od 25 cm.",
+              "fiksno": true,
+              "per100": {
+                "p": 11.6,
+                "m": 7.4,
+                "uh": 49.7
+              }
+            },
+            {
+              "naziv": "protein puding (npr. Stay Strong, Imlek, Zott ili drugi ukus koji voli)",
+              "gramaza": 140,
+              "jedinica": "g",
+              "per100": {
+                "p": 10.0,
+                "m": 1.1,
+                "uh": 5.5
+              }
+            }
+          ],
+          "priprema": [
+            "Tortilju zagrejati 15 do 20 sekundi na suvom tiganju.",
+            "Tortilju premazati pudingom (najbolje čokoladnim).",
+            "Urolati i iseći na pola."
+          ]
+        },
+        {
+          "naziv": "Pečeni tortilja čips sa ćurećom šunkom",
+          "sastojci": [
+            {
+              "naziv": "tortilja pšenična, 25 cm",
+              "gramaza": 62,
+              "jedinica": "g",
+              "napomena": "1 komad od 25 cm (1 komad je oko 62 g, pakovanje od 6 komada je 370 g). Samo tortilje od 25 cm.",
+              "fiksno": true,
+              "per100": {
+                "p": 11.6,
+                "m": 7.4,
+                "uh": 49.7
+              }
+            },
+            {
+              "naziv": "ćureća šunka",
+              "gramaza": 75,
+              "jedinica": "g",
+              "per100": {
+                "p": 18.5,
+                "m": 2.6,
+                "uh": 2.0
+              }
+            },
+            {
+              "naziv": "beli luk u prahu, so",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            }
+          ],
+          "priprema": [
+            "Rernu zagrejati na 175°C. Pleh obložiti aluminijumskom folijom.",
+            "Tortilju iseći na trouglove i rasporediti u jednom sloju. Za hrskaviji čips poprskati kuvarskim sprejom (može i bez).",
+            "Peći 4 do 6 minuta uz stalno praćenje, jer čips brzo izgori. Ako nije dovoljno hrskav, vratiti još minut.",
+            "Posuti belim lukom u prahu i solju, pa jesti uz sitno iseckanu ćureću šunku."
+          ]
+        },
+        {
+          "naziv": "Galete sa ćurećom šunkom, majonezom i senfom",
+          "sastojci": [
+            {
+              "naziv": "kukuruzne ili pirinčane galete",
+              "gramaza": 45,
+              "jedinica": "g",
+              "napomena": "oko 4 do 5 komada, proveri na pakovanju",
+              "per100": {
+                "p": 7.3,
+                "m": 2.5,
+                "uh": 79.4
+              }
+            },
+            {
+              "naziv": "ćureća šunka",
+              "gramaza": 90,
+              "jedinica": "g",
+              "per100": {
+                "p": 18.5,
+                "m": 2.6,
+                "uh": 2.0
+              }
+            },
+            {
+              "naziv": "majonez, lagani",
+              "gramaza": 5,
+              "jedinica": "g",
+              "per100": {
+                "p": 0.8,
+                "m": 30.2,
+                "uh": 7.0
+              }
+            },
+            {
+              "naziv": "senf",
+              "gramaza": 10,
+              "jedinica": "g",
+              "per100": {
+                "p": 5.8,
+                "m": 3.9,
+                "uh": 6.2
+              }
+            },
+            {
+              "naziv": "zelena salata ili baby spanać",
+              "gramaza": 20,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 1.2,
+                "m": 0.0,
+                "uh": 1.6
+              }
+            },
+            {
+              "naziv": "so, biber",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            }
+          ],
+          "priprema": [
+            "Galete poređati na tanjir i premazati majonezom pomešanim sa senfom.",
+            "Na svaku staviti krišku ćurećeg mesa (sečenu po potrebi da stane) i list salate ili spanaća.",
+            "Posoliti i pobiberiti."
+          ]
+        },
+        {
+          "naziv": "Jabuka sa čokoladnim dipom od pudinga",
+          "sastojci": [
+            {
+              "naziv": "jabuka",
+              "gramaza": 1,
+              "jedinica": "kom",
+              "napomena": "1 srednja jabuka. Može i: 1 srednja kruška, 1 banana, 150 g grožđa ili 2 mandarine.",
+              "fiksno": true
+            },
+            {
+              "naziv": "protein puding (npr. Stay Strong, Imlek, Zott ili drugi ukus koji voli)",
+              "gramaza": 170,
+              "jedinica": "g",
+              "per100": {
+                "p": 10.0,
+                "m": 1.1,
+                "uh": 5.5
+              }
+            },
+            {
+              "naziv": "kikiriki puter",
+              "gramaza": 5,
+              "jedinica": "g",
+              "per100": {
+                "p": 25.0,
+                "m": 50.0,
+                "uh": 16.1
+              }
+            },
+            {
+              "naziv": "kakao u prahu",
+              "gramaza": 5,
+              "jedinica": "g",
+              "per100": {
+                "p": 20.0,
+                "m": 11.0,
+                "uh": 54.0
+              }
+            },
+            {
+              "naziv": "zaslađivač (ciklamat ili saharin; eritritol može, ali kod nekih izaziva probavne tegobe)",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            }
+          ],
+          "priprema": [
+            "Puding, kikiriki puter, kakao i zaslađivač dobro promešati viljuškom ili kašikom u glatku smesu.",
+            "Ostaviti dip nekoliko minuta da se zgusne.",
+            "Jabuku oprati, iseći na tanke kriške i umakati u dip."
+          ]
+        },
+        {
+          "naziv": "Pileći zalogaji sa galetama i sosom",
+          "sastojci": [
+            {
+              "naziv": "pileća prsa, bez kože i kostiju",
+              "gramaza": 75,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 23.0,
+                "m": 1.5,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "kukuruzne ili pirinčane galete",
+              "gramaza": 45,
+              "jedinica": "g",
+              "napomena": "oko 4 do 5 komada, proveri na pakovanju",
+              "per100": {
+                "p": 7.3,
+                "m": 2.5,
+                "uh": 79.4
+              }
+            },
+            {
+              "naziv": "majonez, lagani",
+              "gramaza": 8,
+              "jedinica": "g",
+              "per100": {
+                "p": 0.8,
+                "m": 30.2,
+                "uh": 7.0
+              }
+            },
+            {
+              "naziv": "senf",
+              "gramaza": 10,
+              "jedinica": "g",
+              "per100": {
+                "p": 5.8,
+                "m": 3.9,
+                "uh": 6.2
+              }
+            },
+            {
+              "naziv": "beli luk u prahu, origano, so, biber",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            }
+          ],
+          "priprema": [
+            "Pileća prsa iseći na male kockice i pomešati sa belim lukom u prahu, origanom, solju i biberom. Ostaviti da odstoji bar sat vremena (ili preko noći u frižideru).",
+            "Tiganj podmazati kuvarskim sprejom ili tanko razmazati suncokretovo ulje maramicom. Zagrejati na srednje jakoj vatri.",
+            "Peći piletinu 6 do 8 minuta, povremeno okrećući, dok ne bude potpuno pečena i zlatna.",
+            "Majonez promešati sa senfom za sos.",
+            "Servirati uz galete i sos za umakanje."
+          ]
+        },
+        {
+          "naziv": "Imlek Protein šejk, banana i kikiriki puter",
+          "sastojci": [
+            {
+              "naziv": "Imlek Protein šejk (ili drugi proteinski šejk)",
+              "gramaza": 200,
+              "jedinica": "ml",
+              "napomena": "čoko ili vanila",
+              "fiksno": true,
+              "per100": {
+                "p": 10.0,
+                "m": 0.1,
+                "uh": 4.8
+              }
+            },
+            {
+              "naziv": "banana",
+              "gramaza": 1,
+              "jedinica": "kom",
+              "napomena": "Srednja banana. Može i: 1 srednja jabuka, 1 srednja kruška, 150 g grožđa ili 2 do 3 mandarine.",
+              "fiksno": true
+            },
+            {
+              "naziv": "kikiriki puter",
+              "gramaza": 5,
+              "jedinica": "g",
+              "per100": {
+                "p": 25.0,
+                "m": 50.0,
+                "uh": 16.1
+              }
+            }
+          ],
+          "priprema": [
+            "Popiti šejk, a uz njega pojesti bananu premazanu kikiriki puterom (ili kikiriki puter pojesti kašičicom)."
+          ]
+        },
+        {
+          "naziv": "Proteinska čokoladica i banana",
+          "sastojci": [
+            {
+              "naziv": "proteinska čokoladica (npr. dm Sportness, oko 45 g)",
+              "gramaza": 45,
+              "jedinica": "g",
+              "napomena": "proveri deklaraciju na pakovanju",
+              "fiksno": true,
+              "per100": {
+                "p": 60.0,
+                "m": 11.0,
+                "uh": 17.7
+              }
+            },
+            {
+              "naziv": "banana",
+              "gramaza": 1,
+              "jedinica": "kom",
+              "napomena": "Srednja banana. Može i: 1 srednja jabuka, 1 srednja kruška, 150 g grožđa ili 2 do 3 mandarine.",
+              "fiksno": true
+            }
+          ],
+          "priprema": [
+            "Pojesti čokoladicu i bananu kad ti odgovara, ne treba ništa da se sprema."
+          ]
+        },
+        {
+          "naziv": "Stay Strong puding sa bananom i kikiriki puterom",
+          "sastojci": [
+            {
+              "naziv": "protein puding Stay Strong (može i Imlek, Zott ili drugi ukus koji voli)",
+              "gramaza": 200,
+              "jedinica": "g",
+              "fiksno": true,
+              "per100": {
+                "p": 10.0,
+                "m": 1.1,
+                "uh": 5.5
+              }
+            },
+            {
+              "naziv": "banana",
+              "gramaza": 1,
+              "jedinica": "kom",
+              "napomena": "Srednja banana. Može i: 1 srednja jabuka, 1 srednja kruška, 150 g grožđa ili 2 do 3 mandarine.",
+              "fiksno": true
+            },
+            {
+              "naziv": "kikiriki puter",
+              "gramaza": 5,
+              "jedinica": "g",
+              "per100": {
+                "p": 25.0,
+                "m": 50.0,
+                "uh": 16.1
+              }
+            }
+          ],
+          "priprema": [
+            "Bananu iseći na kolutove i pomešati sa pudingom.",
+            "Preko staviti kikiriki puter i promešati."
+          ]
+        }
+      ]
+    },
+    {
+      "naziv": "Obrok 2 (ručak)",
+      "vreme": "17:30-18:30",
+      "ciljP": 60,
+      "ciljM": 25,
+      "ciljUH": 105,
+      "napomena": "Varijanta 6 je bez kuvanja: samo sastaviš sendvič, za dane kad nemaš vremena ili ti se ne sprema.",
+      "varijante": [
+        {
+          "naziv": "Pileća pasta sa šampinjonima u sosu od pavlake",
+          "sastojci": [
+            {
+              "naziv": "pasta (penne ili fusilli)",
+              "gramaza": 120,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 12.9,
+                "m": 1.1,
+                "uh": 76.0
+              }
+            },
+            {
+              "naziv": "pileća prsa, bez kože i kostiju",
+              "gramaza": 140,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 23.0,
+                "m": 1.5,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "šampinjoni, sveži",
+              "gramaza": 200,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 2.9,
+                "m": 0.6,
+                "uh": 3.3
+              }
+            },
+            {
+              "naziv": "crni luk",
+              "gramaza": 50,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 1.2,
+                "m": 0.0,
+                "uh": 6.4
+              }
+            },
+            {
+              "naziv": "pavlaka za kuvanje 10% m.m.",
+              "gramaza": 80,
+              "jedinica": "g",
+              "napomena": "ako nemaš 10%: pola mere pavlake 20% m.m. dopuniti vodom do iste mere",
+              "per100": {
+                "p": 2.2,
+                "m": 9.9,
+                "uh": 2.6
+              }
+            },
+            {
+              "naziv": "kačkavalj, punomasni (oko 45% m.m. u s.m.), rendan",
+              "gramaza": 15,
+              "jedinica": "g",
+              "per100": {
+                "p": 23.4,
+                "m": 27.4,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "brašno, pšenično",
+              "gramaza": 3,
+              "jedinica": "g",
+              "napomena": "1 kašičica",
+              "per100": {
+                "p": 10.0,
+                "m": 1.0,
+                "uh": 73.0
+              }
+            },
+            {
+              "naziv": "maslinovo ulje, ekstradevičansko",
+              "gramaza": 8,
+              "jedinica": "g",
+              "napomena": "hladno preliti na kraju",
+              "per100": {
+                "p": 0.0,
+                "m": 100.0,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "beli luk u prahu, origano, so, biber",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            }
+          ],
+          "priprema": [
+            "Skuvati pastu po uputstvu i ocediti.",
+            "Piletinu iseći na kockice i začiniti solju, biberom i origanom.",
+            "Piletinu uvaljati u brašno.",
+            "Tiganj podmazati kuvarskim sprejom ili tanko razmazati suncokretovo ulje maramicom.",
+            "Piletinu pržiti dok ne porumeni sa svih strana, pa je izvaditi.",
+            "U isti tiganj staviti sitno iseckan luk i šampinjone, pa dinstati 5 do 7 minuta.",
+            "Vratiti piletinu, dodati pavlaku za kuvanje i beli luk u prahu i kratko prokuvati.",
+            "Dodati pastu i promešati, pa posuti kačkavaljem i preliti uljem."
+          ]
+        },
+        {
+          "naziv": "Pileće sa pirinčem i Gurman povrćem",
+          "sastojci": [
+            {
+              "naziv": "pirinač, dugo zrno, beli",
+              "gramaza": 95,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 7.0,
+                "m": 0.7,
+                "uh": 78.0
+              }
+            },
+            {
+              "naziv": "pileća prsa, bez kože i kostiju",
+              "gramaza": 160,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 23.0,
+                "m": 1.5,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "šampinjoni, sveži",
+              "gramaza": 150,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 2.9,
+                "m": 0.6,
+                "uh": 3.3
+              }
+            },
+            {
+              "naziv": "crni luk",
+              "gramaza": 40,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 1.2,
+                "m": 0.0,
+                "uh": 6.4
+              }
+            },
+            {
+              "naziv": "povrće Gurman mix, smrznuto (Frikom: šargarepa, boranija, šampinjoni)",
+              "gramaza": 200,
+              "jedinica": "g",
+              "per100": {
+                "p": 1.0,
+                "m": 5.0,
+                "uh": 4.1
+              }
+            },
+            {
+              "naziv": "mleko 3,2% m.m.",
+              "gramaza": 300,
+              "jedinica": "ml",
+              "napomena": "uz ručak",
+              "fiksno": true,
+              "per100": {
+                "p": 3.2,
+                "m": 3.2,
+                "uh": 4.5
+              }
+            },
+            {
+              "naziv": "beli luk u prahu, origano, peršun, so, biber",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            }
+          ],
+          "priprema": [
+            "Pirinač isprati i kuvati u slanoj vodi (oko 190 ml vode) 12 do 15 minuta, dok ne upije vodu.",
+            "Tiganj podmazati kuvarskim sprejom ili tanko razmazati suncokretovo ulje maramicom.",
+            "Piletinu iseći na kockice, začiniti belim lukom u prahu, origanom, solju i biberom, pa pržiti 6 do 7 minuta na srednje jakoj vatri, dok ne bude potpuno pečena.",
+            "Dodati sitno iseckan luk i šampinjone, pa dinstati još 5 minuta, dok ne puste vodu i ne porumene.",
+            "U isti tiganj dodati smrznuto Gurman povrće i pržiti 6 do 8 minuta uz stalno mešanje, bez dodatnog ulja, dok se ne odmrzne i ne omekša.",
+            "Poslužiti preko pirinča i posuti peršunom.",
+            "Uz ručak (ili odmah posle njega): popiti čašu mleka od 300 ml."
+          ]
+        },
+        {
+          "naziv": "Pečene ćufte sa pireom i graškom",
+          "sastojci": [
+            {
+              "naziv": "mleveno juneće meso",
+              "gramaza": 180,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 20.0,
+                "m": 7.1,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "cela jaja (sa žumancetom)",
+              "gramaza": 1,
+              "jedinica": "kom",
+              "fiksno": true
+            },
+            {
+              "naziv": "ovsene pahuljice, sitne",
+              "gramaza": 30,
+              "jedinica": "g",
+              "per100": {
+                "p": 12.0,
+                "m": 7.3,
+                "uh": 59.5
+              }
+            },
+            {
+              "naziv": "crni luk",
+              "gramaza": 40,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 1.2,
+                "m": 0.0,
+                "uh": 6.4
+              }
+            },
+            {
+              "naziv": "mleko 1.5% m.m.",
+              "gramaza": 15,
+              "jedinica": "g",
+              "per100": {
+                "p": 3.3,
+                "m": 1.5,
+                "uh": 4.8
+              }
+            },
+            {
+              "naziv": "krompir, beli, oljušten",
+              "gramaza": 420,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 2.0,
+                "m": 0.0,
+                "uh": 17.4
+              }
+            },
+            {
+              "naziv": "grašak, zamrznut",
+              "gramaza": 80,
+              "jedinica": "g",
+              "per100": {
+                "p": 5.4,
+                "m": 0.5,
+                "uh": 16.2
+              }
+            },
+            {
+              "naziv": "maslinovo ulje, ekstradevičansko",
+              "gramaza": 4,
+              "jedinica": "g",
+              "napomena": "preliti preko pirea",
+              "per100": {
+                "p": 0.0,
+                "m": 100.0,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "beli luk u prahu, origano, peršun, so, biber",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            }
+          ],
+          "priprema": [
+            "Zagrejati rernu na 190°C.",
+            "Pomešati meso, jaje, ovsene pahuljice, luk, mleko i začine.",
+            "Oblikovati 5 do 6 ćufti.",
+            "Ćufte staviti na pleh obložen papirom za pečenje (bez ulja), pa peći 25 minuta.",
+            "U međuvremenu skuvati krompir, ocediti ga i izgnječiti uz malo vode od kuvanja.",
+            "Skuvati grašak 3 do 4 minuta.",
+            "Servirati ćufte sa pireom i graškom, pa preliti uljem."
+          ]
+        },
+        {
+          "naziv": "Zapečeni krompir sa mlevenim mesom i kačkavaljem",
+          "sastojci": [
+            {
+              "naziv": "krompir, beli, oljušten i tanko narezan",
+              "gramaza": 520,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 2.0,
+                "m": 0.0,
+                "uh": 17.4
+              }
+            },
+            {
+              "naziv": "mleveno juneće meso",
+              "gramaza": 180,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 20.0,
+                "m": 7.1,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "šampinjoni, sveži",
+              "gramaza": 100,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 2.9,
+                "m": 0.6,
+                "uh": 3.3
+              }
+            },
+            {
+              "naziv": "crni luk",
+              "gramaza": 50,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 1.2,
+                "m": 0.0,
+                "uh": 6.4
+              }
+            },
+            {
+              "naziv": "kukuruz šećerac iz konzerve, ocediti",
+              "gramaza": 60,
+              "jedinica": "g",
+              "per100": {
+                "p": 3.4,
+                "m": 1.2,
+                "uh": 18.8
+              }
+            },
+            {
+              "naziv": "kačkavalj, punomasni (oko 45% m.m. u s.m.), rendan",
+              "gramaza": 30,
+              "jedinica": "g",
+              "per100": {
+                "p": 23.4,
+                "m": 27.4,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "maslinovo ulje, ekstradevičansko",
+              "gramaza": 3,
+              "jedinica": "g",
+              "napomena": "preliti posle pečenja",
+              "per100": {
+                "p": 0.0,
+                "m": 100.0,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "beli luk u prahu, kumin, so, biber",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            }
+          ],
+          "priprema": [
+            "Zagrejati rernu na 200°C.",
+            "Tiganj podmazati kuvarskim sprejom ili tanko razmazati suncokretovo ulje maramicom.",
+            "Na tiganju pržiti meso, luk i šampinjone 7 do 8 minuta, uz začine.",
+            "Dodati kukuruz i kratko promešati.",
+            "U vatrostalnu posudu ili pleh (bez ulja) slagati naizmenično krompir i smesu sa mesom, a krompir neka bude i na vrhu.",
+            "Pokriti folijom i peći 40 minuta.",
+            "Skinuti foliju, posuti kačkavaljem i peći još 5 do 10 minuta.",
+            "Posle pečenja preliti ekstradevičanskim maslinovim uljem."
+          ]
+        },
+        {
+          "naziv": "Pileći fetučini sa šampinjonima u sosu od pavlake",
+          "sastojci": [
+            {
+              "naziv": "fetučini ili špageti",
+              "gramaza": 130,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 12.5,
+                "m": 1.3,
+                "uh": 75.1
+              }
+            },
+            {
+              "naziv": "pileća prsa, bez kože i kostiju",
+              "gramaza": 140,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 23.0,
+                "m": 1.5,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "šampinjoni, sveži",
+              "gramaza": 100,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 2.9,
+                "m": 0.6,
+                "uh": 3.3
+              }
+            },
+            {
+              "naziv": "pavlaka za kuvanje 10% m.m.",
+              "gramaza": 80,
+              "jedinica": "g",
+              "napomena": "ako nemaš 10%: pola mere pavlake 20% m.m. dopuniti vodom do iste mere",
+              "per100": {
+                "p": 2.2,
+                "m": 9.9,
+                "uh": 2.6
+              }
+            },
+            {
+              "naziv": "parmezan, rendan",
+              "gramaza": 20,
+              "jedinica": "g",
+              "per100": {
+                "p": 33.0,
+                "m": 28.0,
+                "uh": 0.6
+              }
+            },
+            {
+              "naziv": "maslinovo ulje, ekstradevičansko",
+              "gramaza": 7,
+              "jedinica": "g",
+              "napomena": "hladno preliti na kraju",
+              "per100": {
+                "p": 0.0,
+                "m": 100.0,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "beli luk u prahu, bosiljak (svež ili sušen), so, biber",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            }
+          ],
+          "priprema": [
+            "Skuvati pastu po uputstvu i sačuvati pola šolje vode od kuvanja.",
+            "Piletinu iseći na trakice i začiniti solju i biberom.",
+            "Tiganj podmazati kuvarskim sprejom ili tanko razmazati suncokretovo ulje maramicom.",
+            "Piletinu pržiti 3 do 4 minuta.",
+            "Dodati šampinjone i beli luk u prahu, pa dinstati 4 do 5 minuta.",
+            "Dodati pavlaku za kuvanje i 3 do 4 kašike vode od paste, pa kratko prokuvati.",
+            "Dodati pastu i parmezan, pa dobro promešati; ako je pregusto, dodati još vode od paste.",
+            "Preliti uljem i posuti bosiljkom."
+          ]
+        },
+        {
+          "naziv": "Sendvič sa dimljenom piletinom i kačkavaljem, bez kuvanja",
+          "sastojci": [
+            {
+              "naziv": "lepinja, pšenična",
+              "gramaza": 160,
+              "jedinica": "g",
+              "napomena": "1 cela lepinja (oko 160 g)",
+              "fiksno": true,
+              "per100": {
+                "p": 9.1,
+                "m": 1.1,
+                "uh": 52.6
+              }
+            },
+            {
+              "naziv": "pileća prsa, dimljena, narezana (pakovana ili iz delikatesa)",
+              "gramaza": 180,
+              "jedinica": "g",
+              "napomena": "prosek za Lidl Pikok, Perutnina Ptuj, Carnex, Neoplanta i Yuhor",
+              "per100": {
+                "p": 15.4,
+                "m": 1.3,
+                "uh": 2.8
+              }
+            },
+            {
+              "naziv": "kačkavalj, punomasni (oko 45% m.m. u s.m.), narezan na kriške",
+              "gramaza": 35,
+              "jedinica": "g",
+              "per100": {
+                "p": 23.4,
+                "m": 27.4,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "majonez, lagani",
+              "gramaza": 10,
+              "jedinica": "g",
+              "per100": {
+                "p": 0.8,
+                "m": 30.2,
+                "uh": 7.0
+              }
+            },
+            {
+              "naziv": "senf",
+              "gramaza": 10,
+              "jedinica": "g",
+              "per100": {
+                "p": 5.8,
+                "m": 3.9,
+                "uh": 6.2
+              }
+            },
+            {
+              "naziv": "beli luk u prahu, biber",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            },
+            {
+              "naziv": "mleko 3,2% m.m.",
+              "gramaza": 250,
+              "jedinica": "ml",
+              "napomena": "uz ručak",
+              "fiksno": true,
+              "per100": {
+                "p": 3.2,
+                "m": 3.2,
+                "uh": 4.5
+              }
+            }
+          ],
+          "priprema": [
+            "Lepinju preseći po sredini, tako da ostanu dve polovine, pa unutrašnjost premazati majonezom i senfom.",
+            "Na donju polovinu naslagati dimljena pileća prsa i kačkavalj, začiniti belim lukom u prahu i biberom, pa poklopiti drugom polovinom.",
+            "Sendvič može odmah da se jede. Ako hoćeš topao, zagrej ga na suvom tiganju 2 do 3 minuta po strani, uz pritisak.",
+            "Uz ručak popiti čašu mleka od 250 ml."
+          ]
+        }
+      ]
+    },
+    {
+      "naziv": "Obrok 3 (večera)",
+      "vreme": "oko 22:00",
+      "ciljP": 60,
+      "ciljM": 20,
+      "ciljUH": 85,
+      "napomena": "Slatko posle obroka (varijante 1, 2, 3, 5, 7 i 8) možeš da biraš sam, samo drži kalorije koje piše uz varijantu. Varijante 4 i 6 su bez deserta. Varijanta 8 su njoke iz doručka, prilagođene za večeru.",
+      "varijante": [
+        {
+          "naziv": "Kesadilja sa piletinom i kačkavaljem",
+          "sastojci": [
+            {
+              "naziv": "tortilja pšenična, 25 cm",
+              "gramaza": 124,
+              "jedinica": "g",
+              "napomena": "2 komada od 25 cm (1 komad je oko 62 g, pakovanje od 6 komada je 370 g). Samo tortilje od 25 cm.",
+              "fiksno": true,
+              "per100": {
+                "p": 11.6,
+                "m": 7.4,
+                "uh": 49.7
+              }
+            },
+            {
+              "naziv": "pileća prsa, bez kože i kostiju",
+              "gramaza": 90,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 23.0,
+                "m": 1.5,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "kačkavalj, punomasni (oko 45% m.m. u s.m.), rendan",
+              "gramaza": 10,
+              "jedinica": "g",
+              "per100": {
+                "p": 23.4,
+                "m": 27.4,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "kukuruz šećerac iz konzerve, ocediti",
+              "gramaza": 60,
+              "jedinica": "g",
+              "per100": {
+                "p": 3.4,
+                "m": 1.2,
+                "uh": 18.8
+              }
+            },
+            {
+              "naziv": "pavlaka za kuvanje 10% m.m.",
+              "gramaza": 40,
+              "jedinica": "g",
+              "napomena": "ako nemaš 10%: pola mere pavlake 20% m.m. dopuniti vodom do iste mere",
+              "per100": {
+                "p": 2.2,
+                "m": 9.9,
+                "uh": 2.6
+              }
+            },
+            {
+              "naziv": "beli luk u prahu, so, biber",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            },
+            {
+              "naziv": "protein puding (npr. Stay Strong, Imlek, Zott ili drugi ukus koji voli)",
+              "gramaza": 200,
+              "jedinica": "g",
+              "napomena": "posle večere",
+              "fiksno": true,
+              "per100": {
+                "p": 10.0,
+                "m": 1.1,
+                "uh": 5.5
+              }
+            }
+          ],
+          "priprema": [
+            "Piletinu iseći na tanke kriške i začiniti solju, biberom i belim lukom u prahu.",
+            "Tiganj podmazati kuvarskim sprejom ili tanko razmazati suncokretovo ulje maramicom.",
+            "Piletinu peći 3 do 4 minuta sa svake strane, pa je iseckati na kockice.",
+            "Obe tortilje premazati pavlakom za kuvanje.",
+            "Na polovinu svake tortilje rasporediti po pola piletine, kukuruza i kačkavalja, pa tortilju preklopiti napola. Ako ti je lakše, svaku tortilju možeš i da urolaš kao burrito.",
+            "Isti tiganj ponovo podmazati kuvarskim sprejom ili tanko razmazati suncokretovo ulje maramicom.",
+            "Kesadilje peći na slaboj vatri 2 do 3 minuta sa svake strane, dok se kačkavalj ne istopi, pa iseći na kriške.",
+            "Za posle (do ~150 kcal): preporuka je protein puding (npr. Stay Strong, Imlek, Zott ili drugi ukus koji voliš) 200 g. Može i bilo šta drugo slatko što voliš, samo da ne pređe ~150 kcal."
+          ]
+        },
+        {
+          "naziv": "Punjeni pečeni krompir sa šunkom i kačkavaljem",
+          "sastojci": [
+            {
+              "naziv": "krompir, beli, krupan",
+              "gramaza": 400,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 2.0,
+                "m": 0.0,
+                "uh": 17.4
+              }
+            },
+            {
+              "naziv": "ćureća šunka, sitno iseckana",
+              "gramaza": 125,
+              "jedinica": "g",
+              "per100": {
+                "p": 18.5,
+                "m": 2.6,
+                "uh": 2.0
+              }
+            },
+            {
+              "naziv": "kačkavalj, punomasni (oko 45% m.m. u s.m.), rendan",
+              "gramaza": 30,
+              "jedinica": "g",
+              "per100": {
+                "p": 23.4,
+                "m": 27.4,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "pavlaka za kuvanje 10% m.m.",
+              "gramaza": 60,
+              "jedinica": "g",
+              "napomena": "ako nemaš 10%: pola mere pavlake 20% m.m. dopuniti vodom do iste mere",
+              "per100": {
+                "p": 2.2,
+                "m": 9.9,
+                "uh": 2.6
+              }
+            },
+            {
+              "naziv": "peršun (svež ili sušen), so, biber",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            },
+            {
+              "naziv": "protein puding (npr. Stay Strong, Imlek, Zott ili drugi ukus koji voli)",
+              "gramaza": 200,
+              "jedinica": "g",
+              "napomena": "posle večere",
+              "fiksno": true,
+              "per100": {
+                "p": 10.0,
+                "m": 1.1,
+                "uh": 5.5
+              }
+            }
+          ],
+          "priprema": [
+            "Krompir oprati i prepoloviti.",
+            "Krompir skuvati u slanoj vodi 20 do 25 minuta, dok se viljuška lako ne zabode. Ili ga ispeći u rerni na 200°C 40 do 45 minuta, na plehu obloženom papirom za pečenje (bez ulja).",
+            "Kašikom izvaditi sredinu, a koru ostaviti celu.",
+            "U činiji izgnječiti krompir viljuškom, pa dodati šunku, polovinu kačkavalja, pavlaku za kuvanje, so i biber.",
+            "Smesu vratiti u korice i posuti ostatkom kačkavalja.",
+            "Peći u rerni na 180°C oko 10 minuta, na plehu obloženom papirom za pečenje (bez ulja).",
+            "Posuti peršunom.",
+            "Za posle (do ~150 kcal): preporuka je protein puding (npr. Stay Strong, Imlek, Zott ili drugi ukus koji voliš) 200 g. Može i bilo šta drugo slatko što voliš, samo da ne pređe ~150 kcal."
+          ]
+        },
+        {
+          "naziv": "Sendvič sa jajima i šunkom u lepinji",
+          "sastojci": [
+            {
+              "naziv": "lepinja, pšenična",
+              "gramaza": 160,
+              "jedinica": "g",
+              "napomena": "1 cela lepinja (oko 160 g)",
+              "fiksno": true,
+              "per100": {
+                "p": 9.1,
+                "m": 1.1,
+                "uh": 52.6
+              }
+            },
+            {
+              "naziv": "cela jaja (sa žumancetom)",
+              "gramaza": 2,
+              "jedinica": "kom",
+              "fiksno": true
+            },
+            {
+              "naziv": "ćureća šunka",
+              "gramaza": 40,
+              "jedinica": "g",
+              "per100": {
+                "p": 18.5,
+                "m": 2.6,
+                "uh": 2.0
+              }
+            },
+            {
+              "naziv": "kečap",
+              "gramaza": 15,
+              "jedinica": "g",
+              "napomena": "za premaz lepinje, običan kečap (može i light, bez dodatog šećera)",
+              "per100": {
+                "p": 1.2,
+                "m": 0.1,
+                "uh": 22.0
+              }
+            },
+            {
+              "naziv": "senf",
+              "gramaza": 5,
+              "jedinica": "g",
+              "per100": {
+                "p": 5.8,
+                "m": 3.9,
+                "uh": 6.2
+              }
+            },
+            {
+              "naziv": "peršun (svež ili sušen), so, biber",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            },
+            {
+              "naziv": "protein puding (npr. Stay Strong, Imlek, Zott ili drugi ukus koji voli)",
+              "gramaza": 200,
+              "jedinica": "g",
+              "napomena": "posle večere",
+              "fiksno": true,
+              "per100": {
+                "p": 10.0,
+                "m": 1.1,
+                "uh": 5.5
+              }
+            }
+          ],
+          "priprema": [
+            "Jaja skuvati 10 minuta, ohladiti pod hladnom vodom i oljuštiti.",
+            "Jaja izgnječiti viljuškom i pomešati sa senfom, peršunom, solju i biberom.",
+            "Lepinju preseći po dužini, pa unutrašnjost premazati kečapom.",
+            "Na donju polovinu rasporediti šunku, pa jajčanu smesu.",
+            "Poklopiti drugom polovinom.",
+            "Za posle (do ~150 kcal): preporuka je protein puding (npr. Stay Strong, Imlek, Zott ili drugi ukus koji voliš) 200 g. Može i bilo šta drugo slatko što voliš, samo da ne pređe ~150 kcal."
+          ]
+        },
+        {
+          "naziv": "Hrskave pileće kuglice sa krompirom iz rerne",
+          "sastojci": [
+            {
+              "naziv": "pileća prsa, bez kože i kostiju",
+              "gramaza": 165,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 23.0,
+                "m": 1.5,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "ovsene pahuljice, sitne",
+              "gramaza": 20,
+              "jedinica": "g",
+              "per100": {
+                "p": 12.0,
+                "m": 7.3,
+                "uh": 59.5
+              }
+            },
+            {
+              "naziv": "prezle",
+              "gramaza": 20,
+              "jedinica": "g",
+              "per100": {
+                "p": 10.9,
+                "m": 1.7,
+                "uh": 70.6
+              }
+            },
+            {
+              "naziv": "bademi, mleveni",
+              "gramaza": 20,
+              "jedinica": "g",
+              "per100": {
+                "p": 19.9,
+                "m": 50.2,
+                "uh": 5.6
+              }
+            },
+            {
+              "naziv": "cela jaja (sa žumancetom)",
+              "gramaza": 1,
+              "jedinica": "kom",
+              "fiksno": true
+            },
+            {
+              "naziv": "krompir, beli, oljušten",
+              "gramaza": 330,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 2.0,
+                "m": 0.0,
+                "uh": 17.4
+              }
+            },
+            {
+              "naziv": "beli luk u prahu, so, biber",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            }
+          ],
+          "priprema": [
+            "Zagrejati rernu na 200°C i obložiti dva pleha papirom za pečenje (bez ulja).",
+            "Krompir iseći na štapiće debljine 1 cm.",
+            "Krompir posuti solju, biberom i belim lukom u prahu, pa rasporediti na prvi pleh.",
+            "Peći 25 minuta, jednom promešati.",
+            "U međuvremenu pomešati ovsene pahuljice, prezle, bademe, so, biber i beli luk u prahu.",
+            "Jaje razmutiti viljuškom sa 2 kašike vode.",
+            "Piletinu iseći na komade veličine zalogaja, umočiti u jaje, pa uvaljati u smesu za paniranje.",
+            "Pohovane komade rasporediti na drugi pleh i peći 10 do 15 minuta, dok ne porumene."
+          ]
+        },
+        {
+          "naziv": "Kuban kesadilja sa piletinom, sa desertom",
+          "sastojci": [
+            {
+              "naziv": "tortilja pšenična, 25 cm",
+              "gramaza": 124,
+              "jedinica": "g",
+              "napomena": "2 komada od 25 cm (1 komad je oko 62 g, pakovanje od 6 komada je 370 g). Samo tortilje od 25 cm.",
+              "fiksno": true,
+              "per100": {
+                "p": 11.6,
+                "m": 7.4,
+                "uh": 49.7
+              }
+            },
+            {
+              "naziv": "pileća prsa, bez kože i kostiju, narezana na tanke kriške",
+              "gramaza": 75,
+              "jedinica": "g",
+              "napomena": "sirova mera. Može i dimljena pileća prsa iz delikatesa, bez prženja, ali tada uzmi oko 1,5 puta više grama (manje proteina imaju).",
+              "per100": {
+                "p": 23.0,
+                "m": 1.5,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "kačkavalj, punomasni (oko 45% m.m. u s.m.), narezan",
+              "gramaza": 25,
+              "jedinica": "g",
+              "per100": {
+                "p": 23.4,
+                "m": 27.4,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "kukuruz šećerac iz konzerve, ocediti",
+              "gramaza": 65,
+              "jedinica": "g",
+              "per100": {
+                "p": 3.4,
+                "m": 1.2,
+                "uh": 18.8
+              }
+            },
+            {
+              "naziv": "senf",
+              "gramaza": 10,
+              "jedinica": "g",
+              "per100": {
+                "p": 5.8,
+                "m": 3.9,
+                "uh": 6.2
+              }
+            },
+            {
+              "naziv": "beli luk u prahu, so, biber",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            },
+            {
+              "naziv": "protein puding (npr. Stay Strong, Imlek, Zott ili drugi ukus koji voli)",
+              "gramaza": 200,
+              "jedinica": "g",
+              "napomena": "posle večere",
+              "fiksno": true,
+              "per100": {
+                "p": 10.0,
+                "m": 1.1,
+                "uh": 5.5
+              }
+            }
+          ],
+          "priprema": [
+            "Piletinu iseći na tanke kriške i začiniti solju, biberom i belim lukom u prahu.",
+            "Tiganj podmazati kuvarskim sprejom ili tanko razmazati suncokretovo ulje maramicom, pa piletinu peći 3 do 4 minuta sa svake strane na srednje jakoj vatri i iseckati je.",
+            "Piletinu pomešati sa oceđenim kukuruzom.",
+            "Tortilju staviti u suv tiganj na slaboj vatri i na polovinu staviti pola kačkavalja, pola senfa i pola fila.",
+            "Kad se kačkavalj otopi, preklopiti tortilju napola. Ako ti je lakše, možeš i da je urolaš kao burrito.",
+            "Peći još minut sa druge strane.",
+            "Ponoviti sa drugom tortiljom, pa sve iseći na četvrtine.",
+            "Za posle (do ~150 kcal): preporuka je protein puding (npr. Stay Strong, Imlek, Zott ili drugi ukus koji voliš) 200 g. Može i bilo šta drugo slatko što voliš, samo da ne pređe ~150 kcal."
+          ]
+        },
+        {
+          "naziv": "Kuban kesadilja sa piletinom, bez deserta",
+          "sastojci": [
+            {
+              "naziv": "tortilja pšenična, 25 cm",
+              "gramaza": 124,
+              "jedinica": "g",
+              "napomena": "2 komada od 25 cm (1 komad je oko 62 g, pakovanje od 6 komada je 370 g). Samo tortilje od 25 cm.",
+              "fiksno": true,
+              "per100": {
+                "p": 11.6,
+                "m": 7.4,
+                "uh": 49.7
+              }
+            },
+            {
+              "naziv": "pileća prsa, bez kože i kostiju, narezana na tanke kriške",
+              "gramaza": 160,
+              "jedinica": "g",
+              "napomena": "sirova mera. Može i dimljena pileća prsa iz delikatesa, bez prženja, ali tada uzmi oko 1,5 puta više grama (manje proteina imaju).",
+              "per100": {
+                "p": 23.0,
+                "m": 1.5,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "kačkavalj, punomasni (oko 45% m.m. u s.m.), narezan",
+              "gramaza": 15,
+              "jedinica": "g",
+              "per100": {
+                "p": 23.4,
+                "m": 27.4,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "kukuruz šećerac iz konzerve, ocediti",
+              "gramaza": 120,
+              "jedinica": "g",
+              "per100": {
+                "p": 3.4,
+                "m": 1.2,
+                "uh": 18.8
+              }
+            },
+            {
+              "naziv": "pavlaka za kuvanje 10% m.m.",
+              "gramaza": 30,
+              "jedinica": "g",
+              "napomena": "ako nemaš 10%: pola mere pavlake 20% m.m. dopuniti vodom do iste mere",
+              "per100": {
+                "p": 2.2,
+                "m": 9.9,
+                "uh": 2.6
+              }
+            },
+            {
+              "naziv": "senf",
+              "gramaza": 10,
+              "jedinica": "g",
+              "per100": {
+                "p": 5.8,
+                "m": 3.9,
+                "uh": 6.2
+              }
+            },
+            {
+              "naziv": "beli luk u prahu, so, biber",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            }
+          ],
+          "priprema": [
+            "Piletinu iseći na tanke kriške i začiniti solju, biberom i belim lukom u prahu.",
+            "Tiganj podmazati kuvarskim sprejom ili tanko razmazati suncokretovo ulje maramicom, pa piletinu peći 3 do 4 minuta sa svake strane na srednje jakoj vatri i iseckati je.",
+            "Piletinu pomešati sa oceđenim kukuruzom.",
+            "Obe tortilje premazati pavlakom za kuvanje.",
+            "Tortilju staviti u suv tiganj na slaboj vatri i na polovinu staviti pola kačkavalja, pola senfa i pola fila.",
+            "Kad se kačkavalj otopi, preklopiti tortilju napola. Ako ti je lakše, možeš i da je urolaš kao burrito.",
+            "Peći još minut sa druge strane.",
+            "Ponoviti sa drugom tortiljom, pa sve iseći na četvrtine."
+          ]
+        },
+        {
+          "naziv": "Brzi sendvič sa dimljenom piletinom i kačkavaljem",
+          "sastojci": [
+            {
+              "naziv": "lepinja, pšenična",
+              "gramaza": 160,
+              "jedinica": "g",
+              "napomena": "1 cela lepinja (oko 160 g)",
+              "fiksno": true,
+              "per100": {
+                "p": 9.1,
+                "m": 1.1,
+                "uh": 52.6
+              }
+            },
+            {
+              "naziv": "pileća prsa, dimljena, narezana (pakovana ili iz delikatesa)",
+              "gramaza": 100,
+              "jedinica": "g",
+              "napomena": "prosek za Lidl Pikok, Perutnina Ptuj, Carnex, Neoplanta i Yuhor",
+              "per100": {
+                "p": 15.4,
+                "m": 1.3,
+                "uh": 2.8
+              }
+            },
+            {
+              "naziv": "kačkavalj, punomasni (oko 45% m.m. u s.m.), narezan na kriške",
+              "gramaza": 30,
+              "jedinica": "g",
+              "per100": {
+                "p": 23.4,
+                "m": 27.4,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "kečap",
+              "gramaza": 15,
+              "jedinica": "g",
+              "napomena": "za premaz lepinje, običan kečap (može i light, bez dodatog šećera)",
+              "per100": {
+                "p": 1.2,
+                "m": 0.1,
+                "uh": 22.0
+              }
+            },
+            {
+              "naziv": "senf",
+              "gramaza": 10,
+              "jedinica": "g",
+              "per100": {
+                "p": 5.8,
+                "m": 3.9,
+                "uh": 6.2
+              }
+            },
+            {
+              "naziv": "beli luk u prahu, biber",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            },
+            {
+              "naziv": "protein puding (npr. Stay Strong, Imlek, Zott ili drugi ukus koji voli)",
+              "gramaza": 200,
+              "jedinica": "g",
+              "napomena": "posle večere",
+              "fiksno": true,
+              "per100": {
+                "p": 10.0,
+                "m": 1.1,
+                "uh": 5.5
+              }
+            }
+          ],
+          "priprema": [
+            "Lepinju preseći po sredini, tako da ostanu dve polovine, pa unutrašnjost premazati kečapom i senfom.",
+            "Na donju polovinu naslagati dimljena pileća prsa i kačkavalj, začiniti belim lukom u prahu i biberom, pa poklopiti drugom polovinom.",
+            "Tiganj podmazati kuvarskim sprejom ili tanko razmazati suncokretovo ulje maramicom.",
+            "Sendvič peći 2 do 3 minuta po strani na srednjoj vatri uz pritisak, dok se kačkavalj ne istopi i lepinja ne postane hrskava.",
+            "Ako ne želiš da ga pečeš, može i hladan, odmah posle sastavljanja.",
+            "Za posle (do ~150 kcal): preporuka je protein puding (npr. Stay Strong, Imlek, Zott ili drugi ukus koji voliš) 200 g. Može i bilo šta drugo slatko što voliš, samo da ne pređe ~150 kcal."
+          ]
+        },
+        {
+          "naziv": "Njoki sa piletinom i šampinjonima u kremastom sosu",
+          "sastojci": [
+            {
+              "naziv": "njoki, gotovi, pakovani",
+              "gramaza": 180,
+              "jedinica": "g",
+              "per100": {
+                "p": 2.6,
+                "m": 0.1,
+                "uh": 39.0
+              }
+            },
+            {
+              "naziv": "pileća prsa, bez kože i kostiju",
+              "gramaza": 130,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 23.0,
+                "m": 1.5,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "šampinjoni, sveži",
+              "gramaza": 100,
+              "jedinica": "g",
+              "napomena": "sirova mera",
+              "per100": {
+                "p": 2.9,
+                "m": 0.6,
+                "uh": 3.3
+              }
+            },
+            {
+              "naziv": "pavlaka za kuvanje 10% m.m.",
+              "gramaza": 100,
+              "jedinica": "g",
+              "napomena": "ako nemaš 10%: pola mere pavlake 20% m.m. dopuniti vodom do iste mere",
+              "per100": {
+                "p": 2.2,
+                "m": 9.9,
+                "uh": 2.6
+              }
+            },
+            {
+              "naziv": "maslinovo ulje, ekstradevičansko",
+              "gramaza": 5,
+              "jedinica": "g",
+              "napomena": "hladno preliti na kraju",
+              "per100": {
+                "p": 0.0,
+                "m": 100.0,
+                "uh": 0.0
+              }
+            },
+            {
+              "naziv": "beli luk u prahu, so, biber",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            },
+            {
+              "naziv": "peršun, svež ili sušen",
+              "jedinica": "g",
+              "napomena": "po ukusu",
+              "fiksno": true
+            },
+            {
+              "naziv": "protein puding (npr. Stay Strong, Imlek, Zott ili drugi ukus koji voli)",
+              "gramaza": 200,
+              "jedinica": "g",
+              "napomena": "posle večere",
+              "fiksno": true,
+              "per100": {
+                "p": 10.0,
+                "m": 1.1,
+                "uh": 5.5
+              }
+            }
+          ],
+          "priprema": [
+            "Tiganj podmazati kuvarskim sprejom ili tanko razmazati suncokretovo ulje maramicom.",
+            "Pileća prsa iseći na kockice od oko 1.5 cm, a šampinjone na kriške.",
+            "Piletinu staviti u tiganj, začiniti belim lukom u prahu, solju i biberom, pa pržiti 3 minuta na srednje jakoj vatri. Dodati šampinjone, promešati i pržiti još 5 do 6 minuta uz povremeno mešanje, dok piletina ne bude potpuno pečena, a šampinjoni ne puste vodu i porumene.",
+            "U međuvremenu, u loncu skuvati njoke u slanoj kipućoj vodi prema uputstvu na pakovanju (obično 2 do 3 minuta, dok ne isplivaju) i ocediti.",
+            "U isti tiganj sipati pavlaku za kuvanje i prokuvati 2 minuta.",
+            "Dodati oceđene njoke, promešati, preliti maslinovim uljem i posuti peršunom.",
+            "Za posle (do ~150 kcal): preporuka je protein puding (npr. Stay Strong, Imlek, Zott ili drugi ukus koji voliš) 200 g. Može i bilo šta drugo slatko što voliš, samo da ne pređe ~150 kcal."
+          ]
+        }
+      ]
+    }
+  ]
+}
