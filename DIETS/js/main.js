@@ -321,6 +321,9 @@
       '<div data-pane="json">' +
         '<p class="hint">Zalepi JSON u formatu opisanom u <code>SPEC.md</code>. ' +
         'Taj fajl daj svojim drugim botovima da ti vracaju plan u tacno ovom obliku.</p>' +
+        '<p><label class="btn" for="uvozFajl">Učitaj iz fajla</label> ' +
+        '<span class="hint">ili zalepi JSON ispod</span>' +
+        '<input type="file" id="uvozFajl" accept=".json,application/json,text/plain" hidden></p>' +
         '<textarea class="paste" id="uvozJson" placeholder=\'{ "klijent": { "ime": "…" }, "ciljevi": {…}, "obroci": [ … ] }\'></textarea>' +
       '</div>' +
       '<div data-pane="tekst" hidden>' +
@@ -335,6 +338,23 @@
       '<button class="btn" data-close>Otkazi</button>' +
       '<button class="btn primary" data-uvezi>Uvezi i popuni</button>',
       'wide');
+
+    /* Ucitavanje iz fajla: ceo sadrzaj fajla ide u JSON polje, pa kroz isti
+       uvoz kao zalepljen tekst. Zaobilazi ogranicenje duzine kopiranja na
+       telefonu. Na Androidu izbor fajla otvara onShowFileChooser. */
+    var fajl = modalBox.querySelector('#uvozFajl');
+    fajl.addEventListener('change', function () {
+      var f = fajl.files && fajl.files[0];
+      if (!f) return;
+      var r = new FileReader();
+      r.onload = function () {
+        modalBox.querySelector('#uvozJson').value = String(r.result || '');
+        uveziIzModala();
+      };
+      r.onerror = function () { toast('Fajl nije moguće pročitati', true); };
+      r.readAsText(f, 'utf-8');
+      fajl.value = '';
+    });
   }
 
   function uveziIzModala() {
